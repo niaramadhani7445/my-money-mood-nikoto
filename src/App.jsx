@@ -1282,7 +1282,7 @@ export default function App() {
 
   // ==================== FIREBASE GMAIL AUTH & CLOUD SYNC ====================
   const [fbConfig] = useState({
-    apiKey: "AIzaSyBt14AX-C39zp8iBACSYYU-Cs1WcCPAvjB",
+    apiKey: "AIzaSyBt14AX-C39zpBiBACSYYU-Cs1WcCPAvj8",
     authDomain: "my-money-mood-nikoto.firebaseapp.com",
     projectId: "my-money-mood-nikoto",
   });
