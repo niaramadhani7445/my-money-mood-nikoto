@@ -1,1 +1,16 @@
+body {
+  font-family: 'Fredoka', sans-serif;
+}
 
+h1 {
+  font-family: 'Cherry Bomb One', cursive !important;
+  letter-spacing: 0.04em;
+  color: #8B7CF6 !important;
+  -webkit-text-stroke: 3px #FFFFFF;
+  paint-order: stroke fill;
+  filter: drop-shadow(0px 3px 0px #C4B5FD);
+}
+
+h2, h3, button {
+  font-family: 'Fredoka', sans-serif;
+}
