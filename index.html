@@ -13,5 +13,152 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <script>
+      (function () {
+        const normalQuotes = [
+          "Heh geli tau! 😆",
+          "Jangan jajan kopi terus ya 👀",
+          "Moody sayang kamu 💕",
+          "Yuk bisa yuk nabungnya! 💪",
+          "Awas khilaf checkout! 🛒",
+          "Hehe makasih udah dielus 🥹",
+          "Cie rajin catat keuangan ✨",
+          "Dompet aman, hati tenang 🌿",
+          "Boing! Kenyal kan aku? 🍡"
+        ];
+
+        const dizzyQuotes = [
+          "Ampuuun pusing nih!! 😵‍💫",
+          "Heh salting tau dipencet terus 😳💗",
+          "Stoppp geli banget woy! 🤣",
+          "Moody mau pingsan gemes!! 💫"
+        ];
+
+        const normalEmojis = ["💖", "✨", "🪙", "🌸", "⭐", "💜"];
+        const dizzyEmojis = ["💫", "😵‍💫", "💗", "😳", "✨"];
+
+        let audioCtx = null;
+        let tapCount = 0;
+        let tapTimer = null;
+        let activeBubble = null;
+
+        function playPopSound(isDizzy) {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+
+            if (isDizzy) {
+              osc.frequency.setValueAtTime(520, now);
+              osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+              osc.frequency.exponentialRampToValueAtTime(420, now + 0.18);
+              osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+              gain.gain.setValueAtTime(0.14, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now);
+              osc.stop(now + 0.32);
+            } else {
+              osc.frequency.setValueAtTime(340, now);
+              osc.frequency.exponentialRampToValueAtTime(720, now + 0.09);
+              gain.gain.setValueAtTime(0.15, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now);
+              osc.stop(now + 0.12);
+            }
+          } catch (e) {}
+        }
+
+        function findMoodySvg(target) {
+          if (!target || !target.closest) return null;
+          let svg = target.closest("svg");
+          if (!svg) {
+            const rect = target.getBoundingClientRect ? target.getBoundingClientRect() : null;
+            if (rect && rect.width <= 220 && rect.height <= 220) {
+              svg = target.querySelector && target.querySelector("svg");
+            }
+          }
+          if (!svg) return null;
+          const cls = svg.getAttribute("class") || "";
+          if (cls.includes("lucide") || cls.includes("recharts")) return null;
+          const r = svg.getBoundingClientRect();
+          if (r.width >= 55 && r.width <= 250 && r.height >= 55 && r.height <= 250) {
+            return svg;
+          }
+          return null;
+        }
+
+        function spawnParticles(x, y, emojis, count) {
+          for (let i = 0; i < count; i++) {
+            const p = document.createElement("span");
+            p.className = "moody-particle";
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            const dx = (Math.random() - 0.5) * 110;
+            p.style.left = x + "px";
+            p.style.top = y + "px";
+            p.style.setProperty("--dx", dx + "px");
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 950);
+          }
+        }
+
+        function showSpeech(svg, text) {
+          if (activeBubble) activeBubble.remove();
+          const rect = svg.getBoundingClientRect();
+          const b = document.createElement("div");
+          b.className = "moody-speech";
+          b.textContent = text;
+          b.style.left = rect.left + rect.width / 2 + "px";
+          b.style.top = Math.max(16, rect.top - 36) + "px";
+          document.body.appendChild(b);
+          activeBubble = b;
+          setTimeout(() => {
+            if (b.parentNode) b.remove();
+          }, 2200);
+        }
+
+        document.addEventListener("click", function (e) {
+          const svg = findMoodySvg(e.target);
+          if (!svg) return;
+
+          svg.style.cursor = "pointer";
+          tapCount++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+
+          const isDizzy = tapCount >= 5;
+          if (isDizzy) tapCount = 0;
+
+          svg.classList.remove("moody-squish", "moody-dizzy");
+          void svg.offsetWidth;
+          svg.classList.add(isDizzy ? "moody-dizzy" : "moody-squish");
+
+          playPopSound(isDizzy);
+
+          const rect = svg.getBoundingClientRect();
+          const cx = e.clientX || rect.left + rect.width / 2;
+          const cy = e.clientY || rect.top + rect.height / 2;
+
+          spawnParticles(
+            cx,
+            cy,
+            isDizzy ? dizzyEmojis : normalEmojis,
+            isDizzy ? 9 : 5
+          );
+
+          const list = isDizzy ? dizzyQuotes : normalQuotes;
+          showSpeech(svg, list[Math.floor(Math.random() * list.length)]);
+        });
+      })();
+    </script>
   </body>
 </html>
