@@ -1,20 +1,20 @@
 body {
-  font-family: 'Fredoka', sans-serif;
+  font-family: 'Playpen Sans', cursive;
   background-color: #FAF7FF;
   color: #2A1647;
 }
 
 h1 {
-  font-family: 'Cherry Bomb One', cursive !important;
-  letter-spacing: 0.04em;
+  font-family: 'Bagel Fat One', cursive !important;
+  letter-spacing: 0.03em;
   color: #FF2E93 !important;
   -webkit-text-stroke: 3px #FFFFFF;
   paint-order: stroke fill;
   filter: drop-shadow(0px 3px 0px #FFD166);
 }
 
-h2, h3, button {
-  font-family: 'Fredoka', sans-serif;
+h2, h3, button, input, select {
+  font-family: 'Playpen Sans', cursive;
 }
 
 @keyframes floatSlow {
