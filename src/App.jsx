@@ -20,6 +20,8 @@ import {
   ShieldCheck,
   AlertTriangle,
   Flame,
+  Lightbulb,
+  CheckCircle2,
 } from "lucide-react";
 
 const STORAGE_KEY = "my_money_mood_public_v2";
@@ -103,7 +105,6 @@ function playPopSound(level = 1) {
   } catch (e) {}
 }
 
-/* LEVEL KEUANGAN BERDASARKAN PERSENTASE BUDGET MINGGUAN */
 function getFinancialLevel(pct) {
   if (pct < 50) {
     return {
@@ -180,7 +181,6 @@ function getFinancialLevel(pct) {
   };
 }
 
-/* MASKOT CUSTOM STYLE NIKOTO (Lineless Gradient + Mata Bintang + 2 Tahi Lalat) */
 function NikotoMascot({ face, isBouncing, onTap }) {
   return (
     <button
@@ -285,7 +285,6 @@ function NikotoMascot({ face, isBouncing, onTap }) {
           </>
         )}
 
-        {/* 1 Tahi Lalat di bawah masing-masing mata */}
         <circle cx="41" cy="72" r="2" fill="#2A0845" />
         <circle cx="89" cy="72" r="2" fill="#2A0845" />
 
@@ -360,10 +359,15 @@ export default function App() {
     startOfWeek.setDate(now.getDate() - now.getDay());
     startOfWeek.setHours(0, 0, 0, 0);
 
+    const startOfToday = new Date(now);
+    startOfToday.setHours(0, 0, 0, 0);
+
     let monthIncome = 0;
     let monthExpense = 0;
     let weekIncome = 0;
     let weekExpense = 0;
+    let todayExpense = 0;
+    const weekByCat = {};
 
     data.transactions.forEach((t) => {
       const d = new Date(t.date);
@@ -375,7 +379,13 @@ export default function App() {
       }
       if (d >= startOfWeek) {
         if (t.type === "income") weekIncome += t.amount;
-        if (t.type === "expense") weekExpense += t.amount;
+        if (t.type === "expense") {
+          weekExpense += t.amount;
+          weekByCat[t.category] = (weekByCat[t.category] || 0) + t.amount;
+        }
+      }
+      if (t.type === "expense" && d >= startOfToday) {
+        todayExpense += t.amount;
       }
     });
 
@@ -384,7 +394,14 @@ export default function App() {
     const budgetPercent = Math.min(100, rawPercent);
     const remainingBudget = Math.max(0, budget - weekExpense);
     const daysLeft = Math.max(1, 7 - now.getDay());
-    const safeDaily = Math.floor(remainingBudget / daysLeft);
+
+    // Jatah harian dihitung dari sisa budget sebelum pengeluaran hari ini dibagi sisa hari
+    const budgetBeforeToday = Math.max(0, budget - (weekExpense - todayExpense));
+    const dailyAllowance = Math.floor(budgetBeforeToday / daysLeft);
+    const todayRemaining = Math.max(0, dailyAllowance - todayExpense);
+    const isOverToday = todayExpense > dailyAllowance && dailyAllowance > 0;
+
+    const topWeekCat = Object.entries(weekByCat).sort((a, b) => b[1] - a[1])[0];
 
     return {
       totalBalance,
@@ -392,11 +409,15 @@ export default function App() {
       monthExpense,
       weekIncome,
       weekExpense,
+      todayExpense,
       rawPercent,
       budgetPercent,
       remainingBudget,
       daysLeft,
-      safeDaily,
+      dailyAllowance,
+      todayRemaining,
+      isOverToday,
+      topWeekCat: topWeekCat ? { name: topWeekCat[0], amount: topWeekCat[1] } : null,
     };
   }, [data]);
 
@@ -405,7 +426,58 @@ export default function App() {
     [stats.rawPercent]
   );
 
-  // Reset tapStep saat level keuangan berubah agar ekspresi langsung sinkron
+  // Solusi & langkah konkret yang harus dilakukan pengguna
+  const actionPlan = useMemo(() => {
+    const tips = [];
+
+    if (stats.rawPercent >= 100) {
+      tips.push(
+        "Stop pengeluaran non-pokok sampai akhir minggu (mode puasa jajan)."
+      );
+      if (stats.topWeekCat) {
+        tips.push(
+          `Evaluasi kategori "${stats.topWeekCat.name}" (${formatRp(
+            stats.topWeekCat.amount
+          )}) karena ini yang paling menguras budget minggu ini.`
+        );
+      }
+      tips.push(
+        "Cek menu Atur jika batas budget mingguanmu memang perlu disesuaikan."
+      );
+    } else if (stats.isOverToday) {
+      tips.push(
+        `Jatah jajan hari ini (${formatRp(
+          stats.dailyAllowance
+        )}) sudah terlampaui. Tahan jajan sampai besok ya!`
+      );
+      tips.push(
+        `Besok jatah harianmu otomatis menyesuaikan ke kisaran ${formatRp(
+          Math.floor(stats.remainingBudget / Math.max(1, stats.daysLeft - 1))
+        )}/hari.`
+      );
+    } else if (stats.rawPercent >= 75) {
+      tips.push(
+        `Pakai maksimal ${formatRp(
+          stats.todayRemaining
+        )} lagi untuk sisa hari ini agar tidak tembus batas.`
+      );
+      tips.push(
+        "Prioritaskan makan & transport dulu, tunda belanja keinginan sampai minggu depan."
+      );
+    } else {
+      tips.push(
+        `Kamu masih punya ruang aman ${formatRp(
+          stats.todayRemaining
+        )} untuk sisa hari ini.`
+      );
+      tips.push(
+        "Kalau ada sisa jatah di malam hari, coba sisihkan Rp10.000 ke tab Tabungan!"
+      );
+    }
+
+    return tips;
+  }, [stats]);
+
   useEffect(() => {
     setTapStep(-1);
   }, [finLevel.level]);
@@ -443,7 +515,6 @@ export default function App() {
       .sort((a, b) => b.amount - a.amount);
 
     const net = income - expense;
-    const saveRate = income > 0 ? Math.round(((income - expense) / income) * 100) : 0;
 
     let grade = "A";
     let gradeMsg = "Pengelolaan keuanganmu sudah sangat sehat!";
@@ -464,7 +535,7 @@ export default function App() {
       gradeMsg = "Luar biasa! Kamu jago banget menjaga batas keuangan 🌟";
     }
 
-    return { income, expense, net, saveRate, categories, grade, gradeMsg, count: filtered.length };
+    return { income, expense, net, categories, grade, gradeMsg, count: filtered.length };
   }, [data.transactions, recapPeriod, stats.rawPercent]);
 
   const handleMascotTap = () => {
@@ -667,7 +738,7 @@ export default function App() {
         {/* TAB HOME */}
         {tab === "home" && (
           <>
-            {/* Kartu Maskot + Status Level Keuangan */}
+            {/* Kartu Maskot + Status Level */}
             <div
               className="rounded-3xl p-5 border border-white/15 backdrop-blur-md transition-all duration-300 space-y-3"
               style={{
@@ -706,18 +777,89 @@ export default function App() {
                     onTap={handleMascotTap}
                   />
                 </div>
-                <div className="space-y-2">
-                  <p className="text-sm sm:text-base font-bold text-white leading-snug">
-                    "{activeQuote}"
+                <p className="text-sm sm:text-base font-bold text-white leading-snug">
+                  "{activeQuote}"
+                </p>
+              </div>
+            </div>
+
+            {/* KARTU BARU: PANDUAN JAJAN & SOLUSI HARI INI */}
+            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Lightbulb className="w-4 h-4 text-[#FFD166]" />
+                  <h2 className="text-sm font-bold text-white">
+                    Panduan Jajan & Solusi Hari Ini
+                  </h2>
+                </div>
+                <span className="text-[11px] text-[#D8B4FE]">
+                  Sisa {stats.daysLeft} hari minggu ini
+                </span>
+              </div>
+
+              {/* Perkiraan Jatah Harian */}
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="bg-black/25 rounded-2xl p-2.5 border border-white/10">
+                  <p className="text-[10px] text-[#D8B4FE]">Jatah Hari Ini</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#FFD166] mt-0.5">
+                    {formatRp(stats.dailyAllowance)}
                   </p>
-                  <div className="inline-block bg-black/25 border border-white/10 rounded-xl px-3 py-1.5 text-[11px] text-[#E9D5FF]">
-                    Batas aman harian:{" "}
-                    <span className="font-bold text-[#FFD166]">
-                      {formatRp(stats.safeDaily)}/hari
-                    </span>{" "}
-                    (sisa {stats.daysLeft} hari)
+                </div>
+                <div className="bg-black/25 rounded-2xl p-2.5 border border-white/10">
+                  <p className="text-[10px] text-[#D8B4FE]">Terpakai Hari Ini</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#FF85C0] mt-0.5">
+                    {formatRp(stats.todayExpense)}
+                  </p>
+                </div>
+                <div className="bg-black/25 rounded-2xl p-2.5 border border-white/10">
+                  <p className="text-[10px] text-[#D8B4FE]">Sisa Boleh Jajan</p>
+                  <p
+                    className={`text-xs sm:text-sm font-bold mt-0.5 ${
+                      stats.isOverToday ? "text-[#FF2E93]" : "text-[#6EE7B7]"
+                    }`}
+                  >
+                    {formatRp(stats.todayRemaining)}
+                  </p>
+                </div>
+              </div>
+
+              {/* Perkiraan Pembagian Harian */}
+              {stats.dailyAllowance > 0 && (
+                <div className="bg-[#24073F]/70 rounded-2xl p-3 border border-white/10 space-y-1.5">
+                  <p className="text-[11px] font-bold text-[#67E8F9]">
+                    Perkiraan Pembagian Jatah Harianmu:
+                  </p>
+                  <div className="grid grid-cols-3 gap-2 text-[11px] text-white/85">
+                    <div>
+                      <span className="text-white/55 block text-[10px]">Makan (60%)</span>
+                      <b>{formatRp(Math.floor(stats.dailyAllowance * 0.6))}</b>
+                    </div>
+                    <div>
+                      <span className="text-white/55 block text-[10px]">Transport (25%)</span>
+                      <b>{formatRp(Math.floor(stats.dailyAllowance * 0.25))}</b>
+                    </div>
+                    <div>
+                      <span className="text-white/55 block text-[10px]">Jajan/Sisa (15%)</span>
+                      <b>{formatRp(Math.floor(stats.dailyAllowance * 0.15))}</b>
+                    </div>
                   </div>
                 </div>
+              )}
+
+              {/* Daftar Langkah yang Harus Dilakukan */}
+              <div className="space-y-2">
+                <p className="text-[11px] font-bold text-[#FFD166]">
+                  Yang Harus Dilakukan Sekarang:
+                </p>
+                {actionPlan.map((tip, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2 text-xs text-white/90 leading-relaxed"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <span>{tip}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -892,7 +1034,6 @@ export default function App() {
               ))}
             </div>
 
-            {/* Rapor Keuangan */}
             <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 flex items-center gap-4">
               <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-extrabold shrink-0 border-2"
@@ -914,7 +1055,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Ringkasan Arus Kas */}
             <div className="grid grid-cols-3 gap-2.5">
               <div className="bg-white/8 rounded-2xl p-3.5 border border-white/10">
                 <p className="text-[11px] text-[#6EE7B7] font-semibold">Masuk</p>
@@ -937,7 +1077,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Pengeluaran Per Kategori */}
             <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3.5">
               <h2 className="text-sm font-bold text-white">
                 Pengeluaran Terbesar per Kategori
@@ -1351,7 +1490,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Navigasi Bawah (5 Tab) */}
+      {/* Navigasi Bawah */}
       <nav className="fixed bottom-0 inset-x-0 bg-[#1B0531]/95 backdrop-blur-md border-t border-white/10 px-2 py-2 z-30">
         <div className="max-w-xl mx-auto grid grid-cols-5 gap-1">
           {[
