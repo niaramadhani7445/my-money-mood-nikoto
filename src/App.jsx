@@ -1326,7 +1326,7 @@ export default function App() {
         auth,
         db,
         provider,
-        signInRedirect: authMod.signInWithRedirect,
+        signInRedirect: authMod.signInWithPopup,
         signOut: authMod.signOut,
         doc: fsMod.doc,
         setDoc: fsMod.setDoc,
