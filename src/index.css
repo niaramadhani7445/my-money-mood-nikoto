@@ -1,7 +1,7 @@
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: #FAF7FF;
-  color: #2A1647;
+  background-color: #5B9BF8;
+  color: #1E1B2E;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -9,7 +9,10 @@ h1 {
   font-family: 'Bricolage Grotesque', sans-serif !important;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #2A1647 !important;
+  color: #FFFFFF !important;
+  -webkit-text-stroke: 4px #E63946;
+  paint-order: stroke fill;
+  filter: drop-shadow(0px 4px 0px #9B1D26);
 }
 
 h2, h3 {
