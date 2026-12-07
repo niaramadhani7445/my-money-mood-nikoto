@@ -47,7 +47,6 @@ import {
 
 const STORAGE_KEY = "my_money_mood_public_v2";
 const ONBOARDING_KEY = "my_money_mood_onboarding_done_v1";
-const FIREBASE_CFG_KEY = "my_money_mood_firebase_cfg_v1";
 
 const DEFAULT_DATA = {
   profile: {
@@ -487,7 +486,6 @@ function parseSmartText(text) {
   } else {
     const matches = [...text.matchAll(/(?:rp\.?|idr)?\s*(\d{1,3}(?:[.,]\d{3})+|\d{4,})/gi)];
     if (matches.length > 0) {
-      // Ambil angka terbesar (biasanya total pembayaran di nota)
       const nums = matches.map((m) => parseInt(m[1].replace(/[.,]/g, ""), 10)).filter((n) => n >= 500);
       if (nums.length > 0) foundAmount = Math.max(...nums);
     }
@@ -520,7 +518,6 @@ function parseSmartText(text) {
   };
 }
 
-/* Scan Teks Nota via Tesseract.js (CDN) */
 async function scanReceiptImage(dataUrl) {
   if (!window.Tesseract) {
     await new Promise((resolve, reject) => {
@@ -1284,18 +1281,24 @@ export default function App() {
   const [adjustTarget, setAdjustTarget] = useState(null);
 
   // ==================== FIREBASE GMAIL AUTH & CLOUD SYNC ====================
-  const [fbConfig, setFbConfig] = useState(() => {
-    try {
-      const c = localStorage.getItem(FIREBASE_CFG_KEY);
-      return c ? JSON.parse(c) : { apiKey: "", authDomain: "", projectId: "" };
-    } catch {
-      return { apiKey: "", authDomain: "", projectId: "" };
-    }
+  const [fbConfig] = useState({
+    apiKey: "AIzaSyBt14AX-C39zp8iBACSYYU-Cs1WcCPAvjB",
+    authDomain: "my-money-mood-nikoto.firebaseapp.com",
+    projectId: "my-money-mood-nikoto",
   });
-  const [showFbSetup, setShowFbSetup] = useState(false);
   const [gmailUser, setGmailUser] = useState(null);
   const [cloudStatus, setCloudStatus] = useState("");
-  const fbRefs = useRef({ auth: null, db: null, provider: null, signIn: null, signOut: null, doc: null, setDoc: null, getDoc: null, uid: null });
+  const fbRefs = useRef({
+    auth: null,
+    db: null,
+    provider: null,
+    signIn: null,
+    signOut: null,
+    doc: null,
+    setDoc: null,
+    getDoc: null,
+    uid: null,
+  });
   const skipNextCloudSave = useRef(false);
 
   const initFirebaseCloud = async (cfg) => {
@@ -1370,33 +1373,18 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (fbConfig?.apiKey && fbConfig?.projectId) {
-      initFirebaseCloud(fbConfig);
-    }
-  }, [fbConfig.apiKey, fbConfig.projectId]);
-
-  const handleSaveFbConfig = (e) => {
-    e.preventDefault();
-    try {
-      localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(fbConfig));
-    } catch {}
-    setShowFbSetup(false);
     initFirebaseCloud(fbConfig);
-  };
+  }, []);
 
   const handleGmailLogin = async () => {
-    if (!fbConfig?.apiKey || !fbConfig?.projectId) {
-      setShowFbSetup(true);
-      return;
-    }
     const { auth, provider, signIn } = fbRefs.current;
     if (!auth || !signIn) {
       await initFirebaseCloud(fbConfig);
     }
     try {
       await fbRefs.current.signIn(fbRefs.current.auth, fbRefs.current.provider);
-    } catch (err) {
-      alert("Gagal login Gmail. Pastikan Google Sign-In sudah aktif di Firebase Console.");
+    } catch {
+      alert("Gagal login Gmail. Pastikan domain web sudah terdaftar di Firebase Authorized Domains.");
     }
   };
 
@@ -1410,7 +1398,6 @@ export default function App() {
     } catch {}
   };
 
-  // Simpan otomatis ke Firestore saat login Gmail & data berubah
   useEffect(() => {
     if (!gmailUser || !fbRefs.current.uid || !fbRefs.current.db) return;
     if (skipNextCloudSave.current) {
@@ -2082,55 +2069,6 @@ export default function App() {
           onCancel={() => setAdjustTarget(null)}
           onConfirm={handleConfirmAdjustedPhoto}
         />
-      )}
-
-      {/* Modal Konfigurasi Firebase Gmail */}
-      {showFbSetup && (
-        <div onClick={() => setShowFbSetup(false)} className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <form
-            onClick={(e) => e.stopPropagation()}
-            onSubmit={handleSaveFbConfig}
-            className="w-full max-w-sm bg-white text-[#141218] border-4 border-[#141218] rounded-3xl p-5 space-y-3 shadow-2xl"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold uppercase text-[#7C3AED] flex items-center gap-1.5">
-                <Cloud className="w-4 h-4" /> Hubungkan Gmail Cloud
-              </h3>
-              <button type="button" onClick={() => setShowFbSetup(false)} className="p-1">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-[11px] text-[#52525B] font-medium">
-              Masukkan config Firebase Web App kamu agar login Gmail & sinkron lintas HP/laptop aktif:
-            </p>
-            <input
-              type="text"
-              placeholder="apiKey (AIzaSy...)"
-              value={fbConfig.apiKey}
-              onChange={(e) => setFbConfig({ ...fbConfig, apiKey: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF5FF] border-2 border-[#141218] text-xs font-bold"
-              required
-            />
-            <input
-              type="text"
-              placeholder="projectId (my-money-mood-...)"
-              value={fbConfig.projectId}
-              onChange={(e) => setFbConfig({ ...fbConfig, projectId: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF5FF] border-2 border-[#141218] text-xs font-bold"
-              required
-            />
-            <input
-              type="text"
-              placeholder="authDomain (opsional)"
-              value={fbConfig.authDomain}
-              onChange={(e) => setFbConfig({ ...fbConfig, authDomain: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF5FF] border-2 border-[#141218] text-xs font-bold"
-            />
-            <button type="submit" className="w-full py-2.5 rounded-2xl bg-[#FFE066] text-xs font-extrabold border-2 border-[#141218]">
-              SIMPAN & AKTIFKAN GMAIL
-            </button>
-          </form>
-        </div>
       )}
 
       {/* ==================== SIDEBAR MENU GARIS TIGA (☰) ==================== */}
@@ -2843,7 +2781,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== TAB PROFIL (+ LOGIN GMAIL + ADJUST FOTO + 15 KARAKTER) ==================== */}
+        {/* ==================== TAB PROFIL ==================== */}
         {tab === "profile" && (
           <div className="space-y-4">
             <div className="bg-white text-[#141218] rounded-3xl overflow-hidden border-3 border-[#141218] shadow-[0_8px_0_#141218]">
@@ -2948,28 +2886,20 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Box Login / Log Out Gmail */}
+                {/* Box Login / Log Out Gmail Langsung */}
                 <div className="mt-4 p-3 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] flex items-center justify-between gap-2">
                   <div className="text-left min-w-0">
                     <p className="text-[10px] font-extrabold text-[#7C3AED] uppercase flex items-center gap-1">
                       <Cloud className="w-3 h-3" /> {gmailUser ? "Akun Gmail Tersambung" : "Sinkron Gmail"}
                     </p>
                     <p className="text-xs font-bold text-[#141218] truncate">
-                      {gmailUser ? gmailUser.email : "Belum login (data tersimpan di perangkat ini)"}
+                      {gmailUser ? gmailUser.email : "Login Gmail agar riwayat buka di HP/laptop"}
                     </p>
                     {cloudStatus && (
                       <p className="text-[10px] font-extrabold text-[#FF2E93]">{cloudStatus}</p>
                     )}
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setShowFbSetup(true)}
-                      className="px-2.5 py-1.5 rounded-xl bg-white text-[#141218] text-[11px] font-extrabold border-2 border-[#141218]"
-                      title="Setting Firebase"
-                    >
-                      Key
-                    </button>
+                  <div className="shrink-0">
                     {gmailUser ? (
                       <button
                         type="button"
