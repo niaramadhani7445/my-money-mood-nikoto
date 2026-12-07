@@ -9,9 +9,263 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      #nikoto-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: radial-gradient(circle at 50% 35%, #9333EA 0%, #6D28D9 45%, #141218 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        user-select: none;
+        overflow: hidden;
+      }
+
+      #nikoto-loader.hide-loader {
+        opacity: 0;
+        transform: scale(1.06);
+        pointer-events: none;
+      }
+
+      .loader-title {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-weight: 800;
+        font-size: 34px;
+        color: #FFFFFF;
+        -webkit-text-stroke: 3.5px #141218;
+        paint-order: stroke fill;
+        filter: drop-shadow(0px 4px 0px #FF2E93);
+        margin-top: 10px;
+        letter-spacing: -0.02em;
+      }
+
+      .loader-mascot-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        animation: loaderFloat 2.4s ease-in-out infinite;
+        transition: transform 0.15s ease;
+      }
+
+      .loader-mascot-btn:active,
+      .loader-mascot-btn.squish {
+        animation: loaderSquish 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes loaderFloat {
+        0%, 100% { transform: translateY(0px) rotate(-2deg); }
+        50% { transform: translateY(-10px) rotate(2deg); }
+      }
+
+      @keyframes loaderSquish {
+        0% { transform: scale(1, 1); }
+        30% { transform: scale(1.22, 0.78); }
+        60% { transform: scale(0.9, 1.12); }
+        100% { transform: scale(1, 1); }
+      }
+
+      .loader-bar-wrap {
+        width: 100%;
+        max-width: 260px;
+        height: 18px;
+        background: #141218;
+        border: 3px solid #141218;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 18px;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+      }
+
+      .loader-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #FFE066 0%, #FF2E93 100%);
+        border-radius: 999px;
+        transition: width 0.2s ease-out;
+      }
+
+      .loader-enter-btn {
+        margin-top: 20px;
+        background: #FFE066;
+        color: #141218;
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        border: 3px solid #141218;
+        box-shadow: 0 5px 0 #141218;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .loader-enter-btn.ready {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .loader-enter-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #141218;
+      }
+
+      .loader-spark {
+        position: fixed;
+        pointer-events: none;
+        z-index: 100000;
+        font-size: 20px;
+        animation: sparkFly 0.8s ease-out forwards;
+      }
+
+      @keyframes sparkFly {
+        0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+        100% { transform: translate(calc(-50% + var(--dx)), -75px) scale(1.25); opacity: 0; }
+      }
+    </style>
   </head>
   <body>
+    <!-- LOADING OPENING INTERAKTIF -->
+    <div id="nikoto-loader">
+      <button id="loader-mascot" class="loader-mascot-btn" type="button" aria-label="Tap Moody">
+        <svg width="132" height="132" viewBox="0 0 130 130" fill="none">
+          <defs>
+            <linearGradient id="ldGrad" x1="20" y1="15" x2="110" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE066" />
+              <stop offset="55%" stop-color="#FFB02E" />
+              <stop offset="100%" stop-color="#FF6B4A" />
+            </linearGradient>
+          </defs>
+          <path d="M16 26 L18 31 L23 33 L18 35 L16 40 L14 35 L9 33 L14 31 Z" fill="#FF2E93" />
+          <path d="M114 20 L115.5 24 L119.5 25.5 L115.5 27 L114 31 L112.5 27 L108.5 25.5 L112.5 24 Z" fill="#FFE066" />
+          <path
+            d="M65 14 C73 14, 79 26, 88 26 C98 26, 108 20, 110 30 C112 40, 102 52, 106 62 C112 72, 120 79, 114 90 C108 101, 92 104, 82 108 C72 112, 58 112, 48 108 C38 104, 22 101, 16 90 C10 79, 18 72, 24 62 C28 52, 18 40, 20 30 C22 20, 32 26, 42 26 C51 26, 57 14, 65 14 Z"
+            fill="url(#ldGrad)"
+          />
+          <ellipse cx="36" cy="76" rx="10" ry="6" fill="#FF2E93" opacity="0.45" />
+          <ellipse cx="94" cy="76" rx="10" ry="6" fill="#FF2E93" opacity="0.45" />
+          <!-- Mata Bintang -->
+          <circle cx="45" cy="61" r="7" fill="#141218" />
+          <path d="M45 55.5 L46.4 59.6 L50.5 61 L46.4 62.4 L45 66.5 L43.6 62.4 L39.5 61 L43.6 59.6 Z" fill="#FFFFFF" />
+          <circle cx="85" cy="61" r="7" fill="#141218" />
+          <path d="M85 55.5 L86.4 59.6 L90.5 61 L86.4 62.4 L85 66.5 L83.6 62.4 L79.5 61 L83.6 59.6 Z" fill="#FFFFFF" />
+          <!-- 2 Tahi Lalat Khas -->
+          <circle cx="41" cy="73" r="2.2" fill="#141218" />
+          <circle cx="89" cy="73" r="2.2" fill="#141218" />
+          <!-- Mulut :3 -->
+          <path d="M57 77 Q61 83 65 78 Q69 83 73 77" stroke="#141218" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="loader-title">MY MONEY MOOD!</div>
+      <p id="loader-hint" style="color: #FFE066; font-size: 12px; font-weight: 700; margin-top: 6px;">
+        Tap Moody biar loading makin ngebut! ⚡
+      </p>
+
+      <div class="loader-bar-wrap">
+        <div id="loader-fill" class="loader-bar-fill"></div>
+      </div>
+      <div id="loader-pct" style="color: #FFFFFF; font-size: 12px; font-weight: 800; margin-top: 8px;">
+        0%
+      </div>
+
+      <button id="loader-enter" class="loader-enter-btn" type="button">
+        MASUK SEKARANG ✨
+      </button>
+    </div>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <script>
+      (function () {
+        const loader = document.getElementById("nikoto-loader");
+        const mascot = document.getElementById("loader-mascot");
+        const fill = document.getElementById("loader-fill");
+        const pctEl = document.getElementById("loader-pct");
+        const hint = document.getElementById("loader-hint");
+        const enterBtn = document.getElementById("loader-enter");
+
+        let progress = 0;
+        let done = false;
+        let audioCtx = null;
+
+        const emojis = ["✨", "⭐", "💖", "🪙", "⚡", "💜"];
+
+        function playPop(freqStart, freqEnd) {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freqStart, now);
+            osc.frequency.exponentialRampToValueAtTime(freqEnd, now + 0.1);
+            gain.gain.setValueAtTime(0.13, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } catch (e) {}
+        }
+
+        function spawnSparks(x, y) {
+          for (let i = 0; i < 4; i++) {
+            const s = document.createElement("span");
+            s.className = "loader-spark";
+            s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            s.style.left = x + "px";
+            s.style.top = y + "px";
+            s.style.setProperty("--dx", (Math.random() - 0.5) * 100 + "px");
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 820);
+          }
+        }
+
+        function updateBar(val) {
+          progress = Math.min(100, val);
+          fill.style.width = progress + "%";
+          pctEl.textContent = Math.round(progress) + "%";
+          if (progress >= 100 && !done) {
+            done = true;
+            hint.textContent = "Siap! Yuk cek mood dompetmu hari ini ✨";
+            enterBtn.classList.add("ready");
+            clearInterval(timer);
+          }
+        }
+
+        const timer = setInterval(() => {
+          updateBar(progress + 4);
+        }, 110);
+
+        mascot.addEventListener("click", (e) => {
+          mascot.classList.remove("squish");
+          void mascot.offsetWidth;
+          mascot.classList.add("squish");
+          playPop(380, 780);
+          spawnSparks(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+          if (!done) updateBar(progress + 18);
+        });
+
+        enterBtn.addEventListener("click", () => {
+          playPop(520, 980);
+          loader.classList.add("hide-loader");
+          setTimeout(() => loader.remove(), 480);
+        });
+      })();
+    </script>
   </body>
 </html>
