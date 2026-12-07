@@ -132,10 +132,46 @@
         0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
         100% { transform: translate(calc(-50% + var(--dx)), -75px) scale(1.25); opacity: 0; }
       }
+
+      /* Sensor Saldo (Privacy Mode) */
+      #moody-privacy-btn {
+        position: fixed;
+        right: 16px;
+        bottom: 76px;
+        z-index: 40;
+        background: #141218;
+        color: #FFE066;
+        border: 2.5px solid #FFE066;
+        border-radius: 999px;
+        padding: 8px 13px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 0 #141218;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.2s ease;
+      }
+
+      #moody-privacy-btn:active {
+        transform: scale(0.92);
+      }
+
+      #moody-privacy-btn.censored {
+        background: #FF2E93;
+        color: #FFFFFF;
+        border-color: #141218;
+      }
+
+      body.censor-balance .moody-censored-val {
+        letter-spacing: 0.16em;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
-    <!-- LOADING OPENING INTERAKTIF -->
     <div id="nikoto-loader">
       <button id="loader-mascot" class="loader-mascot-btn" type="button" aria-label="Tap Moody">
         <svg width="132" height="132" viewBox="0 0 130 130" fill="none">
@@ -154,15 +190,12 @@
           />
           <ellipse cx="36" cy="76" rx="10" ry="6" fill="#FF2E93" opacity="0.45" />
           <ellipse cx="94" cy="76" rx="10" ry="6" fill="#FF2E93" opacity="0.45" />
-          <!-- Mata Bintang -->
           <circle cx="45" cy="61" r="7" fill="#141218" />
           <path d="M45 55.5 L46.4 59.6 L50.5 61 L46.4 62.4 L45 66.5 L43.6 62.4 L39.5 61 L43.6 59.6 Z" fill="#FFFFFF" />
           <circle cx="85" cy="61" r="7" fill="#141218" />
           <path d="M85 55.5 L86.4 59.6 L90.5 61 L86.4 62.4 L85 66.5 L83.6 62.4 L79.5 61 L83.6 59.6 Z" fill="#FFFFFF" />
-          <!-- 2 Tahi Lalat Khas -->
           <circle cx="41" cy="73" r="2.2" fill="#141218" />
           <circle cx="89" cy="73" r="2.2" fill="#141218" />
-          <!-- Mulut :3 -->
           <path d="M57 77 Q61 83 65 78 Q69 83 73 77" stroke="#141218" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
@@ -185,6 +218,13 @@
     </div>
 
     <div id="root"></div>
+
+    <!-- Tombol Sensor Saldo -->
+    <button id="moody-privacy-btn" type="button" aria-label="Sensor Saldo">
+      <span id="privacy-icon">👁️</span>
+      <span id="privacy-label">Sensor Saldo</span>
+    </button>
+
     <script type="module" src="/src/main.jsx"></script>
 
     <script>
@@ -265,6 +305,104 @@
           loader.classList.add("hide-loader");
           setTimeout(() => loader.remove(), 480);
         });
+
+        // ==================== LOGIKA SENSOR SALDO ====================
+        const privBtn = document.getElementById("moody-privacy-btn");
+        const privIcon = document.getElementById("privacy-icon");
+        const privLabel = document.getElementById("privacy-label");
+        const PRIV_KEY = "my_money_mood_censored_v1";
+
+        let isCensored = false;
+        try {
+          isCensored = localStorage.getItem(PRIV_KEY) === "1";
+        } catch (e) {}
+
+        const MONEY_REGEX = /(?:≈\s*)?(?:Rp|US\$|S\$|A\$|RM|₩|¥|€|£|\$)\s?-?\d[\d.,]*(?:\s*(?:THB|USD|JPY|SGD|MYR|KRW|EUR|GBP|AUD|IDR))?/g;
+        const walkerMap = new WeakMap();
+
+        function applyCensorToDom() {
+          const root = document.getElementById("root");
+          if (!root) return;
+
+          if (isCensored) {
+            document.body.classList.add("censor-balance");
+            privBtn.classList.add("censored");
+            privIcon.textContent = "🙈";
+            privLabel.textContent = "Tersensor";
+
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+            let node;
+            while ((node = walker.nextNode())) {
+              if (!node.nodeValue || !node.nodeValue.trim()) continue;
+              const parent = node.parentElement;
+              if (!parent || ["SCRIPT", "STYLE", "INPUT", "TEXTAREA", "SELECT", "OPTION"].includes(parent.tagName)) continue;
+
+              if (!walkerMap.has(node)) {
+                walkerMap.set(node, node.nodeValue);
+              }
+              const orig = walkerMap.get(node);
+              if (MONEY_REGEX.test(orig)) {
+                MONEY_REGEX.lastIndex = 0;
+                node.nodeValue = orig.replace(MONEY_REGEX, "••••••");
+                parent.classList.add("moody-censored-val");
+              }
+            }
+          } else {
+            document.body.classList.remove("censor-balance");
+            privBtn.classList.remove("censored");
+            privIcon.textContent = "👁️";
+            privLabel.textContent = "Sensor Saldo";
+
+            const rootEl = document.getElementById("root");
+            if (rootEl) {
+              const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+              let node;
+              while ((node = walker.nextNode())) {
+                if (walkerMap.has(node)) {
+                  node.nodeValue = walkerMap.get(node);
+                }
+              }
+              rootEl.querySelectorAll(".moody-censored-val").forEach((el) => {
+                el.classList.remove("moody-censored-val");
+              });
+            }
+          }
+        }
+
+        function setCensoredState(val) {
+          isCensored = val;
+          try {
+            localStorage.setItem(PRIV_KEY, val ? "1" : "0");
+          } catch (e) {}
+          playPop(val ? 620 : 420, val ? 360 : 740);
+          applyCensorToDom();
+        }
+
+        privBtn.addEventListener("click", () => setCensoredState(!isCensored));
+
+        document.addEventListener("click", (e) => {
+          if (!isCensored) return;
+          if (e.target.closest && e.target.closest(".moody-censored-val")) {
+            setCensoredState(false);
+          }
+        });
+
+        const obs = new MutationObserver(() => {
+          if (isCensored) {
+            obs.disconnect();
+            applyCensorToDom();
+            const r = document.getElementById("root");
+            if (r) obs.observe(r, { childList: true, subtree: true, characterData: true });
+          }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+          const r = document.getElementById("root");
+          if (r) obs.observe(r, { childList: true, subtree: true, characterData: true });
+          applyCensorToDom();
+        });
+
+        setTimeout(applyCensorToDom, 400);
       })();
     </script>
   </body>
