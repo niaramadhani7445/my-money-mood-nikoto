@@ -1,33 +1,17 @@
-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: #FAF7FF;
-  color: #2A1647;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1 {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #2A1647 !important;
-  -webkit-text-stroke: 0;
-  filter: none;
-}
-
-h2, h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.02em;
-}
-
-button, input, select {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
-}
-
-.nikoto-float {
-  animation: floatSlow 3.2s ease-in-out infinite;
-}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Money Mood</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
