@@ -32,8 +32,8 @@ const DEFAULT_DATA = {
     weeklyBudget: 250000,
   },
   accounts: [
-    { id: "acc-cash", name: "Dompet / Tunai", balance: 0, color: "#FFB703" },
-    { id: "acc-bank", name: "Rekening Bank", balance: 0, color: "#FF5A4E" },
+    { id: "acc-cash", name: "Dompet / Tunai", balance: 0, color: "#FFE066" },
+    { id: "acc-bank", name: "Rekening Bank", balance: 0, color: "#FF2E93" },
   ],
   transactions: [],
   goals: [],
@@ -57,13 +57,13 @@ const INCOME_CATEGORIES = [
 ];
 
 const CATEGORY_COLORS = [
-  "#FF5A4E",
-  "#FFB703",
-  "#2EC4B6",
-  "#4ADE80",
+  "#FF2E93",
+  "#FFE066",
   "#A855F7",
-  "#38BDF8",
-  "#FB7185",
+  "#FFFFFF",
+  "#F472B6",
+  "#FACC15",
+  "#C084FC",
 ];
 
 const formatRp = (num) => {
@@ -110,8 +110,8 @@ function getFinancialLevel(pct) {
     return {
       level: 1,
       badge: "LEVEL 1 • AMAN BANGET",
-      color: "#4ADE80",
-      cardBg: "#2E7D7B",
+      color: "#FFE066",
+      cardBg: "#141218",
       defaultFace: "starry",
       defaultQuote: "Keuanganmu super aman! Pertahankan ritme hematnya ya ✨",
       tapReactions: [
@@ -125,8 +125,8 @@ function getFinancialLevel(pct) {
     return {
       level: 2,
       badge: "LEVEL 2 • MULAI WASPADA",
-      color: "#38BDF8",
-      cardBg: "#375684",
+      color: "#FFE066",
+      cardBg: "#3B0764",
       defaultFace: "calm",
       defaultQuote: "Sudah lewat setengah budget. Tetap ingat batas harianmu ya 👀",
       tapReactions: [
@@ -140,8 +140,8 @@ function getFinancialLevel(pct) {
     return {
       level: 3,
       badge: "LEVEL 3 • HATI-HATI!",
-      color: "#FACC15",
-      cardBg: "#854D0E",
+      color: "#FFE066",
+      cardBg: "#581C87",
       defaultFace: "surprised",
       defaultQuote: "Lampu kuning! Budget mingguanmu tinggal sedikit lagi nih ⚠️",
       tapReactions: [
@@ -155,8 +155,8 @@ function getFinancialLevel(pct) {
     return {
       level: 4,
       badge: "LEVEL 4 • KRITIS!",
-      color: "#FB923C",
-      cardBg: "#9A3412",
+      color: "#FF85C0",
+      cardBg: "#831843",
       defaultFace: "worried",
       defaultQuote: "Hampir tembus batas! Mode hemat ketat diaktifkan 🚨",
       tapReactions: [
@@ -169,8 +169,8 @@ function getFinancialLevel(pct) {
   return {
     level: 5,
     badge: "LEVEL 5 • OVERBUDGET!",
-    color: "#FF5A4E",
-    cardBg: "#881337",
+    color: "#FFE066",
+    cardBg: "#BE185D",
     defaultFace: "dizzy",
     defaultQuote: "Waduh, budget mingguan sudah terlewat! Saatnya evaluasi di Recap 😵‍💫",
     tapReactions: [
@@ -192,12 +192,12 @@ function NikotoMascot({ face, isBouncing, onTap }) {
       }`}
     >
       <svg
-        width="108"
-        height="108"
+        width="104"
+        height="104"
         viewBox="0 0 130 130"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_8px_14px_rgba(0,0,0,0.28)]"
+        className="drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]"
       >
         <defs>
           <linearGradient id="nikotoBody" x1="20" y1="15" x2="110" y2="115" gradientUnits="userSpaceOnUse">
@@ -206,8 +206,8 @@ function NikotoMascot({ face, isBouncing, onTap }) {
             <stop offset="100%" stopColor="#FF6B4A" />
           </linearGradient>
           <linearGradient id="nikotoBlush" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FF2E93" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#FF758F" stopOpacity="0.18" />
+            <stop offset="0%" stopColor="#FF2E93" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#FF758F" stopOpacity="0.2" />
           </linearGradient>
           <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#34D399" />
@@ -215,8 +215,8 @@ function NikotoMascot({ face, isBouncing, onTap }) {
           </radialGradient>
         </defs>
 
-        <path d="M16 26 L18 31 L23 33 L18 35 L16 40 L14 35 L9 33 L14 31 Z" fill="#FFE066" />
-        <path d="M114 20 L115.5 24 L119.5 25.5 L115.5 27 L114 31 L112.5 27 L108.5 25.5 L112.5 24 Z" fill="#38BDF8" />
+        <path d="M16 26 L18 31 L23 33 L18 35 L16 40 L14 35 L9 33 L14 31 Z" fill="#FF2E93" />
+        <path d="M114 20 L115.5 24 L119.5 25.5 L115.5 27 L114 31 L112.5 27 L108.5 25.5 L112.5 24 Z" fill="#FFE066" />
 
         <path
           d="M65 14 C73 14, 79 26, 88 26 C98 26, 108 20, 110 30 C112 40, 102 52, 106 62 C112 72, 120 79, 114 90 C108 101, 92 104, 82 108 C72 112, 58 112, 48 108 C38 104, 22 101, 16 90 C10 79, 18 72, 24 62 C28 52, 18 40, 20 30 C22 20, 32 26, 42 26 C51 26, 57 14, 65 14 Z"
@@ -226,20 +226,20 @@ function NikotoMascot({ face, isBouncing, onTap }) {
         <ellipse cx="36" cy="76" rx={face === "blush" ? "13" : "9"} ry={face === "blush" ? "8" : "5.5"} fill="url(#nikotoBlush)" />
         <ellipse cx="94" cy="76" rx={face === "blush" ? "13" : "9"} ry={face === "blush" ? "8" : "5.5"} fill="url(#nikotoBlush)" />
 
-        <path d={face === "worried" ? "M35 52 Q44 47 51 54" : "M36 49 Q45 44 53 48"} stroke="#2A0845" strokeWidth="3" strokeLinecap="round" />
-        <path d={face === "worried" ? "M95 52 Q86 47 79 54" : "M94 49 Q85 44 77 48"} stroke="#2A0845" strokeWidth="3" strokeLinecap="round" />
+        <path d={face === "worried" ? "M35 52 Q44 47 51 54" : "M36 49 Q45 44 53 48"} stroke="#141218" strokeWidth="3" strokeLinecap="round" />
+        <path d={face === "worried" ? "M95 52 Q86 47 79 54" : "M94 49 Q85 44 77 48"} stroke="#141218" strokeWidth="3" strokeLinecap="round" />
 
         {(face === "calm" || face === "blush" || face === "worried") && (
           <>
             <path d="M35 61 Q45 52 55 61 Q45 69 35 61 Z" fill="#FFFFFF" />
             <circle cx="45" cy="61" r="6" fill="url(#eyeGlow)" />
             <path d="M45 56 L46.3 59.7 L50 61 L46.3 62.3 L45 66 L43.7 62.3 L40 61 L43.7 59.7 Z" fill="#FFFFFF" />
-            <path d="M34 61 Q45 51 56 61" stroke="#2A0845" strokeWidth="3" strokeLinecap="round" />
+            <path d="M34 61 Q45 51 56 61" stroke="#141218" strokeWidth="3" strokeLinecap="round" />
 
             <path d="M75 61 Q85 52 95 61 Q85 69 75 61 Z" fill="#FFFFFF" />
             <circle cx="85" cy="61" r="6" fill="url(#eyeGlow)" />
             <path d="M85 56 L86.3 59.7 L90 61 L86.3 62.3 L85 66 L83.7 62.3 L80 61 L83.7 59.7 Z" fill="#FFFFFF" />
-            <path d="M74 61 Q85 51 96 61" stroke="#2A0845" strokeWidth="3" strokeLinecap="round" />
+            <path d="M74 61 Q85 51 96 61" stroke="#141218" strokeWidth="3" strokeLinecap="round" />
           </>
         )}
 
@@ -248,24 +248,24 @@ function NikotoMascot({ face, isBouncing, onTap }) {
             <path d="M35 61 Q45 52 55 61 Q45 69 35 61 Z" fill="#FFFFFF" />
             <circle cx="45" cy="61" r="6" fill="url(#eyeGlow)" />
             <path d="M45 56 L46.3 59.7 L50 61 L46.3 62.3 L45 66 L43.7 62.3 L40 61 L43.7 59.7 Z" fill="#FFFFFF" />
-            <path d="M34 61 Q45 51 56 61" stroke="#2A0845" strokeWidth="3" strokeLinecap="round" />
-            <path d="M76 62 Q85 55 94 62" stroke="#2A0845" strokeWidth="3.4" strokeLinecap="round" />
+            <path d="M34 61 Q45 51 56 61" stroke="#141218" strokeWidth="3" strokeLinecap="round" />
+            <path d="M76 62 Q85 55 94 62" stroke="#141218" strokeWidth="3.4" strokeLinecap="round" />
           </>
         )}
 
         {face === "laugh" && (
           <>
-            <path d="M36 62 Q45 53 54 62" stroke="#2A0845" strokeWidth="3.4" strokeLinecap="round" />
-            <path d="M76 62 Q85 53 94 62" stroke="#2A0845" strokeWidth="3.4" strokeLinecap="round" />
+            <path d="M36 62 Q45 53 54 62" stroke="#141218" strokeWidth="3.4" strokeLinecap="round" />
+            <path d="M76 62 Q85 53 94 62" stroke="#141218" strokeWidth="3.4" strokeLinecap="round" />
           </>
         )}
 
         {face === "surprised" && (
           <>
-            <circle cx="45" cy="61" r="8.5" fill="#FFFFFF" stroke="#2A0845" strokeWidth="2.5" />
+            <circle cx="45" cy="61" r="8.5" fill="#FFFFFF" stroke="#141218" strokeWidth="2.5" />
             <circle cx="45" cy="61" r="4.5" fill="#FF2E93" />
             <circle cx="43.5" cy="59.5" r="1.8" fill="#FFFFFF" />
-            <circle cx="85" cy="61" r="8.5" fill="#FFFFFF" stroke="#2A0845" strokeWidth="2.5" />
+            <circle cx="85" cy="61" r="8.5" fill="#FFFFFF" stroke="#141218" strokeWidth="2.5" />
             <circle cx="85" cy="61" r="4.5" fill="#FF2E93" />
             <circle cx="83.5" cy="59.5" r="1.8" fill="#FFFFFF" />
           </>
@@ -274,28 +274,28 @@ function NikotoMascot({ face, isBouncing, onTap }) {
         {face === "starry" && (
           <>
             <path d="M45 51 L48 58 L55 61 L48 64 L45 71 L42 64 L35 61 L42 58 Z" fill="#FF2E93" />
-            <path d="M85 51 L88 58 L95 61 L88 64 L85 71 L82 64 L75 61 L82 58 Z" fill="#06B6D4" />
+            <path d="M85 51 L88 58 L95 61 L88 64 L85 71 L82 64 L75 61 L82 58 Z" fill="#A855F7" />
           </>
         )}
 
         {face === "dizzy" && (
           <>
-            <path d="M39 56 L51 66 M51 56 L39 66" stroke="#2A0845" strokeWidth="3.2" strokeLinecap="round" />
-            <path d="M79 56 L91 66 M91 56 L79 66" stroke="#2A0845" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M39 56 L51 66 M51 56 L39 66" stroke="#141218" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M79 56 L91 66 M91 56 L79 66" stroke="#141218" strokeWidth="3.2" strokeLinecap="round" />
           </>
         )}
 
-        <circle cx="41" cy="72" r="2" fill="#2A0845" />
-        <circle cx="89" cy="72" r="2" fill="#2A0845" />
+        <circle cx="41" cy="72" r="2" fill="#141218" />
+        <circle cx="89" cy="72" r="2" fill="#141218" />
 
         {face === "laugh" ? (
-          <path d="M55 75 Q65 89 75 75 Z" fill="#FF2E93" stroke="#2A0845" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M55 75 Q65 89 75 75 Z" fill="#FF2E93" stroke="#141218" strokeWidth="2.4" strokeLinejoin="round" />
         ) : face === "surprised" ? (
-          <ellipse cx="65" cy="80" rx="5" ry="6" fill="#FF2E93" stroke="#2A0845" strokeWidth="2.4" />
+          <ellipse cx="65" cy="80" rx="5" ry="6" fill="#FF2E93" stroke="#141218" strokeWidth="2.4" />
         ) : face === "worried" || face === "dizzy" ? (
-          <path d="M58 82 Q65 76 72 82" stroke="#2A0845" strokeWidth="2.8" strokeLinecap="round" />
+          <path d="M58 82 Q65 76 72 82" stroke="#141218" strokeWidth="2.8" strokeLinecap="round" />
         ) : (
-          <path d="M57 77 Q61 83 65 78 Q69 83 73 77" stroke="#2A0845" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M57 77 Q61 83 65 78 Q69 83 73 77" stroke="#141218" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         )}
       </svg>
     </button>
@@ -606,7 +606,7 @@ export default function App() {
   const handleAddAccount = (e) => {
     e.preventDefault();
     if (!newAccName.trim()) return;
-    const colors = ["#FFB703", "#FF5A4E", "#2EC4B6", "#4ADE80", "#A855F7"];
+    const colors = ["#FFE066", "#FF2E93", "#A855F7", "#FFFFFF", "#F472B6"];
     setData((prev) => ({
       ...prev,
       accounts: [
@@ -703,20 +703,20 @@ export default function App() {
       className="min-h-screen pb-24"
       style={{
         background:
-          "linear-gradient(180deg, #5B9BF8 0%, #86BDFD 38%, #6AA8F8 72%, #18181B 72%, #111114 100%)",
+          "linear-gradient(180deg, #7C3AED 0%, #9333EA 40%, #6D28D9 70%, #141218 70%, #0D0B10 100%)",
       }}
     >
-      {/* Top Bar ala Game Poster */}
+      {/* Top Bar Pink-Kuning-Hitam */}
       <header className="sticky top-0 z-20 px-4 pt-3 pb-2">
-        <div className="max-w-xl mx-auto bg-[#FF5A4E] text-white rounded-full px-4 py-2.5 shadow-[0_6px_0_#C83228] flex items-center justify-between">
+        <div className="max-w-xl mx-auto bg-[#FF2E93] text-white rounded-full px-4 py-2.5 border-2 border-[#141218] shadow-[0_5px_0_#141218] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+            <span className="bg-[#141218] text-[#FFE066] px-3 py-0.5 rounded-full text-[11px] font-extrabold">
               ✨ {data.profile.name}
             </span>
           </div>
           <button
             onClick={() => openModal("expense")}
-            className="flex items-center gap-1 bg-[#FFE066] hover:bg-[#FFD13B] text-[#1E1B2E] px-3.5 py-1 rounded-full text-xs font-extrabold shadow-[0_3px_0_#D99B00] transition active:translate-y-0.5"
+            className="flex items-center gap-1 bg-[#FFE066] hover:bg-[#FFD13B] text-[#141218] px-3.5 py-1 rounded-full text-xs font-extrabold border-2 border-[#141218] shadow-[0_3px_0_#141218] transition active:translate-y-0.5"
           >
             <Plus className="w-3.5 h-3.5" /> CATAT
           </button>
@@ -724,7 +724,7 @@ export default function App() {
       </header>
 
       <main className="max-w-xl mx-auto px-4 pt-2 space-y-5">
-        {/* Judul Besar Outlined */}
+        {/* Judul Besar */}
         <div className="text-center py-1">
           <h1 className="text-3xl sm:text-4xl tracking-tight leading-none">
             MY MONEY MOOD!
@@ -734,14 +734,76 @@ export default function App() {
         {/* TAB HOME */}
         {tab === "home" && (
           <>
-            {/* Kartu Maskot (Warna Dinamis Sesuai Level) */}
+            {/* HERO HIGHLIGHT: TOTAL SALDO BESAR */}
+            <div className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase tracking-wider bg-[#FFE066] text-[#141218] px-3 py-1 rounded-full border-2 border-[#141218]">
+                  SISA SALDO KAMU
+                </span>
+                <button
+                  onClick={() => setTab("accounts")}
+                  className="text-xs font-extrabold text-[#7C3AED] hover:underline"
+                >
+                  Detail Rekening →
+                </button>
+              </div>
+
+              <div>
+                <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141218] break-words">
+                  {formatRp(stats.totalBalance)}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <div className="bg-[#FAF5FF] rounded-2xl p-3 border-2 border-[#141218]">
+                  <p className="text-[10px] font-extrabold text-[#7C3AED] uppercase flex items-center gap-1">
+                    <TrendingUp className="w-3.5 h-3.5" /> Masuk Bulan Ini
+                  </p>
+                  <p className="text-base sm:text-lg font-extrabold text-[#141218] mt-0.5">
+                    {formatRp(stats.monthIncome)}
+                  </p>
+                </div>
+                <div className="bg-[#FFF0F7] rounded-2xl p-3 border-2 border-[#141218]">
+                  <p className="text-[10px] font-extrabold text-[#FF2E93] uppercase flex items-center gap-1">
+                    <TrendingDown className="w-3.5 h-3.5" /> Keluar Bulan Ini
+                  </p>
+                  <p className="text-base sm:text-lg font-extrabold text-[#FF2E93] mt-0.5">
+                    {formatRp(stats.monthExpense)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Tombol Cepat */}
+            <div className="grid grid-cols-3 gap-2.5">
+              <button
+                onClick={() => openModal("expense")}
+                className="flex items-center justify-center gap-1.5 bg-[#FF2E93] hover:bg-[#E61E80] text-white py-3 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-[#141218] shadow-[0_5px_0_#141218] transition active:translate-y-0.5"
+              >
+                <Minus className="w-4 h-4" /> KELUAR
+              </button>
+              <button
+                onClick={() => openModal("income")}
+                className="flex items-center justify-center gap-1.5 bg-[#FFE066] hover:bg-[#FACC15] text-[#141218] py-3 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-[#141218] shadow-[0_5px_0_#141218] transition active:translate-y-0.5"
+              >
+                <Plus className="w-4 h-4" /> MASUK
+              </button>
+              <button
+                onClick={() => openModal("transfer")}
+                className="flex items-center justify-center gap-1.5 bg-white hover:bg-[#F3E8FF] text-[#141218] py-3 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-[#141218] shadow-[0_5px_0_#141218] transition active:translate-y-0.5"
+              >
+                <ArrowLeftRight className="w-4 h-4" /> TRANSFER
+              </button>
+            </div>
+
+            {/* Kartu Maskot + Status Level */}
             <div
-              className="rounded-3xl p-5 text-white shadow-[0_8px_0_rgba(0,0,0,0.2)] border-2 border-white/25 transition-all duration-300 space-y-3"
+              className="rounded-3xl p-5 text-white border-3 border-[#141218] shadow-[0_8px_0_#141218] transition-all duration-300 space-y-3"
               style={{ backgroundColor: finLevel.cardBg }}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-black/25"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-white/15"
                   style={{ color: finLevel.color }}
                 >
                   {finLevel.level <= 2 ? (
@@ -753,8 +815,8 @@ export default function App() {
                   )}
                   {finLevel.badge}
                 </span>
-                <span className="text-[11px] text-white/85 font-bold flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[#FFE066]" /> Tap aku!
+                <span className="text-[11px] text-[#FFE066] font-bold flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" /> Tap aku!
                 </span>
               </div>
 
@@ -772,111 +834,56 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3 Kartu Saldo Warna Biru Tua (Gaya 3 Kartu Overcooked) */}
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="bg-[#3B5984] text-white rounded-2xl p-3.5 shadow-[0_6px_0_#243A59] text-center">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#B8D4FA]">
-                  TOTAL SALDO
-                </p>
-                <p className="text-sm sm:text-base font-extrabold text-[#FFE066] mt-1 break-words">
-                  {formatRp(stats.totalBalance)}
-                </p>
-              </div>
-              <div className="bg-[#2E7D7B] text-white rounded-2xl p-3.5 shadow-[0_6px_0_#1D5453] text-center">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#A7F3D0]">
-                  MASUK
-                </p>
-                <p className="text-sm sm:text-base font-extrabold text-white mt-1 break-words">
-                  {formatRp(stats.monthIncome)}
-                </p>
-              </div>
-              <div className="bg-[#C83E4D] text-white rounded-2xl p-3.5 shadow-[0_6px_0_#8C2430] text-center">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#FECDD3]">
-                  KELUAR
-                </p>
-                <p className="text-sm sm:text-base font-extrabold text-white mt-1 break-words">
-                  {formatRp(stats.monthExpense)}
-                </p>
-              </div>
-            </div>
-
-            {/* Tombol Cepat */}
-            <div className="grid grid-cols-3 gap-2.5">
-              <button
-                onClick={() => openModal("expense")}
-                className="flex items-center justify-center gap-1.5 bg-[#FF5A4E] hover:bg-[#F0483C] text-white py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-[0_5px_0_#B82B22] transition active:translate-y-0.5"
-              >
-                <Minus className="w-4 h-4" /> KELUAR
-              </button>
-              <button
-                onClick={() => openModal("income")}
-                className="flex items-center justify-center gap-1.5 bg-[#22C55E] hover:bg-[#16A34A] text-white py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-[0_5px_0_#15803D] transition active:translate-y-0.5"
-              >
-                <Plus className="w-4 h-4" /> MASUK
-              </button>
-              <button
-                onClick={() => openModal("transfer")}
-                className="flex items-center justify-center gap-1.5 bg-[#FFE066] hover:bg-[#FACC15] text-[#1E1B2E] py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-[0_5px_0_#CA8A04] transition active:translate-y-0.5"
-              >
-                <ArrowLeftRight className="w-4 h-4" /> TRANSFER
-              </button>
-            </div>
-
-            {/* Kartu Krem Hangat: Panduan Jajan & Solusi Hari Ini */}
-            <div className="bg-[#FFF4D6] text-[#1E1B2E] rounded-3xl p-5 shadow-[0_8px_0_#D9B973] space-y-4">
+            {/* Kartu Kuning Cerah: Panduan Jajan & Solusi Hari Ini */}
+            <div className="bg-[#FFE066] text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-[#E63946]" />
+                  <Lightbulb className="w-5 h-5 text-[#141218]" />
                   <h2 className="text-base font-extrabold uppercase tracking-tight">
-                    Panduan Jajan Hari Ini
+                    Jatah Jajan Hari Ini
                   </h2>
                 </div>
-                <span className="text-[11px] font-bold bg-[#1E1B2E] text-[#FFE066] px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-extrabold bg-[#141218] text-white px-2.5 py-0.5 rounded-full">
                   Sisa {stats.daysLeft} hari
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="bg-white/80 rounded-2xl p-2.5 border-2 border-[#E6D19C]">
-                  <p className="text-[10px] font-bold text-[#6B5B3E]">Jatah Hari Ini</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#1E1B2E] mt-0.5">
-                    {formatRp(stats.dailyAllowance)}
+              {/* Highlight Sisa Boleh Jajan Besar */}
+              <div className="bg-white rounded-2xl p-4 border-2 border-[#141218] flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-extrabold uppercase text-[#7C3AED]">
+                    Sisa Boleh Jajan Hari Ini
                   </p>
-                </div>
-                <div className="bg-[#FFE4E6] rounded-2xl p-2.5 border-2 border-[#FDA4AF]">
-                  <p className="text-[10px] font-bold text-[#9F1239]">Terpakai</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#E11D48] mt-0.5">
-                    {formatRp(stats.todayExpense)}
-                  </p>
-                </div>
-                <div className="bg-[#DCFCE7] rounded-2xl p-2.5 border-2 border-[#86EFAC]">
-                  <p className="text-[10px] font-bold text-[#166534]">Sisa Aman</p>
                   <p
-                    className={`text-xs sm:text-sm font-extrabold mt-0.5 ${
-                      stats.isOverToday ? "text-[#E11D48]" : "text-[#15803D]"
+                    className={`text-2xl sm:text-3xl font-extrabold mt-0.5 ${
+                      stats.isOverToday ? "text-[#FF2E93]" : "text-[#141218]"
                     }`}
                   >
                     {formatRp(stats.todayRemaining)}
                   </p>
                 </div>
+                <div className="text-right text-xs font-bold text-[#52525B]">
+                  <div>Jatah: {formatRp(stats.dailyAllowance)}</div>
+                  <div className="text-[#FF2E93]">Pakai: {formatRp(stats.todayExpense)}</div>
+                </div>
               </div>
 
               {stats.dailyAllowance > 0 && (
-                <div className="bg-[#3B5984] text-white rounded-2xl p-3.5 space-y-1.5">
+                <div className="bg-[#141218] text-white rounded-2xl p-3.5 space-y-1.5">
                   <p className="text-[11px] font-extrabold text-[#FFE066] uppercase">
                     Perkiraan Pembagian Harian:
                   </p>
-                  <div className="grid grid-cols-3 gap-2 text-[11px]">
+                  <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <span className="text-white/70 block text-[10px]">Makan (60%)</span>
+                      <span className="text-white/65 block text-[10px]">Makan (60%)</span>
                       <b>{formatRp(Math.floor(stats.dailyAllowance * 0.6))}</b>
                     </div>
                     <div>
-                      <span className="text-white/70 block text-[10px]">Transport (25%)</span>
+                      <span className="text-white/65 block text-[10px]">Transport (25%)</span>
                       <b>{formatRp(Math.floor(stats.dailyAllowance * 0.25))}</b>
                     </div>
                     <div>
-                      <span className="text-white/70 block text-[10px]">Jajan (15%)</span>
+                      <span className="text-white/65 block text-[10px]">Jajan (15%)</span>
                       <b>{formatRp(Math.floor(stats.dailyAllowance * 0.15))}</b>
                     </div>
                   </div>
@@ -884,37 +891,36 @@ export default function App() {
               )}
 
               <div className="space-y-2">
-                <p className="text-[11px] font-extrabold text-[#C83228] uppercase">
+                <p className="text-[11px] font-extrabold text-[#141218] uppercase">
                   Yang Harus Dilakukan:
                 </p>
                 {actionPlan.map((tip, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 text-xs font-medium text-[#2D261E] leading-relaxed"
+                    className="flex items-start gap-2 text-xs font-semibold text-[#141218] leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
                     <span>{tip}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Section Gelap Bawah (Gaya Bagian KHAOSIKI di Referensi) */}
-            <div className="bg-[#18181B] text-white rounded-3xl p-5 border-2 border-white/10 shadow-xl space-y-4">
-              {/* Meteran Batas Mingguan */}
+            {/* Section Hitam Bawah: Batas Mingguan & Transaksi */}
+            <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 shadow-xl space-y-4">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-sm font-extrabold text-[#FFE066] uppercase">
                       Batas Mingguan ({stats.rawPercent}%)
                     </h2>
-                    <p className="text-xs text-white/70">
+                    <p className="text-xs text-white/75">
                       {formatRp(stats.weekExpense)} / {formatRp(data.profile.weeklyBudget)}
                     </p>
                   </div>
                   <button
                     onClick={() => setTab("settings")}
-                    className="text-xs font-extrabold bg-[#FF5A4E] text-white px-3 py-1.5 rounded-xl"
+                    className="text-xs font-extrabold bg-[#FF2E93] text-white px-3 py-1.5 rounded-xl"
                   >
                     Atur Batas
                   </button>
@@ -924,7 +930,10 @@ export default function App() {
                     className="h-full rounded-full transition-all duration-500"
                     style={{
                       width: `${stats.budgetPercent}%`,
-                      backgroundColor: finLevel.color,
+                      background:
+                        stats.rawPercent >= 90
+                          ? "#FF2E93"
+                          : "linear-gradient(90deg, #FFE066, #FF2E93)",
                     }}
                   />
                 </div>
@@ -932,7 +941,6 @@ export default function App() {
 
               <hr className="border-white/10" />
 
-              {/* Transaksi Terbaru */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-extrabold text-white uppercase">
@@ -940,7 +948,7 @@ export default function App() {
                   </h2>
                   <button
                     onClick={() => setTab("recap")}
-                    className="text-xs font-bold text-[#38BDF8] hover:underline"
+                    className="text-xs font-bold text-[#FFE066] hover:underline"
                   >
                     Lihat Recap →
                   </button>
@@ -970,10 +978,10 @@ export default function App() {
                             <span
                               className={`text-sm font-extrabold ${
                                 tx.type === "income"
-                                  ? "text-[#4ADE80]"
+                                  ? "text-[#FFE066]"
                                   : tx.type === "expense"
-                                  ? "text-[#FF5A4E]"
-                                  : "text-[#38BDF8]"
+                                  ? "text-[#FF5EBA]"
+                                  : "text-[#C084FC]"
                               }`}
                             >
                               {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
@@ -981,7 +989,7 @@ export default function App() {
                             </span>
                             <button
                               onClick={() => handleDeleteTx(tx)}
-                              className="text-white/40 hover:text-[#FF5A4E] p-1"
+                              className="text-white/40 hover:text-[#FF2E93] p-1"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -999,7 +1007,7 @@ export default function App() {
         {/* TAB RECAP */}
         {tab === "recap" && (
           <div className="space-y-4">
-            <div className="flex bg-[#3B5984] p-1.5 rounded-2xl shadow-[0_5px_0_#243A59]">
+            <div className="flex bg-[#141218] p-1.5 rounded-2xl border-2 border-white/15">
               {[
                 { id: "week", label: "MINGGU INI" },
                 { id: "month", label: "BULAN INI" },
@@ -1009,8 +1017,8 @@ export default function App() {
                   onClick={() => setRecapPeriod(p.id)}
                   className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition ${
                     recapPeriod === p.id
-                      ? "bg-[#FFE066] text-[#1E1B2E]"
-                      : "text-white/80"
+                      ? "bg-[#FFE066] text-[#141218]"
+                      : "text-white/75"
                   }`}
                 >
                   {p.label}
@@ -1018,37 +1026,34 @@ export default function App() {
               ))}
             </div>
 
-            <div className="bg-[#FFF4D6] text-[#1E1B2E] rounded-3xl p-5 shadow-[0_8px_0_#D9B973] flex items-center gap-4">
-              <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-extrabold shrink-0 bg-[#18181B]"
-                style={{ color: finLevel.color }}
-              >
+            <div className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] flex items-center gap-4">
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-extrabold shrink-0 bg-[#FF2E93] text-white border-2 border-[#141218]">
                 {recapData.grade}
               </div>
               <div>
-                <p className="text-xs font-extrabold text-[#C83228] uppercase">
+                <p className="text-xs font-extrabold text-[#7C3AED] uppercase">
                   Rapor Keuangan ({recapData.count} transaksi)
                 </p>
-                <p className="text-sm font-bold text-[#1E1B2E] mt-0.5 leading-snug">
+                <p className="text-sm font-bold text-[#141218] mt-0.5 leading-snug">
                   {recapData.gradeMsg}
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="bg-[#2E7D7B] text-white rounded-2xl p-3.5 shadow-[0_5px_0_#1D5453]">
-                <p className="text-[10px] font-bold text-[#A7F3D0] uppercase">Masuk</p>
+              <div className="bg-[#FFE066] text-[#141218] rounded-2xl p-3.5 border-2 border-[#141218] shadow-[0_5px_0_#141218]">
+                <p className="text-[10px] font-extrabold uppercase">Masuk</p>
                 <p className="text-sm font-extrabold mt-1">{formatRp(recapData.income)}</p>
               </div>
-              <div className="bg-[#C83E4D] text-white rounded-2xl p-3.5 shadow-[0_5px_0_#8C2430]">
-                <p className="text-[10px] font-bold text-[#FECDD3] uppercase">Keluar</p>
+              <div className="bg-[#FF2E93] text-white rounded-2xl p-3.5 border-2 border-[#141218] shadow-[0_5px_0_#141218]">
+                <p className="text-[10px] font-extrabold uppercase">Keluar</p>
                 <p className="text-sm font-extrabold mt-1">{formatRp(recapData.expense)}</p>
               </div>
-              <div className="bg-[#18181B] text-white rounded-2xl p-3.5 border border-white/15">
-                <p className="text-[10px] font-bold text-[#FFE066] uppercase">Selisih</p>
+              <div className="bg-[#141218] text-white rounded-2xl p-3.5 border-2 border-white/15">
+                <p className="text-[10px] font-extrabold text-[#FFE066] uppercase">Selisih</p>
                 <p
                   className={`text-sm font-extrabold mt-1 ${
-                    recapData.net >= 0 ? "text-[#4ADE80]" : "text-[#FF5A4E]"
+                    recapData.net >= 0 ? "text-[#FFE066]" : "text-[#FF5EBA]"
                   }`}
                 >
                   {recapData.net >= 0 ? "+" : ""}
@@ -1057,7 +1062,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#18181B] text-white rounded-3xl p-5 border border-white/15 space-y-3.5">
+            <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3.5">
               <h2 className="text-sm font-extrabold text-[#FFE066] uppercase">
                 Pengeluaran per Kategori
               </h2>
@@ -1098,9 +1103,11 @@ export default function App() {
         {/* TAB REKENING */}
         {tab === "accounts" && (
           <div className="space-y-4">
-            <div className="bg-[#3B5984] text-white rounded-3xl p-5 shadow-[0_8px_0_#243A59] space-y-3">
-              <h2 className="text-base font-extrabold uppercase">Rekening & Dompet</h2>
-              <p className="text-xs text-white/80">
+            <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3">
+              <h2 className="text-base font-extrabold text-[#FFE066] uppercase">
+                Rekening & Dompet
+              </h2>
+              <p className="text-xs text-white/75">
                 Bebas tambah, ubah saldo, atau hapus sesuai yang kamu pakai.
               </p>
 
@@ -1108,8 +1115,8 @@ export default function App() {
                 {data.accounts.map((acc) => (
                   <div
                     key={acc.id}
-                    className="p-4 rounded-2xl bg-[#18181B]/75 border border-white/15 flex items-center justify-between gap-2"
-                    style={{ borderLeft: `6px solid ${acc.color || "#FFB703"}` }}
+                    className="p-4 rounded-2xl bg-white/8 border border-white/15 flex items-center justify-between gap-2"
+                    style={{ borderLeft: `6px solid ${acc.color || "#FFE066"}` }}
                   >
                     {editingAccId === acc.id ? (
                       <div className="flex-1 flex flex-wrap gap-2">
@@ -1117,17 +1124,17 @@ export default function App() {
                           type="text"
                           value={editAccName}
                           onChange={(e) => setEditAccName(e.target.value)}
-                          className="flex-1 min-w-[120px] px-3 py-1.5 rounded-xl bg-white text-sm text-[#1E1B2E] font-bold"
+                          className="flex-1 min-w-[120px] px-3 py-1.5 rounded-xl bg-white text-sm text-[#141218] font-bold"
                         />
                         <input
                           type="number"
                           value={editAccBalance}
                           onChange={(e) => setEditAccBalance(e.target.value)}
-                          className="w-32 px-3 py-1.5 rounded-xl bg-white text-sm text-[#1E1B2E] font-bold"
+                          className="w-32 px-3 py-1.5 rounded-xl bg-white text-sm text-[#141218] font-bold"
                         />
                         <button
                           onClick={() => handleSaveEditAccount(acc.id)}
-                          className="p-2 bg-[#22C55E] text-white rounded-xl"
+                          className="p-2 bg-[#FFE066] text-[#141218] rounded-xl"
                         >
                           <Check className="w-4 h-4" />
                         </button>
@@ -1136,7 +1143,7 @@ export default function App() {
                       <>
                         <div>
                           <p className="text-sm font-bold text-white">{acc.name}</p>
-                          <p className="text-base font-extrabold text-[#FFE066]">
+                          <p className="text-lg font-extrabold text-[#FFE066]">
                             {formatRp(acc.balance)}
                           </p>
                         </div>
@@ -1147,13 +1154,13 @@ export default function App() {
                               setEditAccName(acc.name);
                               setEditAccBalance(String(acc.balance));
                             }}
-                            className="p-2 text-[#38BDF8] hover:bg-white/10 rounded-xl"
+                            className="p-2 text-[#FFE066] hover:bg-white/10 rounded-xl"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDeleteAccount(acc.id)}
-                            className="p-2 text-[#FF5A4E] hover:bg-white/10 rounded-xl"
+                            className="p-2 text-[#FF5EBA] hover:bg-white/10 rounded-xl"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1167,7 +1174,7 @@ export default function App() {
 
             <form
               onSubmit={handleAddAccount}
-              className="bg-[#FFF4D6] text-[#1E1B2E] rounded-3xl p-5 shadow-[0_8px_0_#D9B973] space-y-3"
+              className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3"
             >
               <h3 className="text-sm font-extrabold uppercase">
                 + Tambah Rekening / E-Wallet
@@ -1177,7 +1184,7 @@ export default function App() {
                 placeholder="Nama (contoh: BCA, GoPay, Dana, Tunai)"
                 value={newAccName}
                 onChange={(e) => setNewAccName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-semibold text-[#1E1B2E]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
                 required
               />
               <input
@@ -1185,11 +1192,11 @@ export default function App() {
                 placeholder="Saldo awal (opsional)"
                 value={newAccBalance}
                 onChange={(e) => setNewAccBalance(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-semibold text-[#1E1B2E]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
               />
               <button
                 type="submit"
-                className="w-full bg-[#FF5A4E] text-white py-2.5 rounded-2xl text-sm font-extrabold shadow-[0_4px_0_#B82B22]"
+                className="w-full bg-[#FF2E93] text-white py-2.5 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
               >
                 SIMPAN REKENING
               </button>
@@ -1202,7 +1209,7 @@ export default function App() {
           <div className="space-y-4">
             <form
               onSubmit={handleAddGoal}
-              className="bg-[#FFF4D6] text-[#1E1B2E] rounded-3xl p-5 shadow-[0_8px_0_#D9B973] space-y-3"
+              className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3"
             >
               <h2 className="text-base font-extrabold uppercase">Target Tabungan</h2>
               <input
@@ -1210,7 +1217,7 @@ export default function App() {
                 placeholder="Mau nabung buat apa? (contoh: iPad, Liburan)"
                 value={newGoalName}
                 onChange={(e) => setNewGoalName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-semibold text-[#1E1B2E]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
                 required
               />
               <input
@@ -1218,12 +1225,12 @@ export default function App() {
                 placeholder="Target nominal (Rp)"
                 value={newGoalTarget}
                 onChange={(e) => setNewGoalTarget(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-semibold text-[#1E1B2E]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
                 required
               />
               <button
                 type="submit"
-                className="w-full bg-[#FF5A4E] text-white py-2.5 rounded-2xl text-sm font-extrabold shadow-[0_4px_0_#B82B22]"
+                className="w-full bg-[#FF2E93] text-white py-2.5 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
               >
                 + BUAT TARGET
               </button>
@@ -1234,7 +1241,7 @@ export default function App() {
               return (
                 <div
                   key={g.id}
-                  className="bg-[#18181B] text-white rounded-3xl p-5 border border-white/15 space-y-3"
+                  className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3"
                 >
                   <div className="flex justify-between items-start">
                     <div>
@@ -1250,14 +1257,14 @@ export default function App() {
                           goals: prev.goals.filter((x) => x.id !== g.id),
                         }))
                       }
-                      className="text-white/40 hover:text-[#FF5A4E]"
+                      className="text-white/40 hover:text-[#FF2E93]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="w-full h-3 bg-white/15 rounded-full overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#4ADE80] transition-all"
+                      className="h-full rounded-full bg-[#FFE066] transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -1266,7 +1273,7 @@ export default function App() {
                       <button
                         key={amt}
                         onClick={() => handleAddGoalProgress(g.id, amt)}
-                        className="flex-1 bg-[#2E7D7B] hover:bg-[#389491] text-white py-1.5 rounded-xl text-xs font-extrabold"
+                        className="flex-1 bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-1.5 rounded-xl text-xs font-extrabold"
                       >
                         +{amt / 1000}rb
                       </button>
@@ -1283,55 +1290,55 @@ export default function App() {
           <div className="space-y-4">
             <form
               onSubmit={handleSaveProfile}
-              className="bg-[#FFF4D6] text-[#1E1B2E] rounded-3xl p-5 shadow-[0_8px_0_#D9B973] space-y-4"
+              className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4"
             >
               <h2 className="text-base font-extrabold uppercase">
                 Profil & Batas Budget
               </h2>
               <div>
-                <label className="block text-xs font-bold text-[#6B5B3E] mb-1">
+                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
                   Nama Panggilan
                 </label>
                 <input
                   type="text"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-bold text-[#1E1B2E]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#6B5B3E] mb-1">
+                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
                   Batas Budget Mingguan (Rp)
                 </label>
                 <input
                   type="number"
                   value={editBudget}
                   onChange={(e) => setEditBudget(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-bold text-[#1E1B2E]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full bg-[#FF5A4E] text-white py-2.5 rounded-2xl text-sm font-extrabold shadow-[0_4px_0_#B82B22]"
+                className="w-full bg-[#FF2E93] text-white py-2.5 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
               >
                 {savedNotice ? "✓ TERSIMPAN!" : "SIMPAN PENGATURAN"}
               </button>
             </form>
 
-            <div className="bg-[#18181B] text-white rounded-3xl p-5 border border-white/15 space-y-3">
+            <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3">
               <h3 className="text-sm font-extrabold text-[#FFE066] uppercase">
                 Backup & Reset Data
               </h3>
               <div className="flex gap-2.5">
                 <button
                   onClick={handleExport}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#3B5984] text-white py-2.5 rounded-2xl text-xs font-extrabold"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#7C3AED] text-white py-2.5 rounded-2xl text-xs font-extrabold"
                 >
                   <Download className="w-4 h-4" /> EXPORT
                 </button>
                 <button
                   onClick={handleReset}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#C83E4D] text-white py-2.5 rounded-2xl text-xs font-extrabold"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#FF2E93] text-white py-2.5 rounded-2xl text-xs font-extrabold"
                 >
                   <RotateCcw className="w-4 h-4" /> RESET
                 </button>
@@ -1343,10 +1350,10 @@ export default function App() {
 
       {/* Modal Catat Transaksi */}
       {showTxModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
           <form
             onSubmit={handleAddTransaction}
-            className="w-full max-w-md bg-[#FFF4D6] text-[#1E1B2E] border-4 border-[#18181B] rounded-3xl p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-md bg-white text-[#141218] border-4 border-[#141218] rounded-3xl p-5 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-extrabold uppercase">
@@ -1360,7 +1367,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowTxModal(false)}
-                className="p-1.5 text-[#1E1B2E] hover:bg-black/10 rounded-xl"
+                className="p-1.5 text-[#141218] hover:bg-black/10 rounded-xl"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1380,10 +1387,10 @@ export default function App() {
                     if (t.id === "income") setTxCategory(INCOME_CATEGORIES[0]);
                     if (t.id === "expense") setTxCategory(EXPENSE_CATEGORIES[0]);
                   }}
-                  className={`py-2 rounded-xl text-xs font-extrabold transition ${
+                  className={`py-2 rounded-xl text-xs font-extrabold border-2 border-[#141218] transition ${
                     txType === t.id
-                      ? "bg-[#FF5A4E] text-white shadow-[0_3px_0_#B82B22]"
-                      : "bg-white text-[#1E1B2E]"
+                      ? "bg-[#FF2E93] text-white shadow-[0_3px_0_#141218]"
+                      : "bg-[#FAF5FF] text-[#141218]"
                   }`}
                 >
                   {t.label}
@@ -1396,7 +1403,7 @@ export default function App() {
               placeholder="Nominal (contoh: 25000)"
               value={txAmount}
               onChange={(e) => setTxAmount(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl bg-white border-2 border-[#E6D19C] text-base font-extrabold text-[#1E1B2E]"
+              className="w-full px-4 py-3 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-lg font-extrabold text-[#141218]"
               required
               autoFocus
             />
@@ -1405,7 +1412,7 @@ export default function App() {
               <select
                 value={txCategory}
                 onChange={(e) => setTxCategory(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-bold text-[#1E1B2E]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
               >
                 {(txType === "income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES).map((cat) => (
                   <option key={cat} value={cat}>
@@ -1416,13 +1423,13 @@ export default function App() {
             )}
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-extrabold text-[#6B5B3E]">
+              <label className="block text-xs font-extrabold text-[#7C3AED]">
                 {txType === "transfer" ? "Dari Rekening" : "Pilih Rekening"}
               </label>
               <select
                 value={txAccount}
                 onChange={(e) => setTxAccount(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-bold text-[#1E1B2E]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
               >
                 {data.accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -1434,13 +1441,13 @@ export default function App() {
 
             {txType === "transfer" && (
               <div className="space-y-1.5">
-                <label className="block text-xs font-extrabold text-[#6B5B3E]">
+                <label className="block text-xs font-extrabold text-[#7C3AED]">
                   Ke Rekening
                 </label>
                 <select
                   value={txToAccount}
                   onChange={(e) => setTxToAccount(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-bold text-[#1E1B2E]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
                 >
                   {data.accounts.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -1456,12 +1463,12 @@ export default function App() {
               placeholder="Catatan singkat (opsional)"
               value={txNote}
               onChange={(e) => setTxNote(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6D19C] text-sm font-semibold text-[#1E1B2E]"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
             />
 
             <button
               type="submit"
-              className="w-full bg-[#22C55E] text-white py-3 rounded-2xl text-sm font-extrabold shadow-[0_4px_0_#15803D]"
+              className="w-full bg-[#FFE066] text-[#141218] py-3 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
             >
               SIMPAN TRANSAKSI
             </button>
@@ -1469,8 +1476,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Navigasi Bawah Gelap Tegas */}
-      <nav className="fixed bottom-0 inset-x-0 bg-[#111114] border-t-2 border-white/10 px-2 py-2 z-30">
+      {/* Navigasi Bawah Hitam-Pink */}
+      <nav className="fixed bottom-0 inset-x-0 bg-[#141218] border-t-2 border-white/15 px-2 py-2 z-30">
         <div className="max-w-xl mx-auto grid grid-cols-5 gap-1">
           {[
             { id: "home", label: "Home", icon: Home },
@@ -1487,7 +1494,7 @@ export default function App() {
                 onClick={() => setTab(item.id)}
                 className={`flex flex-col items-center py-1.5 rounded-2xl transition ${
                   active
-                    ? "bg-[#FF5A4E] text-white font-extrabold"
+                    ? "bg-[#FF2E93] text-white font-extrabold"
                     : "text-white/60"
                 }`}
               >
