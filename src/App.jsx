@@ -697,12 +697,25 @@ function NikotoMascot({ face = "calm", isBouncing = false, onTap, size = 104, pa
   );
 }
 
-/* OPENING / ONBOARDING INTERAKTIF (NEXT -> NEXT -> MULAI) */
-function OnboardingModal({
-  profile,
-  onFinish,
-  onQuickSave,
-}) {
+/* Komponen Tampilan Uang: Otomatis menampilkan setara Rupiah di bawahnya saat Mode Luar Negeri aktif */
+function MoneyVal({ amount, prefix = "", isTravel, formatMoney, className = "", subClassName = "" }) {
+  return (
+    <span className={`inline-flex flex-col leading-tight ${className}`}>
+      <span>
+        {prefix}
+        {formatMoney(amount)}
+      </span>
+      {isTravel && (
+        <span className={`text-[10px] font-bold opacity-75 mt-0.5 ${subClassName}`}>
+          ≈ {prefix}
+          {formatIDR(amount)}
+        </span>
+      )}
+    </span>
+  );
+}
+
+function OnboardingModal({ profile, onFinish, onQuickSave }) {
   const [step, setStep] = useState(0);
   const [quickName, setQuickName] = useState(profile.name === "Teman Moody" ? "" : profile.name);
   const [quickBudget, setQuickBudget] = useState(String(profile.weeklyBudget || 250000));
@@ -746,7 +759,7 @@ function OnboardingModal({
       palette: "mint",
       face: "laugh",
       tips: [
-        "✈️ Klik tombol IDR di pojok atas untuk ganti ke Baht, Dollar, Yen, dll.",
+        "✈️ Klik tombol IDR di pojok atas untuk ganti ke Baht, Dollar, Yen, dll. (tetap ada info Rupiah di bawahnya!)",
         "🌍 Atur Bahasa, Negara, Wallpaper & Zodiak di tab Profil.",
       ],
     },
@@ -777,76 +790,40 @@ function OnboardingModal({
   return (
     <div className="fixed inset-0 z-50 bg-[#141218]/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="w-full max-w-md bg-white text-[#141218] rounded-3xl border-4 border-[#141218] shadow-[0_10px_0_#FF2E93] overflow-hidden my-auto">
-        {/* Header Progress */}
         <div className="bg-[#7C3AED] px-5 pt-4 pb-6 text-white relative">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[10px] font-extrabold bg-[#141218] text-[#FFE066] px-2.5 py-1 rounded-full">
               {current.badge}
             </span>
-            <button
-              type="button"
-              onClick={onFinish}
-              className="text-xs font-extrabold text-white/80 hover:text-white underline"
-            >
+            <button type="button" onClick={onFinish} className="text-xs font-extrabold text-white/80 hover:text-white underline">
               Lewati
             </button>
           </div>
 
           <div className="flex justify-center py-1">
-            <NikotoMascot
-              face={current.face}
-              palette={current.palette}
-              size={104}
-              onTap={() => playPopSound(1)}
-            />
+            <NikotoMascot face={current.face} palette={current.palette} size={104} onTap={() => playPopSound(1)} />
           </div>
 
-          {/* Dots */}
           <div className="flex justify-center gap-1.5 mt-3">
             {slides.map((_, i) => (
-              <div
-                key={i}
-                className={`h-2 rounded-full transition-all ${
-                  i === step ? "w-7 bg-[#FFE066]" : "w-2 bg-white/35"
-                }`}
-              />
+              <div key={i} className={`h-2 rounded-full transition-all ${i === step ? "w-7 bg-[#FFE066]" : "w-2 bg-white/35"}`} />
             ))}
           </div>
         </div>
 
-        {/* Body */}
         <div className="p-5 space-y-4">
           <div className="text-center space-y-1.5">
-            <h2 className="text-xl font-extrabold text-[#141218] leading-tight">
-              {current.title}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#52525B] font-medium leading-relaxed">
-              {current.desc}
-            </p>
+            <h2 className="text-xl font-extrabold text-[#141218] leading-tight">{current.title}</h2>
+            <p className="text-xs sm:text-sm text-[#52525B] font-medium leading-relaxed">{current.desc}</p>
           </div>
 
           {current.hasQuickSetup && (
             <div className="bg-[#FAF5FF] p-3.5 rounded-2xl border-2 border-[#141218] space-y-2.5">
-              <p className="text-[11px] font-extrabold text-[#7C3AED] uppercase">
-                Setting Cepat (Opsional):
-              </p>
-              <input
-                type="text"
-                placeholder="Nama panggilanmu..."
-                value={quickName}
-                onChange={(e) => setQuickName(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#141218] text-sm font-bold"
-              />
+              <p className="text-[11px] font-extrabold text-[#7C3AED] uppercase">Setting Cepat (Opsional):</p>
+              <input type="text" placeholder="Nama panggilanmu..." value={quickName} onChange={(e) => setQuickName(e.target.value)} className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#141218] text-sm font-bold" />
               <div>
-                <label className="block text-[10px] font-extrabold text-[#52525B] mb-1">
-                  Batas Budget Mingguan (Rp)
-                </label>
-                <input
-                  type="number"
-                  value={quickBudget}
-                  onChange={(e) => setQuickBudget(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#141218] text-sm font-bold"
-                />
+                <label className="block text-[10px] font-extrabold text-[#52525B] mb-1">Batas Budget Mingguan (Rp)</label>
+                <input type="number" value={quickBudget} onChange={(e) => setQuickBudget(e.target.value)} className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#141218] text-sm font-bold" />
               </div>
             </div>
           )}
@@ -854,36 +831,19 @@ function OnboardingModal({
           {current.tips && (
             <div className="bg-[#FFE066]/40 p-3.5 rounded-2xl border-2 border-[#141218] space-y-2">
               {current.tips.map((tip, idx) => (
-                <p key={idx} className="text-xs font-bold text-[#141218] leading-snug">
-                  {tip}
-                </p>
+                <p key={idx} className="text-xs font-bold text-[#141218] leading-snug">{tip}</p>
               ))}
             </div>
           )}
 
-          {/* Tombol Back & Next */}
           <div className="flex items-center gap-2 pt-1">
             {step > 0 && (
-              <button
-                type="button"
-                onClick={() => setStep(step - 1)}
-                className="px-4 py-3 rounded-2xl bg-[#FAF5FF] text-[#141218] font-extrabold text-xs border-2 border-[#141218] flex items-center gap-1"
-              >
+              <button type="button" onClick={() => setStep(step - 1)} className="px-4 py-3 rounded-2xl bg-[#FAF5FF] text-[#141218] font-extrabold text-xs border-2 border-[#141218] flex items-center gap-1">
                 <ChevronLeft className="w-4 h-4" /> BACK
               </button>
             )}
-            <button
-              type="button"
-              onClick={handleNext}
-              className="flex-1 py-3 rounded-2xl bg-[#FF2E93] hover:bg-[#E61E80] text-white font-extrabold text-sm border-2 border-[#141218] shadow-[0_4px_0_#141218] flex items-center justify-center gap-1 transition active:translate-y-0.5"
-            >
-              {current.isLast ? (
-                <>MULAI SEKARANG! ✨</>
-              ) : (
-                <>
-                  NEXT <ChevronRight className="w-4 h-4" />
-                </>
-              )}
+            <button type="button" onClick={handleNext} className="flex-1 py-3 rounded-2xl bg-[#FF2E93] hover:bg-[#E61E80] text-white font-extrabold text-sm border-2 border-[#141218] shadow-[0_4px_0_#141218] flex items-center justify-center gap-1 transition active:translate-y-0.5">
+              {current.isLast ? <>MULAI SEKARANG! ✨</> : <>NEXT <ChevronRight className="w-4 h-4" /></>}
             </button>
           </div>
         </div>
@@ -892,7 +852,7 @@ function OnboardingModal({
   );
 }
 
-function GoalLineChart({ history = [], target = 1, formatMoney }) {
+function GoalLineChart({ history = [], target = 1, formatMoney, isTravel }) {
   const [selectedIdx, setSelectedIdx] = useState(null);
 
   const points = useMemo(() => {
@@ -925,11 +885,16 @@ function GoalLineChart({ history = [], target = 1, formatMoney }) {
 
   return (
     <div className="bg-white/6 rounded-2xl p-3 border border-white/10 space-y-2">
-      <div className="flex items-center justify-between text-[11px]">
+      <div className="flex items-start justify-between text-[11px] gap-2">
         <span className="font-bold text-[#FFE066]">Grafik Progres</span>
-        <span className="text-white/80 font-semibold">
-          {activePoint.date}: <b className="text-white">{formatMoney(activePoint.total)}</b>
-        </span>
+        <div className="text-right text-white/80 font-semibold">
+          <div>
+            {activePoint.date}: <b className="text-white">{formatMoney(activePoint.total)}</b>
+          </div>
+          {isTravel && (
+            <div className="text-[10px] text-[#FFE066]/85">≈ {formatIDR(activePoint.total)}</div>
+          )}
+        </div>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-24 overflow-visible">
         <defs>
@@ -1047,6 +1012,12 @@ export default function App() {
       maximumFractionDigits: decimals,
     }).format(converted);
     return `${currObj.symbol}${formatted}`;
+  };
+
+  /* Untuk teks kalimat / dropdown: langsung menyertakan (≈ Rp...) saat Mode Luar Negeri aktif */
+  const formatMoneyWithRp = (idrAmount) => {
+    if (!isTravel) return formatIDR(idrAmount);
+    return `${formatMoney(idrAmount)} (≈ ${formatIDR(idrAmount)})`;
   };
 
   useEffect(() => {
@@ -1172,26 +1143,26 @@ export default function App() {
       tips.push("Stop pengeluaran non-pokok sampai akhir minggu (mode puasa jajan).");
       if (stats.topWeekCat) {
         tips.push(
-          `Evaluasi kategori "${stats.topWeekCat.name}" (${formatMoney(
+          `Evaluasi kategori "${stats.topWeekCat.name}" (${formatMoneyWithRp(
             stats.topWeekCat.amount
           )}) karena ini yang paling menguras budget minggu ini.`
         );
       }
     } else if (stats.isOverToday) {
       tips.push(
-        `Jatah jajan hari ini (${formatMoney(
+        `Jatah jajan hari ini (${formatMoneyWithRp(
           stats.dailyAllowance
         )}) sudah terlampaui. Tahan jajan sampai besok ya!`
       );
     } else if (stats.rawPercent >= 75) {
       tips.push(
-        `Pakai maksimal ${formatMoney(
+        `Pakai maksimal ${formatMoneyWithRp(
           stats.todayRemaining
         )} lagi untuk sisa hari ini agar tidak tembus batas.`
       );
     } else {
       tips.push(
-        `Kamu masih punya ruang aman ${formatMoney(
+        `Kamu masih punya ruang aman ${formatMoneyWithRp(
           stats.todayRemaining
         )} untuk sisa hari ini.`
       );
@@ -1537,7 +1508,6 @@ export default function App() {
           "linear-gradient(180deg, #7C3AED 0%, #9333EA 40%, #6D28D9 70%, #141218 70%, #0D0B10 100%)",
       }}
     >
-      {/* Opening / Onboarding Modal */}
       {showOnboarding && (
         <OnboardingModal
           profile={data.profile}
@@ -1620,6 +1590,7 @@ export default function App() {
         {/* ==================== TAB HOME ==================== */}
         {tab === "home" && (
           <>
+            {/* HERO SALDO BESAR */}
             <div className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider bg-[#FFE066] text-[#141218] px-3 py-1 rounded-full border-2 border-[#141218]">
@@ -1635,7 +1606,7 @@ export default function App() {
                   {formatMoney(stats.totalBalance)}
                 </p>
                 {isTravel && (
-                  <p className="text-xs font-bold text-[#7C3AED] mt-1">
+                  <p className="text-sm font-extrabold text-[#7C3AED] mt-1">
                     ≈ {formatIDR(stats.totalBalance)}
                   </p>
                 )}
@@ -1646,21 +1617,32 @@ export default function App() {
                   <p className="text-[10px] font-extrabold text-[#7C3AED] uppercase flex items-center gap-1">
                     <TrendingUp className="w-3.5 h-3.5" /> {t.incomeMonth}
                   </p>
-                  <p className="text-base sm:text-lg font-extrabold text-[#141218] mt-0.5">
-                    {formatMoney(stats.monthIncome)}
-                  </p>
+                  <div className="text-base sm:text-lg font-extrabold text-[#141218] mt-0.5">
+                    <MoneyVal
+                      amount={stats.monthIncome}
+                      isTravel={isTravel}
+                      formatMoney={formatMoney}
+                      subClassName="text-[#7C3AED]"
+                    />
+                  </div>
                 </div>
                 <div className="bg-[#FFF0F7] rounded-2xl p-3 border-2 border-[#141218]">
                   <p className="text-[10px] font-extrabold text-[#FF2E93] uppercase flex items-center gap-1">
                     <TrendingDown className="w-3.5 h-3.5" /> {t.expenseMonth}
                   </p>
-                  <p className="text-base sm:text-lg font-extrabold text-[#FF2E93] mt-0.5">
-                    {formatMoney(stats.monthExpense)}
-                  </p>
+                  <div className="text-base sm:text-lg font-extrabold text-[#FF2E93] mt-0.5">
+                    <MoneyVal
+                      amount={stats.monthExpense}
+                      isTravel={isTravel}
+                      formatMoney={formatMoney}
+                      subClassName="text-[#141218]"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
 
+            {/* Tombol Cepat */}
             <div className="grid grid-cols-3 gap-2.5">
               <button onClick={() => openModal("expense")} className="flex items-center justify-center gap-1.5 bg-[#FF2E93] hover:bg-[#E61E80] text-white py-3 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-[#141218] shadow-[0_5px_0_#141218] transition active:translate-y-0.5">
                 <Minus className="w-4 h-4" /> {t.out}
@@ -1673,6 +1655,7 @@ export default function App() {
               </button>
             </div>
 
+            {/* Kartu Maskot + Level */}
             <div className="rounded-3xl p-5 text-white border-3 border-[#141218] shadow-[0_8px_0_#141218] transition-all duration-300 space-y-3" style={{ backgroundColor: finLevel.cardBg }}>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-white/15" style={{ color: finLevel.color }}>
@@ -1691,6 +1674,7 @@ export default function App() {
               </div>
             </div>
 
+            {/* Panduan Jajan & Solusi Hari Ini */}
             <div className="bg-[#FFE066] text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -1705,13 +1689,32 @@ export default function App() {
               <div className="bg-white rounded-2xl p-4 border-2 border-[#141218] flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-extrabold uppercase text-[#7C3AED]">{t.safeToday}</p>
-                  <p className={`text-2xl sm:text-3xl font-extrabold mt-0.5 ${stats.isOverToday ? "text-[#FF2E93]" : "text-[#141218]"}`}>
-                    {formatMoney(stats.todayRemaining)}
-                  </p>
+                  <div className={`text-2xl sm:text-3xl font-extrabold mt-0.5 ${stats.isOverToday ? "text-[#FF2E93]" : "text-[#141218]"}`}>
+                    <MoneyVal
+                      amount={stats.todayRemaining}
+                      isTravel={isTravel}
+                      formatMoney={formatMoney}
+                      subClassName="text-[#7C3AED] text-xs"
+                    />
+                  </div>
                 </div>
-                <div className="text-right text-xs font-bold text-[#52525B]">
-                  <div>{t.allowance}: {formatMoney(stats.dailyAllowance)}</div>
-                  <div className="text-[#FF2E93]">{t.used}: {formatMoney(stats.todayExpense)}</div>
+                <div className="text-right text-xs font-bold text-[#52525B] space-y-1">
+                  <div>
+                    {t.allowance}: {formatMoney(stats.dailyAllowance)}
+                    {isTravel && (
+                      <span className="block text-[10px] opacity-75">
+                        ≈ {formatIDR(stats.dailyAllowance)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[#FF2E93]">
+                    {t.used}: {formatMoney(stats.todayExpense)}
+                    {isTravel && (
+                      <span className="block text-[10px] opacity-75">
+                        ≈ {formatIDR(stats.todayExpense)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -1721,15 +1724,33 @@ export default function App() {
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
                       <span className="text-white/65 block text-[10px]">{t.food}</span>
-                      <b>{formatMoney(Math.floor(stats.dailyAllowance * 0.6))}</b>
+                      <MoneyVal
+                        amount={Math.floor(stats.dailyAllowance * 0.6)}
+                        isTravel={isTravel}
+                        formatMoney={formatMoney}
+                        className="font-bold"
+                        subClassName="text-[#FFE066]/80"
+                      />
                     </div>
                     <div>
                       <span className="text-white/65 block text-[10px]">{t.transport}</span>
-                      <b>{formatMoney(Math.floor(stats.dailyAllowance * 0.25))}</b>
+                      <MoneyVal
+                        amount={Math.floor(stats.dailyAllowance * 0.25)}
+                        isTravel={isTravel}
+                        formatMoney={formatMoney}
+                        className="font-bold"
+                        subClassName="text-[#FFE066]/80"
+                      />
                     </div>
                     <div>
                       <span className="text-white/65 block text-[10px]">{t.snack}</span>
-                      <b>{formatMoney(Math.floor(stats.dailyAllowance * 0.15))}</b>
+                      <MoneyVal
+                        amount={Math.floor(stats.dailyAllowance * 0.15)}
+                        isTravel={isTravel}
+                        formatMoney={formatMoney}
+                        className="font-bold"
+                        subClassName="text-[#FFE066]/80"
+                      />
                     </div>
                   </div>
                 </div>
@@ -1746,6 +1767,7 @@ export default function App() {
               </div>
             </div>
 
+            {/* Batas Mingguan & Transaksi Terbaru */}
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 shadow-xl space-y-4">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -1753,9 +1775,14 @@ export default function App() {
                     <h2 className="text-sm font-extrabold text-[#FFE066] uppercase">
                       {t.weeklyLimit} ({stats.rawPercent}%)
                     </h2>
-                    <p className="text-xs text-white/75">
+                    <p className="text-xs text-white/85 font-semibold">
                       {formatMoney(stats.weekExpense)} / {formatMoney(data.profile.weeklyBudget)}
                     </p>
+                    {isTravel && (
+                      <p className="text-[10px] text-[#FFE066]/80 font-bold">
+                        ≈ {formatIDR(stats.weekExpense)} / {formatIDR(data.profile.weeklyBudget)}
+                      </p>
+                    )}
                   </div>
                   <button onClick={() => setTab("profile")} className="text-xs font-extrabold bg-[#FF2E93] text-white px-3 py-1.5 rounded-xl">
                     {t.setLimit}
@@ -1787,6 +1814,7 @@ export default function App() {
                   <div className="space-y-2">
                     {data.transactions.slice(0, 6).map((tx) => {
                       const accName = data.accounts.find((a) => a.id === tx.accountId)?.name || "Rekening";
+                      const signPrefix = tx.type === "income" ? "+" : tx.type === "expense" ? "-" : "";
                       return (
                         <div key={tx.id} className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white/8 border border-white/10">
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -1802,10 +1830,16 @@ export default function App() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className={`text-sm font-extrabold ${tx.type === "income" ? "text-[#FFE066]" : tx.type === "expense" ? "text-[#FF5EBA]" : "text-[#C084FC]"}`}>
-                              {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
-                              {formatMoney(tx.amount)}
-                            </span>
+                            <div className={`text-sm font-extrabold text-right ${tx.type === "income" ? "text-[#FFE066]" : tx.type === "expense" ? "text-[#FF5EBA]" : "text-[#C084FC]"}`}>
+                              <MoneyVal
+                                amount={tx.amount}
+                                prefix={signPrefix}
+                                isTravel={isTravel}
+                                formatMoney={formatMoney}
+                                className="items-end"
+                                subClassName="text-white/70"
+                              />
+                            </div>
                             <button onClick={() => handleDeleteTx(tx)} className="text-white/40 hover:text-[#FF2E93] p-1">
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1862,18 +1896,27 @@ export default function App() {
             <div className="grid grid-cols-3 gap-2.5">
               <div className="bg-[#FFE066] text-[#141218] rounded-2xl p-3.5 border-2 border-[#141218] shadow-[0_5px_0_#141218]">
                 <p className="text-[10px] font-extrabold uppercase">{t.income}</p>
-                <p className="text-sm font-extrabold mt-1 break-words">{formatMoney(recapData.income)}</p>
+                <div className="text-sm font-extrabold mt-1 break-words">
+                  <MoneyVal amount={recapData.income} isTravel={isTravel} formatMoney={formatMoney} />
+                </div>
               </div>
               <div className="bg-[#FF2E93] text-white rounded-2xl p-3.5 border-2 border-[#141218] shadow-[0_5px_0_#141218]">
                 <p className="text-[10px] font-extrabold uppercase">{t.expense}</p>
-                <p className="text-sm font-extrabold mt-1 break-words">{formatMoney(recapData.expense)}</p>
+                <div className="text-sm font-extrabold mt-1 break-words">
+                  <MoneyVal amount={recapData.expense} isTravel={isTravel} formatMoney={formatMoney} />
+                </div>
               </div>
               <div className="bg-[#141218] text-white rounded-2xl p-3.5 border-2 border-white/15">
                 <p className="text-[10px] font-extrabold text-[#FFE066] uppercase">{t.net}</p>
-                <p className={`text-sm font-extrabold mt-1 break-words ${recapData.net >= 0 ? "text-[#FFE066]" : "text-[#FF5EBA]"}`}>
-                  {recapData.net >= 0 ? "+" : ""}
-                  {formatMoney(recapData.net)}
-                </p>
+                <div className={`text-sm font-extrabold mt-1 break-words ${recapData.net >= 0 ? "text-[#FFE066]" : "text-[#FF5EBA]"}`}>
+                  <MoneyVal
+                    amount={recapData.net}
+                    prefix={recapData.net >= 0 ? "+" : ""}
+                    isTravel={isTravel}
+                    formatMoney={formatMoney}
+                    subClassName="text-white/75"
+                  />
+                </div>
               </div>
             </div>
 
@@ -1885,9 +1928,14 @@ export default function App() {
                 <div className="space-y-3">
                   {recapData.categories.map((cat, idx) => (
                     <div key={cat.name} className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-bold">
+                      <div className="flex justify-between items-start text-xs font-bold gap-2">
                         <span>{idx === 0 ? "🔥 " : ""}{cat.name}</span>
-                        <span className="text-[#FFE066]">{formatMoney(cat.amount)} ({cat.pct}%)</span>
+                        <div className="text-right text-[#FFE066]">
+                          <div>{formatMoney(cat.amount)} ({cat.pct}%)</div>
+                          {isTravel && (
+                            <div className="text-[10px] text-white/70">≈ {formatIDR(cat.amount)}</div>
+                          )}
+                        </div>
                       </div>
                       <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
                         <div className="h-full rounded-full" style={{ width: `${cat.pct}%`, backgroundColor: CATEGORY_COLORS[idx % CATEGORY_COLORS.length] }} />
@@ -1917,6 +1965,7 @@ export default function App() {
                 <div className="space-y-2.5">
                   {recapData.list.map((tx) => {
                     const accName = data.accounts.find((a) => a.id === tx.accountId)?.name || "Rekening";
+                    const signPrefix = tx.type === "income" ? "+" : tx.type === "expense" ? "-" : "";
                     return (
                       <div key={tx.id} className="p-3 rounded-2xl bg-white/8 border border-white/10 space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
@@ -1927,10 +1976,16 @@ export default function App() {
                               {tx.note ? ` • ${tx.note}` : ""}
                             </p>
                           </div>
-                          <span className={`text-sm font-extrabold ${tx.type === "income" ? "text-[#FFE066]" : tx.type === "expense" ? "text-[#FF5EBA]" : "text-[#C084FC]"}`}>
-                            {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
-                            {formatMoney(tx.amount)}
-                          </span>
+                          <div className={`text-sm font-extrabold text-right ${tx.type === "income" ? "text-[#FFE066]" : tx.type === "expense" ? "text-[#FF5EBA]" : "text-[#C084FC]"}`}>
+                            <MoneyVal
+                              amount={tx.amount}
+                              prefix={signPrefix}
+                              isTravel={isTravel}
+                              formatMoney={formatMoney}
+                              className="items-end"
+                              subClassName="text-white/70"
+                            />
+                          </div>
                         </div>
                         {tx.photo && (
                           <img src={tx.photo} alt="Foto" onClick={() => setPreviewPhoto(tx.photo)} className="w-full max-h-48 object-cover rounded-xl border border-white/15 cursor-pointer" />
@@ -1952,7 +2007,7 @@ export default function App() {
               <div>
                 <span className="text-[10px] font-extrabold uppercase text-[#FFE066]">Moody Vault Keeper ✨</span>
                 <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
-                  "Total semua dompetmu ada <b className="text-[#FFE066]">{formatMoney(stats.totalBalance)}</b>."
+                  "Total semua dompetmu ada <b className="text-[#FFE066]">{formatMoneyWithRp(stats.totalBalance)}</b>."
                 </p>
               </div>
             </div>
@@ -1974,7 +2029,14 @@ export default function App() {
                       <>
                         <div>
                           <p className="text-sm font-bold text-white">{acc.name}</p>
-                          <p className="text-xl font-extrabold text-[#FFE066]">{formatMoney(acc.balance)}</p>
+                          <div className="text-xl font-extrabold text-[#FFE066] mt-0.5">
+                            <MoneyVal
+                              amount={acc.balance}
+                              isTravel={isTravel}
+                              formatMoney={formatMoney}
+                              subClassName="text-white/75 text-xs"
+                            />
+                          </div>
                         </div>
                         <div className="flex items-center gap-1">
                           <button
@@ -2074,33 +2136,44 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="bg-white/8 rounded-2xl p-3 border border-white/10">
                       <p className="text-[10px] text-white/65 uppercase font-bold">Terkumpul ({pct}%)</p>
-                      <p className="text-base font-extrabold text-[#FFE066] mt-0.5">{formatMoney(g.current)}</p>
+                      <div className="text-base font-extrabold text-[#FFE066] mt-0.5">
+                        <MoneyVal amount={g.current} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-white/75" />
+                      </div>
                     </div>
                     <div className="bg-white/8 rounded-2xl p-3 border border-white/10">
                       <p className="text-[10px] text-white/65 uppercase font-bold">Kurang ({remainPct}%)</p>
-                      <p className="text-base font-extrabold text-[#FF5EBA] mt-0.5">{formatMoney(remainRp)}</p>
+                      <div className="text-base font-extrabold text-[#FF5EBA] mt-0.5">
+                        <MoneyVal amount={remainRp} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-white/75" />
+                      </div>
                     </div>
                   </div>
 
                   {perDayRec && (
                     <div className="bg-[#7C3AED]/30 border border-[#A855F7]/40 rounded-xl px-3 py-2 text-xs text-white/90">
-                      💡 Sisihkan sekitar <b className="text-[#FFE066]">{formatMoney(perDayRec)}/hari</b>.
+                      💡 Sisihkan sekitar <b className="text-[#FFE066]">{formatMoneyWithRp(perDayRec)}/hari</b>.
                     </div>
                   )}
 
-                  <GoalLineChart history={g.history} target={g.target} formatMoney={formatMoney} />
+                  <GoalLineChart history={g.history} target={g.target} formatMoney={formatMoney} isTravel={isTravel} />
 
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      placeholder={isTravel ? `Nominal (${currCode})` : "Nominal bebas (Rp)"}
-                      value={goalInputs[g.id] || ""}
-                      onChange={(e) => setGoalInputs((prev) => ({ ...prev, [g.id]: e.target.value }))}
-                      className="flex-1 px-3.5 py-2.5 rounded-2xl bg-white text-[#141218] text-sm font-bold"
-                    />
-                    <button type="button" onClick={() => handleAddGoalCustom(g.id)} className="bg-[#FFE066] hover:bg-[#FACC15] text-[#141218] px-4 py-2.5 rounded-2xl text-xs font-extrabold border-2 border-[#141218]">
-                      + TABUNG
-                    </button>
+                  <div className="space-y-1.5">
+                    <div className="flex gap-2">
+                      <input
+                        type="number"
+                        placeholder={isTravel ? `Nominal (${currCode})` : "Nominal bebas (Rp)"}
+                        value={goalInputs[g.id] || ""}
+                        onChange={(e) => setGoalInputs((prev) => ({ ...prev, [g.id]: e.target.value }))}
+                        className="flex-1 px-3.5 py-2.5 rounded-2xl bg-white text-[#141218] text-sm font-bold"
+                      />
+                      <button type="button" onClick={() => handleAddGoalCustom(g.id)} className="bg-[#FFE066] hover:bg-[#FACC15] text-[#141218] px-4 py-2.5 rounded-2xl text-xs font-extrabold border-2 border-[#141218]">
+                        + TABUNG
+                      </button>
+                    </div>
+                    {isTravel && Number(goalInputs[g.id]) > 0 && (
+                      <p className="text-[11px] font-bold text-[#FFE066]">
+                        ≈ {formatIDR(Math.round(Number(goalInputs[g.id]) * activeRate))}
+                      </p>
+                    )}
                   </div>
                 </div>
               );
@@ -2187,7 +2260,7 @@ export default function App() {
                 </button>
               </div>
               <p className="text-xs font-semibold text-[#141218]/80">
-                Aktifkan saat di luar negeri agar saldo & pencatatan otomatis berubah ke mata uang negara tujuan.
+                Aktifkan saat di luar negeri agar saldo & pencatatan berubah ke mata uang tujuan, sambil tetap menampilkan info setara Rupiah (Rp) di bawahnya.
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
@@ -2265,14 +2338,9 @@ export default function App() {
               </button>
             </form>
 
-            {/* Panduan Opening, Backup & Reset */}
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3">
               <h3 className="text-sm font-extrabold text-[#FFE066] uppercase">Panduan & Data</h3>
-              <button
-                type="button"
-                onClick={() => setShowOnboarding(true)}
-                className="w-full flex items-center justify-center gap-2 bg-[#FFE066] text-[#141218] py-2.5 rounded-2xl text-xs font-extrabold"
-              >
+              <button type="button" onClick={() => setShowOnboarding(true)} className="w-full flex items-center justify-center gap-2 bg-[#FFE066] text-[#141218] py-2.5 rounded-2xl text-xs font-extrabold">
                 <BookOpen className="w-4 h-4" /> LIHAT PANDUAN / OPENING LAGI
               </button>
               <div className="flex gap-2.5">
@@ -2353,7 +2421,7 @@ export default function App() {
             <select value={txAccount} onChange={(e) => setTxAccount(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
               {data.accounts.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {a.name} ({formatMoney(a.balance)})
+                  {a.name} ({formatMoneyWithRp(a.balance)})
                 </option>
               ))}
             </select>
@@ -2362,7 +2430,7 @@ export default function App() {
               <select value={txToAccount} onChange={(e) => setTxToAccount(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
                 {data.accounts.map((a) => (
                   <option key={a.id} value={a.id}>
-                    Ke: {a.name} ({formatMoney(a.balance)})
+                    Ke: {a.name} ({formatMoneyWithRp(a.balance)})
                   </option>
                 ))}
               </select>
