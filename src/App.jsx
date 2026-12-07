@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   Home,
   Wallet,
   PiggyBank,
-  Settings,
+  User,
   BarChart3,
   Plus,
   Minus,
@@ -22,6 +22,12 @@ import {
   Flame,
   Lightbulb,
   CheckCircle2,
+  Camera,
+  Image as ImageIcon,
+  Calendar,
+  Briefcase,
+  Clock,
+  Target,
 } from "lucide-react";
 
 const STORAGE_KEY = "my_money_mood_public_v2";
@@ -30,6 +36,11 @@ const DEFAULT_DATA = {
   profile: {
     name: "Teman Moody",
     weeklyBudget: 250000,
+    birthDate: "",
+    job: "Mahasiswa",
+    jobDetail: "",
+    avatar: "",
+    banner: "",
   },
   accounts: [
     { id: "acc-cash", name: "Dompet / Tunai", balance: 0, color: "#FFE066" },
@@ -38,6 +49,18 @@ const DEFAULT_DATA = {
   transactions: [],
   goals: [],
 };
+
+const JOB_OPTIONS = [
+  "Pelajar",
+  "Mahasiswa",
+  "Karyawan Swasta",
+  "PNS / BUMN",
+  "Freelancer",
+  "Kreator / Seniman",
+  "Wirausaha / Bisnis",
+  "Ibu Rumah Tangga",
+  "Lainnya",
+];
 
 const EXPENSE_CATEGORIES = [
   "Makan & Minum",
@@ -74,6 +97,92 @@ const formatRp = (num) => {
     maximumFractionDigits: 0,
   }).format(n);
 };
+
+const formatShortDate = (iso) => {
+  if (!iso) return "-";
+  try {
+    return new Date(iso).toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  } catch {
+    return "-";
+  }
+};
+
+/* Kompresi gambar otomatis agar muat & ringan di localStorage HP */
+function compressImage(file, maxDim = 540, quality = 0.65) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > height && width > maxDim) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else if (height > maxDim) {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* Hitung Umur & Zodiak otomatis dari tanggal lahir */
+function getZodiacAndAge(dateStr) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return null;
+
+  const today = new Date();
+  let age = today.getFullYear() - d.getFullYear();
+  const mDiff = today.getMonth() - d.getMonth();
+  if (mDiff < 0 || (mDiff === 0 && today.getDate() < d.getDate())) age--;
+
+  const month = d.getMonth() + 1;
+  const day = d.getDate();
+
+  let sign = "Capricorn";
+  let emoji = "♑";
+  if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) {
+    sign = "Aquarius"; emoji = "♒";
+  } else if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) {
+    sign = "Pisces"; emoji = "♓";
+  } else if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) {
+    sign = "Aries"; emoji = "♈";
+  } else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) {
+    sign = "Taurus"; emoji = "♉";
+  } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
+    sign = "Gemini"; emoji = "♊";
+  } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
+    sign = "Cancer"; emoji = "♋";
+  } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
+    sign = "Leo"; emoji = "♌";
+  } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
+    sign = "Virgo"; emoji = "♍";
+  } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
+    sign = "Libra"; emoji = "♎";
+  } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
+    sign = "Scorpio"; emoji = "♏";
+  } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
+    sign = "Sagitarius"; emoji = "♐";
+  }
+
+  return { age: Math.max(0, age), sign, emoji };
+}
 
 function playPopSound(level = 1) {
   try {
@@ -181,7 +290,22 @@ function getFinancialLevel(pct) {
   };
 }
 
-function NikotoMascot({ face, isBouncing, onTap }) {
+/* MASKOT NIKOTO (Bisa ganti warna/tema & ukuran untuk halaman lain) */
+function NikotoMascot({
+  face = "calm",
+  isBouncing = false,
+  onTap,
+  size = 104,
+  palette = "gold", // gold | pink | purple | mint
+}) {
+  const gradId = `nikotoBody-${palette}-${size}`;
+  const colors = {
+    gold: ["#FFE066", "#FFB02E", "#FF6B4A"],
+    pink: ["#F9A8D4", "#FF2E93", "#BE185D"],
+    purple: ["#DDD6FE", "#A855F7", "#6D28D9"],
+    mint: ["#A7F3D0", "#34D399", "#059669"],
+  }[palette] || ["#FFE066", "#FFB02E", "#FF6B4A"];
+
   return (
     <button
       type="button"
@@ -192,22 +316,18 @@ function NikotoMascot({ face, isBouncing, onTap }) {
       }`}
     >
       <svg
-        width="104"
-        height="104"
+        width={size}
+        height={size}
         viewBox="0 0 130 130"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]"
+        className="drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]"
       >
         <defs>
-          <linearGradient id="nikotoBody" x1="20" y1="15" x2="110" y2="115" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFE066" />
-            <stop offset="55%" stopColor="#FFB02E" />
-            <stop offset="100%" stopColor="#FF6B4A" />
-          </linearGradient>
-          <linearGradient id="nikotoBlush" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FF2E93" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#FF758F" stopOpacity="0.2" />
+          <linearGradient id={gradId} x1="20" y1="15" x2="110" y2="115" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={colors[0]} />
+            <stop offset="55%" stopColor={colors[1]} />
+            <stop offset="100%" stopColor={colors[2]} />
           </linearGradient>
           <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#34D399" />
@@ -220,11 +340,11 @@ function NikotoMascot({ face, isBouncing, onTap }) {
 
         <path
           d="M65 14 C73 14, 79 26, 88 26 C98 26, 108 20, 110 30 C112 40, 102 52, 106 62 C112 72, 120 79, 114 90 C108 101, 92 104, 82 108 C72 112, 58 112, 48 108 C38 104, 22 101, 16 90 C10 79, 18 72, 24 62 C28 52, 18 40, 20 30 C22 20, 32 26, 42 26 C51 26, 57 14, 65 14 Z"
-          fill="url(#nikotoBody)"
+          fill={`url(#${gradId})`}
         />
 
-        <ellipse cx="36" cy="76" rx={face === "blush" ? "13" : "9"} ry={face === "blush" ? "8" : "5.5"} fill="url(#nikotoBlush)" />
-        <ellipse cx="94" cy="76" rx={face === "blush" ? "13" : "9"} ry={face === "blush" ? "8" : "5.5"} fill="url(#nikotoBlush)" />
+        <ellipse cx="36" cy="76" rx={face === "blush" ? "13" : "9"} ry={face === "blush" ? "8" : "5.5"} fill="#FF2E93" opacity="0.45" />
+        <ellipse cx="94" cy="76" rx={face === "blush" ? "13" : "9"} ry={face === "blush" ? "8" : "5.5"} fill="#FF2E93" opacity="0.45" />
 
         <path d={face === "worried" ? "M35 52 Q44 47 51 54" : "M36 49 Q45 44 53 48"} stroke="#141218" strokeWidth="3" strokeLinecap="round" />
         <path d={face === "worried" ? "M95 52 Q86 47 79 54" : "M94 49 Q85 44 77 48"} stroke="#141218" strokeWidth="3" strokeLinecap="round" />
@@ -274,7 +394,7 @@ function NikotoMascot({ face, isBouncing, onTap }) {
         {face === "starry" && (
           <>
             <path d="M45 51 L48 58 L55 61 L48 64 L45 71 L42 64 L35 61 L42 58 Z" fill="#FF2E93" />
-            <path d="M85 51 L88 58 L95 61 L88 64 L85 71 L82 64 L75 61 L82 58 Z" fill="#A855F7" />
+            <path d="M85 51 L88 58 L95 61 L88 64 L85 71 L82 64 L75 61 L82 58 Z" fill="#FFE066" />
           </>
         )}
 
@@ -285,6 +405,7 @@ function NikotoMascot({ face, isBouncing, onTap }) {
           </>
         )}
 
+        {/* 2 Tahi Lalat Khas */}
         <circle cx="41" cy="72" r="2" fill="#141218" />
         <circle cx="89" cy="72" r="2" fill="#141218" />
 
@@ -302,52 +423,191 @@ function NikotoMascot({ face, isBouncing, onTap }) {
   );
 }
 
+/* DIAGRAM GARIS INTERAKTIF UNTUK TARGET TABUNGAN */
+function GoalLineChart({ history = [], target = 1 }) {
+  const [selectedIdx, setSelectedIdx] = useState(null);
+
+  const points = useMemo(() => {
+    const base = [{ date: "Mulai", total: 0, added: 0 }];
+    const items = (history || []).map((h) => ({
+      date: formatShortDate(h.date),
+      total: h.total,
+      added: h.amount,
+    }));
+    const merged = [...base, ...items];
+    if (merged.length === 1) {
+      merged.push({ date: "Sekarang", total: 0, added: 0 });
+    }
+    return merged;
+  }, [history]);
+
+  const W = 280;
+  const H = 96;
+  const padX = 14;
+  const padY = 14;
+  const maxVal = Math.max(target, ...points.map((p) => p.total), 1);
+
+  const coords = points.map((p, idx) => {
+    const x =
+      padX +
+      (points.length > 1 ? (idx / (points.length - 1)) * (W - padX * 2) : 0);
+    const y = H - padY - (p.total / maxVal) * (H - padY * 2);
+    return { ...p, x, y };
+  });
+
+  const polylineStr = coords.map((c) => `${c.x},${c.y}`).join(" ");
+  const areaStr = `${padX},${H - padY} ${polylineStr} ${
+    coords[coords.length - 1].x
+  },${H - padY}`;
+
+  const activePoint =
+    selectedIdx !== null && coords[selectedIdx]
+      ? coords[selectedIdx]
+      : coords[coords.length - 1];
+
+  return (
+    <div className="bg-white/6 rounded-2xl p-3 border border-white/10 space-y-2">
+      <div className="flex items-center justify-between text-[11px]">
+        <span className="font-bold text-[#FFE066]">Grafik Progres Tabungan</span>
+        <span className="text-white/80 font-semibold">
+          {activePoint.date}:{" "}
+          <b className="text-white">{formatRp(activePoint.total)}</b>
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-24 overflow-visible">
+        <defs>
+          <linearGradient id="goalGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFE066" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#FFE066" stopOpacity="0.0" />
+          </linearGradient>
+        </defs>
+        {/* Garis Target Atas */}
+        <line
+          x1={padX}
+          y1={padY}
+          x2={W - padX}
+          y2={padY}
+          stroke="#FF2E93"
+          strokeDasharray="4 4"
+          strokeWidth="1.2"
+          opacity="0.7"
+        />
+        <polygon points={areaStr} fill="url(#goalGrad)" />
+        <polyline
+          fill="none"
+          stroke="#FFE066"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          points={polylineStr}
+        />
+        {coords.map((c, i) => (
+          <g
+            key={i}
+            onClick={() => setSelectedIdx(i)}
+            className="cursor-pointer"
+          >
+            <circle cx={c.x} cy={c.y} r="10" fill="transparent" />
+            <circle
+              cx={c.x}
+              cy={c.y}
+              r={selectedIdx === i || (selectedIdx === null && i === coords.length - 1) ? 5 : 3.5}
+              fill={i === coords.length - 1 ? "#FF2E93" : "#FFE066"}
+              stroke="#141218"
+              strokeWidth="2"
+            />
+          </g>
+        ))}
+      </svg>
+      <p className="text-[10px] text-white/50 text-center">
+        Tap titik pada grafik untuk melihat riwayat setoran
+      </p>
+    </div>
+  );
+}
+
 export default function App() {
   const [data, setData] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          ...DEFAULT_DATA,
+          ...parsed,
+          profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+        };
+      }
     } catch (e) {}
     return DEFAULT_DATA;
   });
 
   const [tab, setTab] = useState("home");
-  const [recapPeriod, setRecapPeriod] = useState("week");
+  const [recapPeriod, setRecapPeriod] = useState("month"); // week | month | year
+  const [recapPhotoOnly, setRecapPhotoOnly] = useState(false);
+  const [previewPhoto, setPreviewPhoto] = useState(null);
+
   const [showTxModal, setShowTxModal] = useState(false);
   const [txType, setTxType] = useState("expense");
 
+  // Interaksi karakter di berbagai tab
   const [tapStep, setTapStep] = useState(-1);
   const [isBouncing, setIsBouncing] = useState(false);
+  const [subMascotFace, setSubMascotFace] = useState("wink");
 
+  // Form transaksi + foto opsional
   const [txAmount, setTxAmount] = useState("");
   const [txCategory, setTxCategory] = useState(EXPENSE_CATEGORIES[0]);
   const [txAccount, setTxAccount] = useState("");
   const [txToAccount, setTxToAccount] = useState("");
   const [txNote, setTxNote] = useState("");
+  const [txPhoto, setTxPhoto] = useState("");
 
+  const txCameraRef = useRef(null);
+  const txGalleryRef = useRef(null);
+  const avatarCameraRef = useRef(null);
+  const avatarGalleryRef = useRef(null);
+  const bannerCameraRef = useRef(null);
+  const bannerGalleryRef = useRef(null);
+
+  // Form rekening
   const [newAccName, setNewAccName] = useState("");
   const [newAccBalance, setNewAccBalance] = useState("");
   const [editingAccId, setEditingAccId] = useState(null);
   const [editAccName, setEditAccName] = useState("");
   const [editAccBalance, setEditAccBalance] = useState("");
 
+  // Form target tabungan (dengan tenggat waktu & input bebas)
   const [newGoalName, setNewGoalName] = useState("");
   const [newGoalTarget, setNewGoalTarget] = useState("");
+  const [newGoalDeadline, setNewGoalDeadline] = useState("");
+  const [goalInputs, setGoalInputs] = useState({});
 
+  // Form profil lengkap
   const [editName, setEditName] = useState(data.profile.name);
   const [editBudget, setEditBudget] = useState(String(data.profile.weeklyBudget));
+  const [editBirthDate, setEditBirthDate] = useState(data.profile.birthDate || "");
+  const [editJob, setEditJob] = useState(data.profile.job || "Mahasiswa");
+  const [editJobDetail, setEditJobDetail] = useState(data.profile.jobDetail || "");
   const [savedNotice, setSavedNotice] = useState(false);
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (e) {}
+    } catch (e) {
+      alert("Penyimpanan browser penuh. Coba hapus beberapa foto transaksi lama ya!");
+    }
   }, [data]);
 
   useEffect(() => {
     if (data.accounts.length > 0 && !txAccount) setTxAccount(data.accounts[0].id);
     if (data.accounts.length > 1 && !txToAccount) setTxToAccount(data.accounts[1].id);
   }, [data.accounts, txAccount, txToAccount]);
+
+  const zodiacInfo = useMemo(
+    () => getZodiacAndAge(data.profile.birthDate),
+    [data.profile.birthDate]
+  );
 
   const stats = useMemo(() => {
     const totalBalance = data.accounts.reduce(
@@ -427,7 +687,6 @@ export default function App() {
 
   const actionPlan = useMemo(() => {
     const tips = [];
-
     if (stats.rawPercent >= 100) {
       tips.push("Stop pengeluaran non-pokok sampai akhir minggu (mode puasa jajan).");
       if (stats.topWeekCat) {
@@ -437,7 +696,7 @@ export default function App() {
           )}) karena ini yang paling menguras budget minggu ini.`
         );
       }
-      tips.push("Cek menu Atur jika batas budget mingguanmu memang perlu disesuaikan.");
+      tips.push("Cek menu Profil jika batas budget mingguanmu memang perlu disesuaikan.");
     } else if (stats.isOverToday) {
       tips.push(
         `Jatah jajan hari ini (${formatRp(
@@ -462,9 +721,8 @@ export default function App() {
           stats.todayRemaining
         )} untuk sisa hari ini.`
       );
-      tips.push("Kalau ada sisa jatah di malam hari, coba sisihkan Rp10.000 ke tab Tabungan!");
+      tips.push("Kalau ada sisa jatah di malam hari, yuk tabung langsung di menu Tabungan!");
     }
-
     return tips;
   }, [stats]);
 
@@ -472,6 +730,7 @@ export default function App() {
     setTapStep(-1);
   }, [finLevel.level]);
 
+  /* RECAP MINGGUAN, BULANAN & TAHUNAN */
   const recapData = useMemo(() => {
     const now = new Date();
     const startOfWeek = new Date(now);
@@ -481,7 +740,10 @@ export default function App() {
     const filtered = data.transactions.filter((t) => {
       const d = new Date(t.date);
       if (recapPeriod === "week") return d >= startOfWeek;
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      if (recapPeriod === "month") {
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      }
+      return d.getFullYear() === now.getFullYear();
     });
 
     let income = 0;
@@ -505,6 +767,8 @@ export default function App() {
       .sort((a, b) => b.amount - a.amount);
 
     const net = income - expense;
+    const photoCount = filtered.filter((t) => !!t.photo).length;
+    const list = recapPhotoOnly ? filtered.filter((t) => !!t.photo) : filtered;
 
     let grade = "A";
     let gradeMsg = "Pengelolaan keuanganmu sudah sangat sehat!";
@@ -513,7 +777,7 @@ export default function App() {
       gradeMsg = "Pengeluaran melewati batas. Yuk rem kategori terbesar di bawah!";
     } else if (stats.rawPercent >= 85) {
       grade = "C";
-      gradeMsg = "Cukup tipis dari batas aman. Perlu ekstra hati-hati minggu ini.";
+      gradeMsg = "Cukup tipis dari batas aman. Perlu ekstra hati-hati.";
     } else if (stats.rawPercent >= 60) {
       grade = "B";
       gradeMsg = "Sudah cukup baik, tinggal jaga konsistensi biar makin hemat.";
@@ -525,8 +789,18 @@ export default function App() {
       gradeMsg = "Luar biasa! Kamu jago banget menjaga batas keuangan 🌟";
     }
 
-    return { income, expense, net, categories, grade, gradeMsg, count: filtered.length };
-  }, [data.transactions, recapPeriod, stats.rawPercent]);
+    return {
+      income,
+      expense,
+      net,
+      categories,
+      grade,
+      gradeMsg,
+      count: filtered.length,
+      photoCount,
+      list,
+    };
+  }, [data.transactions, recapPeriod, recapPhotoOnly, stats.rawPercent]);
 
   const handleMascotTap = () => {
     const next = (tapStep + 1) % finLevel.tapReactions.length;
@@ -534,6 +808,13 @@ export default function App() {
     setIsBouncing(true);
     playPopSound(finLevel.level);
     setTimeout(() => setIsBouncing(false), 260);
+  };
+
+  const handleSubMascotTap = () => {
+    const faces = ["wink", "starry", "laugh", "blush", "surprised"];
+    const next = faces[(faces.indexOf(subMascotFace) + 1) % faces.length];
+    setSubMascotFace(next);
+    playPopSound(1);
   };
 
   const activeFace =
@@ -546,9 +827,41 @@ export default function App() {
     setTxCategory(type === "income" ? INCOME_CATEGORIES[0] : EXPENSE_CATEGORIES[0]);
     setTxAmount("");
     setTxNote("");
+    setTxPhoto("");
     if (data.accounts.length > 0) setTxAccount(data.accounts[0].id);
     if (data.accounts.length > 1) setTxToAccount(data.accounts[1].id);
     setShowTxModal(true);
+  };
+
+  const handlePickTxPhoto = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressImage(file, 520, 0.65);
+      setTxPhoto(compressed);
+    } catch {
+      alert("Gagal memuat foto.");
+    }
+    e.target.value = "";
+  };
+
+  const handlePickProfileImage = async (e, field) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressImage(
+        file,
+        field === "banner" ? 720 : 360,
+        0.7
+      );
+      setData((prev) => ({
+        ...prev,
+        profile: { ...prev.profile, [field]: compressed },
+      }));
+    } catch {
+      alert("Gagal memuat gambar.");
+    }
+    e.target.value = "";
   };
 
   const handleAddTransaction = (e) => {
@@ -564,6 +877,7 @@ export default function App() {
       accountId: txAccount,
       toAccountId: txType === "transfer" ? txToAccount : null,
       note: txNote.trim(),
+      photo: txPhoto || "",
       date: new Date().toISOString(),
     };
 
@@ -652,19 +966,40 @@ export default function App() {
     if (!newGoalName.trim() || !target) return;
     setData((prev) => ({
       ...prev,
-      goals: [...prev.goals, { id: "goal-" + Date.now(), name: newGoalName.trim(), target, current: 0 }],
+      goals: [
+        ...prev.goals,
+        {
+          id: "goal-" + Date.now(),
+          name: newGoalName.trim(),
+          target,
+          deadline: newGoalDeadline || "",
+          current: 0,
+          history: [],
+        },
+      ],
     }));
     setNewGoalName("");
     setNewGoalTarget("");
+    setNewGoalDeadline("");
   };
 
-  const handleAddGoalProgress = (id, addAmount) => {
-    const num = Number(addAmount);
-    if (!num) return;
+  const handleAddGoalCustom = (id) => {
+    const num = Number(goalInputs[id]);
+    if (!num || num <= 0) return;
     setData((prev) => ({
       ...prev,
-      goals: prev.goals.map((g) => (g.id === id ? { ...g, current: Math.max(0, g.current + num) } : g)),
+      goals: prev.goals.map((g) => {
+        if (g.id !== id) return g;
+        const nextTotal = g.current + num;
+        const nextHistory = [
+          ...(g.history || []),
+          { date: new Date().toISOString(), amount: num, total: nextTotal },
+        ];
+        return { ...g, current: nextTotal, history: nextHistory };
+      }),
     }));
+    setGoalInputs((prev) => ({ ...prev, [id]: "" }));
+    playPopSound(1);
   };
 
   const handleSaveProfile = (e) => {
@@ -672,8 +1007,12 @@ export default function App() {
     setData((prev) => ({
       ...prev,
       profile: {
+        ...prev.profile,
         name: editName.trim() || "Teman Moody",
         weeklyBudget: Math.max(1000, Number(editBudget) || 250000),
+        birthDate: editBirthDate,
+        job: editJob,
+        jobDetail: editJobDetail.trim(),
       },
     }));
     setSavedNotice(true);
@@ -695,6 +1034,9 @@ export default function App() {
       setData(DEFAULT_DATA);
       setEditName(DEFAULT_DATA.profile.name);
       setEditBudget(String(DEFAULT_DATA.profile.weeklyBudget));
+      setEditBirthDate("");
+      setEditJob("Mahasiswa");
+      setEditJobDetail("");
     }
   };
 
@@ -706,14 +1048,29 @@ export default function App() {
           "linear-gradient(180deg, #7C3AED 0%, #9333EA 40%, #6D28D9 70%, #141218 70%, #0D0B10 100%)",
       }}
     >
-      {/* Top Bar Pink-Kuning-Hitam */}
+      {/* Top Bar */}
       <header className="sticky top-0 z-20 px-4 pt-3 pb-2">
-        <div className="max-w-xl mx-auto bg-[#FF2E93] text-white rounded-full px-4 py-2.5 border-2 border-[#141218] shadow-[0_5px_0_#141218] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="bg-[#141218] text-[#FFE066] px-3 py-0.5 rounded-full text-[11px] font-extrabold">
-              ✨ {data.profile.name}
+        <div className="max-w-xl mx-auto bg-[#FF2E93] text-white rounded-full px-3.5 py-2 border-2 border-[#141218] shadow-[0_5px_0_#141218] flex items-center justify-between">
+          <button
+            onClick={() => setTab("profile")}
+            className="flex items-center gap-2 text-left"
+          >
+            {data.profile.avatar ? (
+              <img
+                src={data.profile.avatar}
+                alt="Avatar"
+                className="w-7 h-7 rounded-full object-cover border-2 border-[#141218]"
+              />
+            ) : (
+              <span className="w-7 h-7 rounded-full bg-[#141218] text-[#FFE066] flex items-center justify-center text-xs font-extrabold">
+                {data.profile.name.charAt(0).toUpperCase()}
+              </span>
+            )}
+            <span className="bg-[#141218] text-[#FFE066] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+              {data.profile.name}
+              {zodiacInfo ? ` ${zodiacInfo.emoji}` : ""}
             </span>
-          </div>
+          </button>
           <button
             onClick={() => openModal("expense")}
             className="flex items-center gap-1 bg-[#FFE066] hover:bg-[#FFD13B] text-[#141218] px-3.5 py-1 rounded-full text-xs font-extrabold border-2 border-[#141218] shadow-[0_3px_0_#141218] transition active:translate-y-0.5"
@@ -724,17 +1081,16 @@ export default function App() {
       </header>
 
       <main className="max-w-xl mx-auto px-4 pt-2 space-y-5">
-        {/* Judul Besar */}
         <div className="text-center py-1">
           <h1 className="text-3xl sm:text-4xl tracking-tight leading-none">
             MY MONEY MOOD!
           </h1>
         </div>
 
-        {/* TAB HOME */}
+        {/* ==================== TAB HOME ==================== */}
         {tab === "home" && (
           <>
-            {/* HERO HIGHLIGHT: TOTAL SALDO BESAR */}
+            {/* HERO SALDO BESAR */}
             <div className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider bg-[#FFE066] text-[#141218] px-3 py-1 rounded-full border-2 border-[#141218]">
@@ -748,11 +1104,9 @@ export default function App() {
                 </button>
               </div>
 
-              <div>
-                <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141218] break-words">
-                  {formatRp(stats.totalBalance)}
-                </p>
-              </div>
+              <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141218] break-words">
+                {formatRp(stats.totalBalance)}
+              </p>
 
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <div className="bg-[#FAF5FF] rounded-2xl p-3 border-2 border-[#141218]">
@@ -826,6 +1180,7 @@ export default function App() {
                     face={activeFace}
                     isBouncing={isBouncing}
                     onTap={handleMascotTap}
+                    palette="gold"
                   />
                 </div>
                 <p className="text-sm sm:text-base font-bold text-white leading-snug">
@@ -834,7 +1189,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Kartu Kuning Cerah: Panduan Jajan & Solusi Hari Ini */}
+            {/* Panduan Jajan & Solusi Hari Ini */}
             <div className="bg-[#FFE066] text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -848,7 +1203,6 @@ export default function App() {
                 </span>
               </div>
 
-              {/* Highlight Sisa Boleh Jajan Besar */}
               <div className="bg-white rounded-2xl p-4 border-2 border-[#141218] flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-extrabold uppercase text-[#7C3AED]">
@@ -906,7 +1260,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Section Hitam Bawah: Batas Mingguan & Transaksi */}
+            {/* Batas Mingguan & Transaksi Terbaru */}
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 shadow-xl space-y-4">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -919,7 +1273,7 @@ export default function App() {
                     </p>
                   </div>
                   <button
-                    onClick={() => setTab("settings")}
+                    onClick={() => setTab("profile")}
                     className="text-xs font-extrabold bg-[#FF2E93] text-white px-3 py-1.5 rounded-xl"
                   >
                     Atur Batas
@@ -959,22 +1313,32 @@ export default function App() {
                   </p>
                 ) : (
                   <div className="space-y-2">
-                    {data.transactions.slice(0, 8).map((tx) => {
+                    {data.transactions.slice(0, 6).map((tx) => {
                       const accName =
                         data.accounts.find((a) => a.id === tx.accountId)?.name || "Rekening";
                       return (
                         <div
                           key={tx.id}
-                          className="flex items-center justify-between p-3 rounded-2xl bg-white/8 border border-white/10"
+                          className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white/8 border border-white/10"
                         >
-                          <div>
-                            <p className="text-sm font-bold text-white">{tx.category}</p>
-                            <p className="text-[11px] text-white/60">
-                              {accName}
-                              {tx.note ? ` • ${tx.note}` : ""}
-                            </p>
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {tx.photo && (
+                              <img
+                                src={tx.photo}
+                                alt="Struk"
+                                onClick={() => setPreviewPhoto(tx.photo)}
+                                className="w-10 h-10 rounded-xl object-cover border border-white/20 shrink-0 cursor-pointer"
+                              />
+                            )}
+                            <div className="min-w-0">
+                              <p className="text-sm font-bold text-white truncate">{tx.category}</p>
+                              <p className="text-[11px] text-white/60 truncate">
+                                {formatShortDate(tx.date)} • {accName}
+                                {tx.note ? ` • ${tx.note}` : ""}
+                              </p>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-2 shrink-0">
                             <span
                               className={`text-sm font-extrabold ${
                                 tx.type === "income"
@@ -1004,18 +1368,38 @@ export default function App() {
           </>
         )}
 
-        {/* TAB RECAP */}
+        {/* ==================== TAB RECAP ==================== */}
         {tab === "recap" && (
           <div className="space-y-4">
-            <div className="flex bg-[#141218] p-1.5 rounded-2xl border-2 border-white/15">
+            {/* Karakter Analis di Recap */}
+            <div className="bg-[#141218] text-white rounded-3xl p-4 border-2 border-white/15 flex items-center gap-3">
+              <NikotoMascot
+                face={subMascotFace}
+                onTap={handleSubMascotTap}
+                size={76}
+                palette="pink"
+              />
+              <div>
+                <span className="text-[10px] font-extrabold uppercase text-[#FF5EBA]">
+                  Moody Recap Analyst ✨
+                </span>
+                <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                  "Yuk cek aliran uangmu per minggu, bulan, atau tahun! Foto strukmu juga tersimpan rapi di sini."
+                </p>
+              </div>
+            </div>
+
+            {/* Pilihan Periode: Mingguan / Bulanan / Tahunan */}
+            <div className="grid grid-cols-3 bg-[#141218] p-1.5 rounded-2xl border-2 border-white/15 gap-1">
               {[
-                { id: "week", label: "MINGGU INI" },
-                { id: "month", label: "BULAN INI" },
+                { id: "week", label: "MINGGUAN" },
+                { id: "month", label: "BULANAN" },
+                { id: "year", label: "TAHUNAN" },
               ].map((p) => (
                 <button
                   key={p.id}
                   onClick={() => setRecapPeriod(p.id)}
-                  className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition ${
+                  className={`py-2 rounded-xl text-xs font-extrabold transition ${
                     recapPeriod === p.id
                       ? "bg-[#FFE066] text-[#141218]"
                       : "text-white/75"
@@ -1026,6 +1410,7 @@ export default function App() {
               ))}
             </div>
 
+            {/* Rapor Keuangan */}
             <div className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] flex items-center gap-4">
               <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-extrabold shrink-0 bg-[#FF2E93] text-white border-2 border-[#141218]">
                 {recapData.grade}
@@ -1040,19 +1425,20 @@ export default function App() {
               </div>
             </div>
 
+            {/* Ringkasan Masuk/Keluar/Selisih */}
             <div className="grid grid-cols-3 gap-2.5">
               <div className="bg-[#FFE066] text-[#141218] rounded-2xl p-3.5 border-2 border-[#141218] shadow-[0_5px_0_#141218]">
                 <p className="text-[10px] font-extrabold uppercase">Masuk</p>
-                <p className="text-sm font-extrabold mt-1">{formatRp(recapData.income)}</p>
+                <p className="text-sm font-extrabold mt-1 break-words">{formatRp(recapData.income)}</p>
               </div>
               <div className="bg-[#FF2E93] text-white rounded-2xl p-3.5 border-2 border-[#141218] shadow-[0_5px_0_#141218]">
                 <p className="text-[10px] font-extrabold uppercase">Keluar</p>
-                <p className="text-sm font-extrabold mt-1">{formatRp(recapData.expense)}</p>
+                <p className="text-sm font-extrabold mt-1 break-words">{formatRp(recapData.expense)}</p>
               </div>
               <div className="bg-[#141218] text-white rounded-2xl p-3.5 border-2 border-white/15">
                 <p className="text-[10px] font-extrabold text-[#FFE066] uppercase">Selisih</p>
                 <p
-                  className={`text-sm font-extrabold mt-1 ${
+                  className={`text-sm font-extrabold mt-1 break-words ${
                     recapData.net >= 0 ? "text-[#FFE066]" : "text-[#FF5EBA]"
                   }`}
                 >
@@ -1062,12 +1448,13 @@ export default function App() {
               </div>
             </div>
 
+            {/* Kategori Terbesar */}
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3.5">
               <h2 className="text-sm font-extrabold text-[#FFE066] uppercase">
                 Pengeluaran per Kategori
               </h2>
               {recapData.categories.length === 0 ? (
-                <p className="text-xs text-white/60 text-center py-6">
+                <p className="text-xs text-white/60 text-center py-4">
                   Belum ada pengeluaran di periode ini.
                 </p>
               ) : (
@@ -1097,20 +1484,111 @@ export default function App() {
                 </div>
               )}
             </div>
+
+            {/* Riwayat Recap dengan Filter Foto */}
+            <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h2 className="text-sm font-extrabold text-white uppercase">
+                  Riwayat Transaksi
+                </h2>
+                <div className="flex bg-white/10 p-1 rounded-xl gap-1">
+                  <button
+                    onClick={() => setRecapPhotoOnly(false)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
+                      !recapPhotoOnly ? "bg-[#FF2E93] text-white" : "text-white/70"
+                    }`}
+                  >
+                    Semua ({recapData.count})
+                  </button>
+                  <button
+                    onClick={() => setRecapPhotoOnly(true)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold flex items-center gap-1 ${
+                      recapPhotoOnly ? "bg-[#FFE066] text-[#141218]" : "text-white/70"
+                    }`}
+                  >
+                    <Camera className="w-3 h-3" /> Ada Foto ({recapData.photoCount})
+                  </button>
+                </div>
+              </div>
+
+              {recapData.list.length === 0 ? (
+                <p className="text-xs text-white/60 text-center py-6">
+                  {recapPhotoOnly
+                    ? "Belum ada transaksi dengan foto di periode ini."
+                    : "Belum ada transaksi di periode ini."}
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {recapData.list.map((tx) => {
+                    const accName =
+                      data.accounts.find((a) => a.id === tx.accountId)?.name || "Rekening";
+                    return (
+                      <div
+                        key={tx.id}
+                        className="p-3 rounded-2xl bg-white/8 border border-white/10 space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-bold text-white">{tx.category}</p>
+                            <p className="text-[11px] text-white/60">
+                              {formatShortDate(tx.date)} • {accName}
+                              {tx.note ? ` • ${tx.note}` : ""}
+                            </p>
+                          </div>
+                          <span
+                            className={`text-sm font-extrabold ${
+                              tx.type === "income"
+                                ? "text-[#FFE066]"
+                                : tx.type === "expense"
+                                ? "text-[#FF5EBA]"
+                                : "text-[#C084FC]"
+                            }`}
+                          >
+                            {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
+                            {formatRp(tx.amount)}
+                          </span>
+                        </div>
+                        {tx.photo && (
+                          <img
+                            src={tx.photo}
+                            alt="Foto transaksi"
+                            onClick={() => setPreviewPhoto(tx.photo)}
+                            className="w-full max-h-48 object-cover rounded-xl border border-white/15 cursor-pointer"
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
-        {/* TAB REKENING */}
+        {/* ==================== TAB REKENING ==================== */}
         {tab === "accounts" && (
           <div className="space-y-4">
+            <div className="bg-[#141218] text-white rounded-3xl p-4 border-2 border-white/15 flex items-center gap-3">
+              <NikotoMascot
+                face={subMascotFace}
+                onTap={handleSubMascotTap}
+                size={76}
+                palette="purple"
+              />
+              <div>
+                <span className="text-[10px] font-extrabold uppercase text-[#FFE066]">
+                  Moody Vault Keeper ✨
+                </span>
+                <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                  "Total semua dompet & rekeningmu ada <b className="text-[#FFE066]">{formatRp(stats.totalBalance)}</b>. Bebas atur sesuai kebutuhanmu!"
+                </p>
+              </div>
+            </div>
+
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3">
               <h2 className="text-base font-extrabold text-[#FFE066] uppercase">
                 Rekening & Dompet
               </h2>
-              <p className="text-xs text-white/75">
-                Bebas tambah, ubah saldo, atau hapus sesuai yang kamu pakai.
-              </p>
-
               <div className="space-y-2.5">
                 {data.accounts.map((acc) => (
                   <div
@@ -1143,7 +1621,7 @@ export default function App() {
                       <>
                         <div>
                           <p className="text-sm font-bold text-white">{acc.name}</p>
-                          <p className="text-lg font-extrabold text-[#FFE066]">
+                          <p className="text-xl font-extrabold text-[#FFE066]">
                             {formatRp(acc.balance)}
                           </p>
                         </div>
@@ -1204,17 +1682,36 @@ export default function App() {
           </div>
         )}
 
-        {/* TAB TABUNGAN */}
+        {/* ==================== TAB TABUNGAN (TARGET + DEADLINE + GRAFIK) ==================== */}
         {tab === "goals" && (
           <div className="space-y-4">
+            <div className="bg-[#141218] text-white rounded-3xl p-4 border-2 border-white/15 flex items-center gap-3">
+              <NikotoMascot
+                face={subMascotFace}
+                onTap={handleSubMascotTap}
+                size={76}
+                palette="mint"
+              />
+              <div>
+                <span className="text-[10px] font-extrabold uppercase text-[#FFE066]">
+                  Moody Dream Coach ✨
+                </span>
+                <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                  "Pasang tenggat waktu & tabung nominal bebas sesuai kemampuanmu! Lihat grafikmu naik terus!"
+                </p>
+              </div>
+            </div>
+
             <form
               onSubmit={handleAddGoal}
               className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3"
             >
-              <h2 className="text-base font-extrabold uppercase">Target Tabungan</h2>
+              <h2 className="text-base font-extrabold uppercase flex items-center gap-2">
+                <Target className="w-5 h-5 text-[#FF2E93]" /> Buat Target Tabungan
+              </h2>
               <input
                 type="text"
-                placeholder="Mau nabung buat apa? (contoh: iPad, Liburan)"
+                placeholder="Nama target (contoh: iPad, Liburan, Dana Darurat)"
                 value={newGoalName}
                 onChange={(e) => setNewGoalName(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
@@ -1228,26 +1725,55 @@ export default function App() {
                 className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
                 required
               />
+              <div>
+                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
+                  Target Tercapai Tanggal Berapa?
+                </label>
+                <input
+                  type="date"
+                  value={newGoalDeadline}
+                  onChange={(e) => setNewGoalDeadline(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
+                />
+              </div>
               <button
                 type="submit"
                 className="w-full bg-[#FF2E93] text-white py-2.5 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
               >
-                + BUAT TARGET
+                + BUAT TARGET BARU
               </button>
             </form>
 
             {data.goals.map((g) => {
               const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+              const remainPct = Math.max(0, 100 - pct);
+              const remainRp = Math.max(0, g.target - g.current);
+
+              let daysLeftText = "Tanpa tenggat";
+              let perDayRec = null;
+              if (g.deadline) {
+                const diffMs = new Date(g.deadline) - new Date();
+                const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+                if (days > 0) {
+                  daysLeftText = `Sisa ${days} hari (${formatShortDate(g.deadline)})`;
+                  if (remainRp > 0) perDayRec = Math.ceil(remainRp / days);
+                } else if (remainRp > 0) {
+                  daysLeftText = `Lewat tenggat (${formatShortDate(g.deadline)})`;
+                } else {
+                  daysLeftText = "Target Tercapai! 🎉";
+                }
+              }
+
               return (
                 <div
                   key={g.id}
-                  className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3"
+                  className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-4"
                 >
-                  <div className="flex justify-between items-start">
+                  <div className="flex justify-between items-start gap-2">
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#FFE066]">{g.name}</h3>
-                      <p className="text-xs text-white/75">
-                        {formatRp(g.current)} / {formatRp(g.target)} ({pct}%)
+                      <h3 className="text-base font-extrabold text-[#FFE066]">{g.name}</h3>
+                      <p className="text-[11px] text-[#FF85C0] font-bold flex items-center gap-1 mt-0.5">
+                        <Clock className="w-3.5 h-3.5" /> {daysLeftText}
                       </p>
                     </div>
                     <button
@@ -1262,22 +1788,53 @@ export default function App() {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <div className="w-full h-3 bg-white/15 rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[#FFE066] transition-all"
-                      style={{ width: `${pct}%` }}
-                    />
+
+                  {/* Highlight Progres & Kekurangan */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="bg-white/8 rounded-2xl p-3 border border-white/10">
+                      <p className="text-[10px] text-white/65 uppercase font-bold">Terkumpul ({pct}%)</p>
+                      <p className="text-base font-extrabold text-[#FFE066] mt-0.5">
+                        {formatRp(g.current)}
+                      </p>
+                    </div>
+                    <div className="bg-white/8 rounded-2xl p-3 border border-white/10">
+                      <p className="text-[10px] text-white/65 uppercase font-bold">
+                        Kurang ({remainPct}%)
+                      </p>
+                      <p className="text-base font-extrabold text-[#FF5EBA] mt-0.5">
+                        {formatRp(remainRp)}
+                      </p>
+                    </div>
                   </div>
+
+                  {perDayRec && (
+                    <div className="bg-[#7C3AED]/30 border border-[#A855F7]/40 rounded-xl px-3 py-2 text-xs text-white/90">
+                      💡 Supaya tercapai tepat waktu, sisihkan sekitar{" "}
+                      <b className="text-[#FFE066]">{formatRp(perDayRec)}/hari</b>.
+                    </div>
+                  )}
+
+                  {/* Diagram Garis Interaktif */}
+                  <GoalLineChart history={g.history} target={g.target} />
+
+                  {/* Input Nominal Bebas (Tidak lagi terkunci 10k/50k/100k) */}
                   <div className="flex gap-2">
-                    {[10000, 50000, 100000].map((amt) => (
-                      <button
-                        key={amt}
-                        onClick={() => handleAddGoalProgress(g.id, amt)}
-                        className="flex-1 bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-1.5 rounded-xl text-xs font-extrabold"
-                      >
-                        +{amt / 1000}rb
-                      </button>
-                    ))}
+                    <input
+                      type="number"
+                      placeholder="Masukkan nominal bebas (Rp)"
+                      value={goalInputs[g.id] || ""}
+                      onChange={(e) =>
+                        setGoalInputs((prev) => ({ ...prev, [g.id]: e.target.value }))
+                      }
+                      className="flex-1 px-3.5 py-2.5 rounded-2xl bg-white text-[#141218] text-sm font-bold"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleAddGoalCustom(g.id)}
+                      className="bg-[#FFE066] hover:bg-[#FACC15] text-[#141218] px-4 py-2.5 rounded-2xl text-xs font-extrabold border-2 border-[#141218]"
+                    >
+                      + TABUNG
+                    </button>
                   </div>
                 </div>
               );
@@ -1285,16 +1842,139 @@ export default function App() {
           </div>
         )}
 
-        {/* TAB PENGATURAN */}
-        {tab === "settings" && (
+        {/* ==================== TAB PROFIL LENGKAP ==================== */}
+        {tab === "profile" && (
           <div className="space-y-4">
+            {/* Kartu Profil dengan Wallpaper / Thumbnail Sampul + Foto Profil */}
+            <div className="bg-white text-[#141218] rounded-3xl overflow-hidden border-3 border-[#141218] shadow-[0_8px_0_#141218]">
+              {/* Wallpaper / Thumbnail di belakang profil */}
+              <div
+                className="relative h-36 w-full flex items-end justify-end p-3"
+                style={{
+                  background: data.profile.banner
+                    ? `url(${data.profile.banner}) center/cover no-repeat`
+                    : "linear-gradient(135deg, #FF2E93 0%, #7C3AED 55%, #FFE066 100%)",
+                }}
+              >
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => bannerCameraRef.current?.click()}
+                    className="bg-[#141218]/80 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 backdrop-blur-xs"
+                  >
+                    <Camera className="w-3.5 h-3.5 text-[#FFE066]" /> Foto
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => bannerGalleryRef.current?.click()}
+                    className="bg-[#141218]/80 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 backdrop-blur-xs"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-[#FF5EBA]" /> Wallpaper
+                  </button>
+                </div>
+                <input
+                  ref={bannerCameraRef}
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={(e) => handlePickProfileImage(e, "banner")}
+                  className="hidden"
+                />
+                <input
+                  ref={bannerGalleryRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handlePickProfileImage(e, "banner")}
+                  className="hidden"
+                />
+              </div>
+
+              {/* Avatar + Info Zodiak & Pekerjaan */}
+              <div className="px-5 pb-5">
+                <div className="flex items-end justify-between -mt-12 mb-3">
+                  <div className="relative">
+                    {data.profile.avatar ? (
+                      <img
+                        src={data.profile.avatar}
+                        alt="Foto Profil"
+                        onClick={() => setPreviewPhoto(data.profile.avatar)}
+                        className="w-24 h-24 rounded-3xl object-cover border-4 border-white shadow-md bg-[#FAF5FF] cursor-pointer"
+                      />
+                    ) : (
+                      <div className="w-24 h-24 rounded-3xl bg-[#141218] border-4 border-white shadow-md flex items-center justify-center">
+                        <NikotoMascot
+                          face={subMascotFace}
+                          onTap={handleSubMascotTap}
+                          size={72}
+                          palette="gold"
+                        />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex gap-1.5 pb-1">
+                    <button
+                      type="button"
+                      onClick={() => avatarCameraRef.current?.click()}
+                      className="bg-[#FFE066] text-[#141218] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border-2 border-[#141218] flex items-center gap-1"
+                    >
+                      <Camera className="w-3.5 h-3.5" /> Kamera
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => avatarGalleryRef.current?.click()}
+                      className="bg-[#FAF5FF] text-[#141218] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border-2 border-[#141218] flex items-center gap-1"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5 text-[#7C3AED]" /> Galeri
+                    </button>
+                  </div>
+                  <input
+                    ref={avatarCameraRef}
+                    type="file"
+                    accept="image/*"
+                    capture="user"
+                    onChange={(e) => handlePickProfileImage(e, "avatar")}
+                    className="hidden"
+                  />
+                  <input
+                    ref={avatarGalleryRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handlePickProfileImage(e, "avatar")}
+                    className="hidden"
+                  />
+                </div>
+
+                <h2 className="text-xl font-extrabold text-[#141218]">
+                  {data.profile.name}
+                </h2>
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FAF5FF] text-[#7C3AED] border-2 border-[#141218] px-2.5 py-0.5 rounded-full">
+                    <Briefcase className="w-3 h-3" /> {data.profile.job}
+                    {data.profile.jobDetail ? ` • ${data.profile.jobDetail}` : ""}
+                  </span>
+                  {zodiacInfo && (
+                    <>
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FFE066] text-[#141218] border-2 border-[#141218] px-2.5 py-0.5 rounded-full">
+                        {zodiacInfo.emoji} {zodiacInfo.sign}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FFF0F7] text-[#FF2E93] border-2 border-[#141218] px-2.5 py-0.5 rounded-full">
+                        <Calendar className="w-3 h-3" /> {zodiacInfo.age} Tahun
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Form Edit Profil & Batas Budget */}
             <form
               onSubmit={handleSaveProfile}
-              className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4"
+              className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3.5"
             >
-              <h2 className="text-base font-extrabold uppercase">
-                Profil & Batas Budget
-              </h2>
+              <h3 className="text-sm font-extrabold uppercase">
+                Edit Informasi Diri & Budget
+              </h3>
+
               <div>
                 <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
                   Nama Panggilan
@@ -1303,9 +1983,53 @@ export default function App() {
                   type="text"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold"
                 />
               </div>
+
+              <div>
+                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
+                  Tanggal, Bulan & Tahun Lahir (otomatis hitung Umur & Zodiak!)
+                </label>
+                <input
+                  type="date"
+                  value={editBirthDate}
+                  onChange={(e) => setEditBirthDate(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
+                    Status / Pekerjaan
+                  </label>
+                  <select
+                    value={editJob}
+                    onChange={(e) => setEditJob(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold"
+                  >
+                    {JOB_OPTIONS.map((j) => (
+                      <option key={j} value={j}>
+                        {j}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
+                    Detail (Jurusan / Bidang)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: DKV, Ilustrator, Staff"
+                    value={editJobDetail}
+                    onChange={(e) => setEditJobDetail(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
                   Batas Budget Mingguan (Rp)
@@ -1314,17 +2038,19 @@ export default function App() {
                   type="number"
                   value={editBudget}
                   onChange={(e) => setEditBudget(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold text-[#141218]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold"
                 />
               </div>
+
               <button
                 type="submit"
-                className="w-full bg-[#FF2E93] text-white py-2.5 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
+                className="w-full bg-[#FF2E93] text-white py-3 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
               >
-                {savedNotice ? "✓ TERSIMPAN!" : "SIMPAN PENGATURAN"}
+                {savedNotice ? "✓ PROFIL TERSIMPAN!" : "SIMPAN PROFIL"}
               </button>
             </form>
 
+            {/* Backup & Reset */}
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3">
               <h3 className="text-sm font-extrabold text-[#FFE066] uppercase">
                 Backup & Reset Data
@@ -1348,12 +2074,12 @@ export default function App() {
         )}
       </main>
 
-      {/* Modal Catat Transaksi */}
+      {/* ==================== MODAL CATAT TRANSAKSI (+ FOTO OPSIONAL) ==================== */}
       {showTxModal && (
-        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 overflow-y-auto">
           <form
             onSubmit={handleAddTransaction}
-            className="w-full max-w-md bg-white text-[#141218] border-4 border-[#141218] rounded-3xl p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-md bg-white text-[#141218] border-4 border-[#141218] rounded-3xl p-5 space-y-3.5 shadow-2xl my-auto"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-extrabold uppercase">
@@ -1422,7 +2148,7 @@ export default function App() {
               </select>
             )}
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <label className="block text-xs font-extrabold text-[#7C3AED]">
                 {txType === "transfer" ? "Dari Rekening" : "Pilih Rekening"}
               </label>
@@ -1440,7 +2166,7 @@ export default function App() {
             </div>
 
             {txType === "transfer" && (
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <label className="block text-xs font-extrabold text-[#7C3AED]">
                   Ke Rekening
                 </label>
@@ -1466,6 +2192,62 @@ export default function App() {
               className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-semibold text-[#141218]"
             />
 
+            {/* Opsi Foto (Kamera / Galeri) */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold text-[#7C3AED]">
+                  Lampirkan Foto / Struk (Opsional)
+                </span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => txCameraRef.current?.click()}
+                    className="flex items-center gap-1 bg-[#FFE066] text-[#141218] px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#141218]"
+                  >
+                    <Camera className="w-3.5 h-3.5" /> Kamera
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => txGalleryRef.current?.click()}
+                    className="flex items-center gap-1 bg-[#FAF5FF] text-[#141218] px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#141218]"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-[#FF2E93]" /> Galeri
+                  </button>
+                </div>
+              </div>
+              <input
+                ref={txCameraRef}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                onChange={handlePickTxPhoto}
+                className="hidden"
+              />
+              <input
+                ref={txGalleryRef}
+                type="file"
+                accept="image/*"
+                onChange={handlePickTxPhoto}
+                className="hidden"
+              />
+              {txPhoto && (
+                <div className="relative">
+                  <img
+                    src={txPhoto}
+                    alt="Preview"
+                    className="w-full h-32 object-cover rounded-2xl border-2 border-[#141218]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setTxPhoto("")}
+                    className="absolute top-2 right-2 bg-[#141218] text-white p-1 rounded-full"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+
             <button
               type="submit"
               className="w-full bg-[#FFE066] text-[#141218] py-3 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]"
@@ -1476,7 +2258,29 @@ export default function App() {
         </div>
       )}
 
-      {/* Navigasi Bawah Hitam-Pink */}
+      {/* Modal Preview Foto Fullscreen */}
+      {previewPhoto && (
+        <div
+          onClick={() => setPreviewPhoto(null)}
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+        >
+          <div className="relative max-w-lg w-full">
+            <img
+              src={previewPhoto}
+              alt="Preview Full"
+              className="w-full max-h-[80vh] object-contain rounded-2xl border-2 border-white/20"
+            />
+            <button
+              onClick={() => setPreviewPhoto(null)}
+              className="absolute -top-3 -right-3 bg-[#FF2E93] text-white p-2 rounded-full border-2 border-white"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Navigasi Bawah */}
       <nav className="fixed bottom-0 inset-x-0 bg-[#141218] border-t-2 border-white/15 px-2 py-2 z-30">
         <div className="max-w-xl mx-auto grid grid-cols-5 gap-1">
           {[
@@ -1484,7 +2288,7 @@ export default function App() {
             { id: "recap", label: "Recap", icon: BarChart3 },
             { id: "accounts", label: "Rekening", icon: Wallet },
             { id: "goals", label: "Tabungan", icon: PiggyBank },
-            { id: "settings", label: "Atur", icon: Settings },
+            { id: "profile", label: "Profil", icon: User },
           ].map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
