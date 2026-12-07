@@ -1292,7 +1292,7 @@ export default function App() {
     auth: null,
     db: null,
     provider: null,
-    signIn: null,
+    signInRedirect: null,
     signOut: null,
     doc: null,
     setDoc: null,
@@ -1326,13 +1326,15 @@ export default function App() {
         auth,
         db,
         provider,
-        signIn: authMod.signInWithPopup,
+        signInRedirect: authMod.signInWithRedirect,
         signOut: authMod.signOut,
         doc: fsMod.doc,
         setDoc: fsMod.setDoc,
         getDoc: fsMod.getDoc,
         uid: null,
       };
+
+      await authMod.getRedirectResult(auth).catch(() => {});
 
       authMod.onAuthStateChanged(auth, async (user) => {
         if (user) {
@@ -1358,8 +1360,8 @@ export default function App() {
               });
               setCloudStatus("✓ Cloud Siap");
             }
-          } catch {
-            setCloudStatus("Mode Offline");
+          } catch (e) {
+            setCloudStatus(`Error: ${e?.code || "Firestore"}`);
           }
         } else {
           setGmailUser(null);
@@ -1367,8 +1369,8 @@ export default function App() {
           setCloudStatus("");
         }
       });
-    } catch {
-      setCloudStatus("Cek config Firebase");
+    } catch (e) {
+      setCloudStatus(`Error: ${e?.code || "Init"}`);
     }
   };
 
@@ -1377,14 +1379,13 @@ export default function App() {
   }, []);
 
   const handleGmailLogin = async () => {
-    const { auth, provider, signIn } = fbRefs.current;
-    if (!auth || !signIn) {
+    if (!fbRefs.current.auth || !fbRefs.current.signInRedirect) {
       await initFirebaseCloud(fbConfig);
     }
     try {
-      await fbRefs.current.signIn(fbRefs.current.auth, fbRefs.current.provider);
-    } catch {
-      alert("Gagal login Gmail. Pastikan domain web sudah terdaftar di Firebase Authorized Domains.");
+      await fbRefs.current.signInRedirect(fbRefs.current.auth, fbRefs.current.provider);
+    } catch (e) {
+      alert(`Gagal login Gmail (${e?.code || e?.message || "unknown"}).`);
     }
   };
 
@@ -1417,8 +1418,8 @@ export default function App() {
           { merge: true }
         );
         setCloudStatus("✓ Tersimpan");
-      } catch {
-        setCloudStatus("Gagal sync");
+      } catch (e) {
+        setCloudStatus(`Gagal: ${e?.code || "sync"}`);
       }
     }, 800);
     return () => clearTimeout(tmr);
@@ -2886,7 +2887,7 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Box Login / Log Out Gmail Langsung */}
+                {/* Box Login / Log Out Gmail */}
                 <div className="mt-4 p-3 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] flex items-center justify-between gap-2">
                   <div className="text-left min-w-0">
                     <p className="text-[10px] font-extrabold text-[#7C3AED] uppercase flex items-center gap-1">
