@@ -59,11 +59,11 @@ const INCOME_CATEGORIES = [
 const CATEGORY_COLORS = [
   "#FF2E93",
   "#FF9E2C",
-  "#2DE2E6",
-  "#34D399",
-  "#A855F7",
-  "#FACC15",
-  "#FB7185",
+  "#06B6D4",
+  "#10B981",
+  "#8B5CF6",
+  "#F59E0B",
+  "#F43F5E",
 ];
 
 const formatRp = (num) => {
@@ -110,8 +110,9 @@ function getFinancialLevel(pct) {
     return {
       level: 1,
       badge: "Level 1 • Aman Banget",
-      color: "#34D399",
-      glow: "rgba(52, 211, 153, 0.28)",
+      color: "#059669",
+      softBg: "#ECFDF5",
+      border: "#A7F3D0",
       defaultFace: "starry",
       defaultQuote: "Keuanganmu super aman! Pertahankan ritme hematnya ya ✨",
       tapReactions: [
@@ -125,8 +126,9 @@ function getFinancialLevel(pct) {
     return {
       level: 2,
       badge: "Level 2 • Mulai Waspada",
-      color: "#2DE2E6",
-      glow: "rgba(45, 226, 230, 0.25)",
+      color: "#0284C7",
+      softBg: "#F0F9FF",
+      border: "#BAE6FD",
       defaultFace: "calm",
       defaultQuote: "Sudah lewat setengah budget. Tetap ingat batas harianmu ya 👀",
       tapReactions: [
@@ -140,8 +142,9 @@ function getFinancialLevel(pct) {
     return {
       level: 3,
       badge: "Level 3 • Hati-Hati!",
-      color: "#FFD166",
-      glow: "rgba(255, 209, 102, 0.3)",
+      color: "#D97706",
+      softBg: "#FFFBEB",
+      border: "#FDE68A",
       defaultFace: "surprised",
       defaultQuote: "Lampu kuning! Budget mingguanmu tinggal sedikit lagi nih ⚠️",
       tapReactions: [
@@ -155,8 +158,9 @@ function getFinancialLevel(pct) {
     return {
       level: 4,
       badge: "Level 4 • Kritis!",
-      color: "#FF8A00",
-      glow: "rgba(255, 138, 0, 0.32)",
+      color: "#EA580C",
+      softBg: "#FFF7ED",
+      border: "#FED7AA",
       defaultFace: "worried",
       defaultQuote: "Hampir tembus batas! Mode hemat ketat diaktifkan 🚨",
       tapReactions: [
@@ -169,8 +173,9 @@ function getFinancialLevel(pct) {
   return {
     level: 5,
     badge: "Level 5 • Overbudget!",
-    color: "#FF2E93",
-    glow: "rgba(255, 46, 147, 0.38)",
+    color: "#E11D48",
+    softBg: "#FFF1F2",
+    border: "#FECDD3",
     defaultFace: "dizzy",
     defaultQuote: "Waduh, budget mingguan sudah terlewat! Saatnya evaluasi di Recap 😵‍💫",
     tapReactions: [
@@ -192,12 +197,12 @@ function NikotoMascot({ face, isBouncing, onTap }) {
       }`}
     >
       <svg
-        width="112"
-        height="112"
+        width="108"
+        height="108"
         viewBox="0 0 130 130"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_6px_16px_rgba(255,158,44,0.45)]"
+        className="drop-shadow-[0_6px_12px_rgba(255,158,44,0.3)]"
       >
         <defs>
           <linearGradient id="nikotoBody" x1="20" y1="15" x2="110" y2="115" gradientUnits="userSpaceOnUse">
@@ -206,8 +211,8 @@ function NikotoMascot({ face, isBouncing, onTap }) {
             <stop offset="100%" stopColor="#FF6B4A" />
           </linearGradient>
           <linearGradient id="nikotoBlush" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FF2E93" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#FF758F" stopOpacity="0.2" />
+            <stop offset="0%" stopColor="#FF2E93" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#FF758F" stopOpacity="0.18" />
           </linearGradient>
           <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#34D399" />
@@ -215,8 +220,8 @@ function NikotoMascot({ face, isBouncing, onTap }) {
           </radialGradient>
         </defs>
 
-        <path d="M16 26 L18 31 L23 33 L18 35 L16 40 L14 35 L9 33 L14 31 Z" fill="#FF5EBA" />
-        <path d="M114 20 L115.5 24 L119.5 25.5 L115.5 27 L114 31 L112.5 27 L108.5 25.5 L112.5 24 Z" fill="#2DE2E6" />
+        <path d="M16 26 L18 31 L23 33 L18 35 L16 40 L14 35 L9 33 L14 31 Z" fill="#FF2E93" />
+        <path d="M114 20 L115.5 24 L119.5 25.5 L115.5 27 L114 31 L112.5 27 L108.5 25.5 L112.5 24 Z" fill="#06B6D4" />
 
         <path
           d="M65 14 C73 14, 79 26, 88 26 C98 26, 108 20, 110 30 C112 40, 102 52, 106 62 C112 72, 120 79, 114 90 C108 101, 92 104, 82 108 C72 112, 58 112, 48 108 C38 104, 22 101, 16 90 C10 79, 18 72, 24 62 C28 52, 18 40, 20 30 C22 20, 32 26, 42 26 C51 26, 57 14, 65 14 Z"
@@ -274,7 +279,7 @@ function NikotoMascot({ face, isBouncing, onTap }) {
         {face === "starry" && (
           <>
             <path d="M45 51 L48 58 L55 61 L48 64 L45 71 L42 64 L35 61 L42 58 Z" fill="#FF2E93" />
-            <path d="M85 51 L88 58 L95 61 L88 64 L85 71 L82 64 L75 61 L82 58 Z" fill="#2DE2E6" />
+            <path d="M85 51 L88 58 L95 61 L88 64 L85 71 L82 64 L75 61 L82 58 Z" fill="#06B6D4" />
           </>
         )}
 
@@ -395,7 +400,6 @@ export default function App() {
     const remainingBudget = Math.max(0, budget - weekExpense);
     const daysLeft = Math.max(1, 7 - now.getDay());
 
-    // Jatah harian dihitung dari sisa budget sebelum pengeluaran hari ini dibagi sisa hari
     const budgetBeforeToday = Math.max(0, budget - (weekExpense - todayExpense));
     const dailyAllowance = Math.floor(budgetBeforeToday / daysLeft);
     const todayRemaining = Math.max(0, dailyAllowance - todayExpense);
@@ -426,14 +430,11 @@ export default function App() {
     [stats.rawPercent]
   );
 
-  // Solusi & langkah konkret yang harus dilakukan pengguna
   const actionPlan = useMemo(() => {
     const tips = [];
 
     if (stats.rawPercent >= 100) {
-      tips.push(
-        "Stop pengeluaran non-pokok sampai akhir minggu (mode puasa jajan)."
-      );
+      tips.push("Stop pengeluaran non-pokok sampai akhir minggu (mode puasa jajan).");
       if (stats.topWeekCat) {
         tips.push(
           `Evaluasi kategori "${stats.topWeekCat.name}" (${formatRp(
@@ -441,9 +442,7 @@ export default function App() {
           )}) karena ini yang paling menguras budget minggu ini.`
         );
       }
-      tips.push(
-        "Cek menu Atur jika batas budget mingguanmu memang perlu disesuaikan."
-      );
+      tips.push("Cek menu Atur jika batas budget mingguanmu memang perlu disesuaikan.");
     } else if (stats.isOverToday) {
       tips.push(
         `Jatah jajan hari ini (${formatRp(
@@ -461,18 +460,14 @@ export default function App() {
           stats.todayRemaining
         )} lagi untuk sisa hari ini agar tidak tembus batas.`
       );
-      tips.push(
-        "Prioritaskan makan & transport dulu, tunda belanja keinginan sampai minggu depan."
-      );
+      tips.push("Prioritaskan makan & transport dulu, tunda belanja keinginan sampai minggu depan.");
     } else {
       tips.push(
         `Kamu masih punya ruang aman ${formatRp(
           stats.todayRemaining
         )} untuk sisa hari ini.`
       );
-      tips.push(
-        "Kalau ada sisa jatah di malam hari, coba sisihkan Rp10.000 ke tab Tabungan!"
-      );
+      tips.push("Kalau ada sisa jatah di malam hari, coba sisihkan Rp10.000 ke tab Tabungan!");
     }
 
     return tips;
@@ -616,7 +611,7 @@ export default function App() {
   const handleAddAccount = (e) => {
     e.preventDefault();
     if (!newAccName.trim()) return;
-    const colors = ["#FF9E2C", "#FF2E93", "#2DE2E6", "#34D399", "#A855F7"];
+    const colors = ["#FF9E2C", "#FF2E93", "#06B6D4", "#10B981", "#8B5CF6"];
     setData((prev) => ({
       ...prev,
       accounts: [
@@ -709,25 +704,19 @@ export default function App() {
   };
 
   return (
-    <div
-      className="min-h-screen text-[#FFF7ED] pb-24 relative overflow-x-hidden"
-      style={{
-        background:
-          "radial-gradient(circle at 15% 10%, #4A0E78 0%, #24073F 45%, #160429 100%)",
-      }}
-    >
-      {/* Header */}
-      <header className="sticky top-0 z-20 bg-[#1F0638]/85 backdrop-blur-md border-b border-white/10 px-4 py-3">
+    <div className="min-h-screen bg-[#FAF7FF] text-[#2A1647] pb-24">
+      {/* Header Clean */}
+      <header className="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-[#EFE8FA] px-4 py-3">
         <div className="max-w-xl mx-auto flex items-center justify-between">
           <div>
             <h1 className="text-2xl tracking-wide leading-none">MY MONEY MOOD</h1>
-            <p className="text-xs text-[#E9D5FF] mt-1">
-              Halo, <span className="font-bold text-[#FFD166]">{data.profile.name}</span>! ✨
+            <p className="text-xs text-[#6E5D8A] mt-1">
+              Halo, <span className="font-bold text-[#2A1647]">{data.profile.name}</span>! ✨
             </p>
           </div>
           <button
             onClick={() => openModal("expense")}
-            className="flex items-center gap-1.5 bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white px-4 py-2 rounded-2xl text-sm font-bold shadow-[0_4px_15px_rgba(255,46,147,0.4)] transition active:scale-95"
+            className="flex items-center gap-1.5 bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white px-4 py-2 rounded-2xl text-sm font-bold shadow-[0_4px_12px_rgba(255,46,147,0.28)] transition active:scale-95"
           >
             <Plus className="w-4 h-4" /> Catat
           </button>
@@ -740,18 +729,17 @@ export default function App() {
           <>
             {/* Kartu Maskot + Status Level */}
             <div
-              className="rounded-3xl p-5 border border-white/15 backdrop-blur-md transition-all duration-300 space-y-3"
+              className="rounded-3xl p-5 border shadow-sm transition-all duration-300 space-y-3"
               style={{
-                background: `linear-gradient(135deg, ${finLevel.glow}, rgba(62, 16, 102, 0.78))`,
-                boxShadow: `0 8px 30px ${finLevel.glow}`,
+                backgroundColor: finLevel.softBg,
+                borderColor: finLevel.border,
               }}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full border"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-white border shadow-2xs"
                   style={{
-                    backgroundColor: finLevel.color + "22",
-                    borderColor: finLevel.color + "66",
+                    borderColor: finLevel.border,
                     color: finLevel.color,
                   }}
                 >
@@ -764,8 +752,8 @@ export default function App() {
                   )}
                   {finLevel.badge}
                 </span>
-                <span className="text-[11px] text-white/75 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[#FFD166]" /> Tap aku!
+                <span className="text-[11px] text-[#6E5D8A] font-semibold flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-[#FF8A00]" /> Tap aku!
                 </span>
               </div>
 
@@ -777,45 +765,44 @@ export default function App() {
                     onTap={handleMascotTap}
                   />
                 </div>
-                <p className="text-sm sm:text-base font-bold text-white leading-snug">
+                <p className="text-sm sm:text-base font-bold text-[#2A1647] leading-snug">
                   "{activeQuote}"
                 </p>
               </div>
             </div>
 
-            {/* KARTU BARU: PANDUAN JAJAN & SOLUSI HARI INI */}
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-4">
+            {/* Panduan Jajan & Solusi Hari Ini */}
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lightbulb className="w-4 h-4 text-[#FFD166]" />
-                  <h2 className="text-sm font-bold text-white">
+                  <Lightbulb className="w-4 h-4 text-[#FF8A00]" />
+                  <h2 className="text-sm font-bold text-[#2A1647]">
                     Panduan Jajan & Solusi Hari Ini
                   </h2>
                 </div>
-                <span className="text-[11px] text-[#D8B4FE]">
-                  Sisa {stats.daysLeft} hari minggu ini
+                <span className="text-[11px] text-[#6E5D8A] font-medium">
+                  Sisa {stats.daysLeft} hari
                 </span>
               </div>
 
-              {/* Perkiraan Jatah Harian */}
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="bg-black/25 rounded-2xl p-2.5 border border-white/10">
-                  <p className="text-[10px] text-[#D8B4FE]">Jatah Hari Ini</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#FFD166] mt-0.5">
+                <div className="bg-[#FAF7FF] rounded-2xl p-2.5 border border-[#EFE8FA]">
+                  <p className="text-[10px] text-[#6E5D8A]">Jatah Hari Ini</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#7C3AED] mt-0.5">
                     {formatRp(stats.dailyAllowance)}
                   </p>
                 </div>
-                <div className="bg-black/25 rounded-2xl p-2.5 border border-white/10">
-                  <p className="text-[10px] text-[#D8B4FE]">Terpakai Hari Ini</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#FF85C0] mt-0.5">
+                <div className="bg-[#FFF1F2] rounded-2xl p-2.5 border border-[#FFE4E6]">
+                  <p className="text-[10px] text-[#9F1239]">Terpakai</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#E11D48] mt-0.5">
                     {formatRp(stats.todayExpense)}
                   </p>
                 </div>
-                <div className="bg-black/25 rounded-2xl p-2.5 border border-white/10">
-                  <p className="text-[10px] text-[#D8B4FE]">Sisa Boleh Jajan</p>
+                <div className="bg-[#ECFDF5] rounded-2xl p-2.5 border border-[#D1FAE5]">
+                  <p className="text-[10px] text-[#065F46]">Sisa Boleh Jajan</p>
                   <p
                     className={`text-xs sm:text-sm font-bold mt-0.5 ${
-                      stats.isOverToday ? "text-[#FF2E93]" : "text-[#6EE7B7]"
+                      stats.isOverToday ? "text-[#E11D48]" : "text-[#059669]"
                     }`}
                   >
                     {formatRp(stats.todayRemaining)}
@@ -823,40 +810,38 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Perkiraan Pembagian Harian */}
               {stats.dailyAllowance > 0 && (
-                <div className="bg-[#24073F]/70 rounded-2xl p-3 border border-white/10 space-y-1.5">
-                  <p className="text-[11px] font-bold text-[#67E8F9]">
+                <div className="bg-[#F5F3FF] rounded-2xl p-3 border border-[#E9D5FF] space-y-1.5">
+                  <p className="text-[11px] font-bold text-[#6D28D9]">
                     Perkiraan Pembagian Jatah Harianmu:
                   </p>
-                  <div className="grid grid-cols-3 gap-2 text-[11px] text-white/85">
+                  <div className="grid grid-cols-3 gap-2 text-[11px] text-[#2A1647]">
                     <div>
-                      <span className="text-white/55 block text-[10px]">Makan (60%)</span>
+                      <span className="text-[#6E5D8A] block text-[10px]">Makan (60%)</span>
                       <b>{formatRp(Math.floor(stats.dailyAllowance * 0.6))}</b>
                     </div>
                     <div>
-                      <span className="text-white/55 block text-[10px]">Transport (25%)</span>
+                      <span className="text-[#6E5D8A] block text-[10px]">Transport (25%)</span>
                       <b>{formatRp(Math.floor(stats.dailyAllowance * 0.25))}</b>
                     </div>
                     <div>
-                      <span className="text-white/55 block text-[10px]">Jajan/Sisa (15%)</span>
+                      <span className="text-[#6E5D8A] block text-[10px]">Jajan/Sisa (15%)</span>
                       <b>{formatRp(Math.floor(stats.dailyAllowance * 0.15))}</b>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Daftar Langkah yang Harus Dilakukan */}
               <div className="space-y-2">
-                <p className="text-[11px] font-bold text-[#FFD166]">
+                <p className="text-[11px] font-bold text-[#FF2E93]">
                   Yang Harus Dilakukan Sekarang:
                 </p>
                 {actionPlan.map((tip, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 text-xs text-white/90 leading-relaxed"
+                    className="flex items-start gap-2 text-xs text-[#3F2E56] leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                     <span>{tip}</span>
                   </div>
                 ))}
@@ -867,46 +852,46 @@ export default function App() {
             <div className="grid grid-cols-3 gap-2.5">
               <button
                 onClick={() => openModal("expense")}
-                className="flex items-center justify-center gap-1.5 bg-[#FF2E93]/20 hover:bg-[#FF2E93]/30 border border-[#FF2E93]/40 text-[#FF85C0] py-3 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-95"
+                className="flex items-center justify-center gap-1.5 bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] text-[#E11D48] py-3 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-95"
               >
                 <Minus className="w-4 h-4" /> Keluar
               </button>
               <button
                 onClick={() => openModal("income")}
-                className="flex items-center justify-center gap-1.5 bg-[#34D399]/20 hover:bg-[#34D399]/30 border border-[#34D399]/40 text-[#6EE7B7] py-3 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-95"
+                className="flex items-center justify-center gap-1.5 bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#059669] py-3 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-95"
               >
                 <Plus className="w-4 h-4" /> Masuk
               </button>
               <button
                 onClick={() => openModal("transfer")}
-                className="flex items-center justify-center gap-1.5 bg-[#2DE2E6]/20 hover:bg-[#2DE2E6]/30 border border-[#2DE2E6]/40 text-[#67E8F9] py-3 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-95"
+                className="flex items-center justify-center gap-1.5 bg-[#ECFEFF] hover:bg-[#CFFAFE] border border-[#A5F3FC] text-[#0891B2] py-3 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-95"
               >
                 <ArrowLeftRight className="w-4 h-4" /> Transfer
               </button>
             </div>
 
             {/* Meteran Batas Budget Mingguan */}
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3">
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-sm font-bold text-white">
+                  <h2 className="text-sm font-bold text-[#2A1647]">
                     Meteran Batas Mingguan ({stats.rawPercent}%)
                   </h2>
-                  <p className="text-xs text-[#D8B4FE]">
+                  <p className="text-xs text-[#6E5D8A]">
                     Terpakai {formatRp(stats.weekExpense)} dari{" "}
-                    <span className="font-bold text-[#FFD166]">
+                    <span className="font-bold text-[#2A1647]">
                       {formatRp(data.profile.weeklyBudget)}
                     </span>
                   </p>
                 </div>
                 <button
                   onClick={() => setTab("settings")}
-                  className="text-xs font-bold text-[#FFD166] bg-white/10 px-3 py-1.5 rounded-xl hover:bg-white/20"
+                  className="text-xs font-bold text-[#FF2E93] bg-[#FFF0F7] px-3 py-1.5 rounded-xl hover:bg-[#FFE4F2]"
                 >
                   Atur Batas
                 </button>
               </div>
-              <div className="w-full h-3.5 bg-white/10 rounded-full overflow-hidden">
+              <div className="w-full h-3.5 bg-[#F3EEFA] rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{
@@ -915,7 +900,7 @@ export default function App() {
                   }}
                 />
               </div>
-              <div className="flex justify-between text-[10px] text-white/60 font-semibold">
+              <div className="flex justify-between text-[10px] text-[#8E7FA8] font-semibold">
                 <span>Aman (&lt;50%)</span>
                 <span>Waspada (50%)</span>
                 <span>Hati-hati (75%)</span>
@@ -925,45 +910,45 @@ export default function App() {
 
             {/* Ringkasan Saldo */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="col-span-2 bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15">
-                <p className="text-xs text-[#D8B4FE] font-semibold">
+              <div className="col-span-2 bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs">
+                <p className="text-xs text-[#6E5D8A] font-semibold">
                   Total Saldo Semua Rekening
                 </p>
-                <p className="text-2xl sm:text-3xl font-bold text-[#FFD166] mt-1">
+                <p className="text-2xl sm:text-3xl font-bold text-[#2A1647] mt-1">
                   {formatRp(stats.totalBalance)}
                 </p>
               </div>
-              <div className="bg-[#34D399]/12 rounded-3xl p-4 border border-[#34D399]/25">
-                <div className="flex items-center gap-1.5 text-xs text-[#6EE7B7] font-semibold">
+              <div className="bg-[#ECFDF5] rounded-3xl p-4 border border-[#D1FAE5]">
+                <div className="flex items-center gap-1.5 text-xs text-[#059669] font-semibold">
                   <TrendingUp className="w-4 h-4" /> Masuk Bulan Ini
                 </div>
-                <p className="text-lg font-bold text-white mt-1">
+                <p className="text-lg font-bold text-[#064E3B] mt-1">
                   {formatRp(stats.monthIncome)}
                 </p>
               </div>
-              <div className="bg-[#FF2E93]/12 rounded-3xl p-4 border border-[#FF2E93]/25">
-                <div className="flex items-center gap-1.5 text-xs text-[#FF85C0] font-semibold">
+              <div className="bg-[#FFF1F2] rounded-3xl p-4 border border-[#FFE4E6]">
+                <div className="flex items-center gap-1.5 text-xs text-[#E11D48] font-semibold">
                   <TrendingDown className="w-4 h-4" /> Keluar Bulan Ini
                 </div>
-                <p className="text-lg font-bold text-white mt-1">
+                <p className="text-lg font-bold text-[#881337] mt-1">
                   {formatRp(stats.monthExpense)}
                 </p>
               </div>
             </div>
 
             {/* Transaksi Terbaru */}
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3">
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-white">Transaksi Terbaru</h2>
+                <h2 className="text-sm font-bold text-[#2A1647]">Transaksi Terbaru</h2>
                 <button
                   onClick={() => setTab("recap")}
-                  className="text-xs font-bold text-[#67E8F9] hover:underline"
+                  className="text-xs font-bold text-[#7C3AED] hover:underline"
                 >
                   Lihat Recap →
                 </button>
               </div>
               {data.transactions.length === 0 ? (
-                <p className="text-xs text-[#D8B4FE] text-center py-6">
+                <p className="text-xs text-[#6E5D8A] text-center py-6">
                   Belum ada catatan. Klik tombol <b>+ Catat</b> di atas untuk mulai!
                 </p>
               ) : (
@@ -974,11 +959,11 @@ export default function App() {
                     return (
                       <div
                         key={tx.id}
-                        className="flex items-center justify-between p-3 rounded-2xl bg-white/6 border border-white/10"
+                        className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7FF] border border-[#EFE8FA]"
                       >
                         <div>
-                          <p className="text-sm font-bold text-white">{tx.category}</p>
-                          <p className="text-[11px] text-[#D8B4FE]">
+                          <p className="text-sm font-bold text-[#2A1647]">{tx.category}</p>
+                          <p className="text-[11px] text-[#6E5D8A]">
                             {accName}
                             {tx.note ? ` • ${tx.note}` : ""}
                           </p>
@@ -987,10 +972,10 @@ export default function App() {
                           <span
                             className={`text-sm font-bold ${
                               tx.type === "income"
-                                ? "text-[#6EE7B7]"
+                                ? "text-[#059669]"
                                 : tx.type === "expense"
-                                ? "text-[#FF85C0]"
-                                : "text-[#67E8F9]"
+                                ? "text-[#E11D48]"
+                                : "text-[#0891B2]"
                             }`}
                           >
                             {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
@@ -998,7 +983,7 @@ export default function App() {
                           </span>
                           <button
                             onClick={() => handleDeleteTx(tx)}
-                            className="text-white/40 hover:text-[#FF5EBA] p-1"
+                            className="text-[#A78BFA] hover:text-[#E11D48] p-1"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1015,7 +1000,7 @@ export default function App() {
         {/* TAB RECAP */}
         {tab === "recap" && (
           <div className="space-y-4">
-            <div className="flex bg-white/8 p-1.5 rounded-2xl border border-white/15">
+            <div className="flex bg-white p-1.5 rounded-2xl border border-[#EFE8FA] shadow-xs">
               {[
                 { id: "week", label: "Recap Minggu Ini" },
                 { id: "month", label: "Recap Bulan Ini" },
@@ -1025,8 +1010,8 @@ export default function App() {
                   onClick={() => setRecapPeriod(p.id)}
                   className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
                     recapPeriod === p.id
-                      ? "bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white shadow"
-                      : "text-white/70"
+                      ? "bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white shadow-xs"
+                      : "text-[#6E5D8A]"
                   }`}
                 >
                   {p.label}
@@ -1034,11 +1019,11 @@ export default function App() {
               ))}
             </div>
 
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 flex items-center gap-4">
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs flex items-center gap-4">
               <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-extrabold shrink-0 border-2"
                 style={{
-                  backgroundColor: finLevel.color + "22",
+                  backgroundColor: finLevel.softBg,
                   borderColor: finLevel.color,
                   color: finLevel.color,
                 }}
@@ -1046,29 +1031,29 @@ export default function App() {
                 {recapData.grade}
               </div>
               <div>
-                <p className="text-xs text-[#D8B4FE] font-bold">
+                <p className="text-xs text-[#6E5D8A] font-bold">
                   Rapor Keuangan ({recapData.count} transaksi)
                 </p>
-                <p className="text-sm font-bold text-white mt-0.5 leading-snug">
+                <p className="text-sm font-bold text-[#2A1647] mt-0.5 leading-snug">
                   {recapData.gradeMsg}
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="bg-white/8 rounded-2xl p-3.5 border border-white/10">
-                <p className="text-[11px] text-[#6EE7B7] font-semibold">Masuk</p>
-                <p className="text-sm font-bold text-white mt-1">{formatRp(recapData.income)}</p>
+              <div className="bg-white rounded-2xl p-3.5 border border-[#EFE8FA] shadow-xs">
+                <p className="text-[11px] text-[#059669] font-semibold">Masuk</p>
+                <p className="text-sm font-bold text-[#2A1647] mt-1">{formatRp(recapData.income)}</p>
               </div>
-              <div className="bg-white/8 rounded-2xl p-3.5 border border-white/10">
-                <p className="text-[11px] text-[#FF85C0] font-semibold">Keluar</p>
-                <p className="text-sm font-bold text-white mt-1">{formatRp(recapData.expense)}</p>
+              <div className="bg-white rounded-2xl p-3.5 border border-[#EFE8FA] shadow-xs">
+                <p className="text-[11px] text-[#E11D48] font-semibold">Keluar</p>
+                <p className="text-sm font-bold text-[#2A1647] mt-1">{formatRp(recapData.expense)}</p>
               </div>
-              <div className="bg-white/8 rounded-2xl p-3.5 border border-white/10">
-                <p className="text-[11px] text-[#FFD166] font-semibold">Selisih</p>
+              <div className="bg-white rounded-2xl p-3.5 border border-[#EFE8FA] shadow-xs">
+                <p className="text-[11px] text-[#7C3AED] font-semibold">Selisih</p>
                 <p
                   className={`text-sm font-bold mt-1 ${
-                    recapData.net >= 0 ? "text-[#6EE7B7]" : "text-[#FF85C0]"
+                    recapData.net >= 0 ? "text-[#059669]" : "text-[#E11D48]"
                   }`}
                 >
                   {recapData.net >= 0 ? "+" : ""}
@@ -1077,12 +1062,12 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3.5">
-              <h2 className="text-sm font-bold text-white">
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3.5">
+              <h2 className="text-sm font-bold text-[#2A1647]">
                 Pengeluaran Terbesar per Kategori
               </h2>
               {recapData.categories.length === 0 ? (
-                <p className="text-xs text-[#D8B4FE] text-center py-6">
+                <p className="text-xs text-[#6E5D8A] text-center py-6">
                   Belum ada pengeluaran di periode ini.
                 </p>
               ) : (
@@ -1090,15 +1075,15 @@ export default function App() {
                   {recapData.categories.map((cat, idx) => (
                     <div key={cat.name} className="space-y-1.5">
                       <div className="flex justify-between text-xs font-bold">
-                        <span className="text-white">
+                        <span className="text-[#2A1647]">
                           {idx === 0 ? "🔥 " : ""}
                           {cat.name}
                         </span>
-                        <span className="text-[#FFD166]">
+                        <span className="text-[#6E5D8A]">
                           {formatRp(cat.amount)} ({cat.pct}%)
                         </span>
                       </div>
-                      <div className="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                      <div className="w-full h-2.5 bg-[#F3EEFA] rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full"
                           style={{
@@ -1118,9 +1103,9 @@ export default function App() {
         {/* TAB REKENING */}
         {tab === "accounts" && (
           <div className="space-y-4">
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3">
-              <h2 className="text-base font-bold text-white">Rekening & Dompet Kamu</h2>
-              <p className="text-xs text-[#D8B4FE]">
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3">
+              <h2 className="text-base font-bold text-[#2A1647]">Rekening & Dompet Kamu</h2>
+              <p className="text-xs text-[#6E5D8A]">
                 Bebas tambah, ubah saldo, atau hapus sesuai yang kamu pakai saja.
               </p>
 
@@ -1128,7 +1113,7 @@ export default function App() {
                 {data.accounts.map((acc) => (
                   <div
                     key={acc.id}
-                    className="p-4 rounded-2xl border border-white/15 flex items-center justify-between gap-2 bg-white/6"
+                    className="p-4 rounded-2xl border border-[#EFE8FA] flex items-center justify-between gap-2 bg-[#FAF7FF]"
                     style={{ borderLeft: `5px solid ${acc.color || "#FF9E2C"}` }}
                   >
                     {editingAccId === acc.id ? (
@@ -1137,13 +1122,13 @@ export default function App() {
                           type="text"
                           value={editAccName}
                           onChange={(e) => setEditAccName(e.target.value)}
-                          className="flex-1 min-w-[120px] px-3 py-1.5 rounded-xl bg-[#24073F] border border-white/20 text-sm text-white"
+                          className="flex-1 min-w-[120px] px-3 py-1.5 rounded-xl bg-white border border-[#DDD6FE] text-sm text-[#2A1647]"
                         />
                         <input
                           type="number"
                           value={editAccBalance}
                           onChange={(e) => setEditAccBalance(e.target.value)}
-                          className="w-32 px-3 py-1.5 rounded-xl bg-[#24073F] border border-white/20 text-sm text-white"
+                          className="w-32 px-3 py-1.5 rounded-xl bg-white border border-[#DDD6FE] text-sm text-[#2A1647]"
                         />
                         <button
                           onClick={() => handleSaveEditAccount(acc.id)}
@@ -1155,8 +1140,8 @@ export default function App() {
                     ) : (
                       <>
                         <div>
-                          <p className="text-sm font-bold text-white">{acc.name}</p>
-                          <p className="text-base font-bold text-[#FFD166]">
+                          <p className="text-sm font-bold text-[#2A1647]">{acc.name}</p>
+                          <p className="text-base font-bold text-[#7C3AED]">
                             {formatRp(acc.balance)}
                           </p>
                         </div>
@@ -1167,13 +1152,13 @@ export default function App() {
                               setEditAccName(acc.name);
                               setEditAccBalance(String(acc.balance));
                             }}
-                            className="p-2 text-[#67E8F9] hover:bg-white/10 rounded-xl"
+                            className="p-2 text-[#0891B2] hover:bg-white rounded-xl"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDeleteAccount(acc.id)}
-                            className="p-2 text-[#FF85C0] hover:bg-white/10 rounded-xl"
+                            className="p-2 text-[#E11D48] hover:bg-white rounded-xl"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1187,9 +1172,9 @@ export default function App() {
 
             <form
               onSubmit={handleAddAccount}
-              className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3"
+              className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3"
             >
-              <h3 className="text-sm font-bold text-white">
+              <h3 className="text-sm font-bold text-[#2A1647]">
                 + Tambah Rekening / E-Wallet Baru
               </h3>
               <input
@@ -1197,7 +1182,7 @@ export default function App() {
                 placeholder="Nama (contoh: BCA, GoPay, Dana, Tunai)"
                 value={newAccName}
                 onChange={(e) => setNewAccName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#24073F] border border-white/15 text-sm text-white placeholder-white/40"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
                 required
               />
               <input
@@ -1205,11 +1190,11 @@ export default function App() {
                 placeholder="Saldo awal (opsional)"
                 value={newAccBalance}
                 onChange={(e) => setNewAccBalance(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#24073F] border border-white/15 text-sm text-white placeholder-white/40"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
               />
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-2.5 rounded-2xl text-sm font-bold transition"
+                className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-2.5 rounded-2xl text-sm font-bold shadow-xs transition"
               >
                 Simpan Rekening
               </button>
@@ -1222,15 +1207,15 @@ export default function App() {
           <div className="space-y-4">
             <form
               onSubmit={handleAddGoal}
-              className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3"
+              className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3"
             >
-              <h2 className="text-base font-bold text-white">Target Tabungan</h2>
+              <h2 className="text-base font-bold text-[#2A1647]">Target Tabungan</h2>
               <input
                 type="text"
                 placeholder="Mau nabung buat apa? (contoh: iPad, Liburan)"
                 value={newGoalName}
                 onChange={(e) => setNewGoalName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#24073F] border border-white/15 text-sm text-white placeholder-white/40"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
                 required
               />
               <input
@@ -1238,12 +1223,12 @@ export default function App() {
                 placeholder="Target nominal (Rp)"
                 value={newGoalTarget}
                 onChange={(e) => setNewGoalTarget(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#24073F] border border-white/15 text-sm text-white placeholder-white/40"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
                 required
               />
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-2.5 rounded-2xl text-sm font-bold transition"
+                className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-2.5 rounded-2xl text-sm font-bold shadow-xs transition"
               >
                 + Buat Target
               </button>
@@ -1254,12 +1239,12 @@ export default function App() {
               return (
                 <div
                   key={g.id}
-                  className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3"
+                  className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3"
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="text-sm font-bold text-white">{g.name}</h3>
-                      <p className="text-xs text-[#D8B4FE]">
+                      <h3 className="text-sm font-bold text-[#2A1647]">{g.name}</h3>
+                      <p className="text-xs text-[#6E5D8A]">
                         {formatRp(g.current)} / {formatRp(g.target)} ({pct}%)
                       </p>
                     </div>
@@ -1270,17 +1255,17 @@ export default function App() {
                           goals: prev.goals.filter((x) => x.id !== g.id),
                         }))
                       }
-                      className="text-white/40 hover:text-[#FF5EBA]"
+                      className="text-[#A78BFA] hover:text-[#E11D48]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                  <div className="w-full h-3 bg-[#F3EEFA] rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all"
                       style={{
                         width: `${pct}%`,
-                        background: "linear-gradient(90deg, #2DE2E6, #34D399)",
+                        background: "linear-gradient(90deg, #06B6D4, #10B981)",
                       }}
                     />
                   </div>
@@ -1289,7 +1274,7 @@ export default function App() {
                       <button
                         key={amt}
                         onClick={() => handleAddGoalProgress(g.id, amt)}
-                        className="flex-1 bg-[#34D399]/20 hover:bg-[#34D399]/30 text-[#6EE7B7] py-1.5 rounded-xl text-xs font-bold"
+                        className="flex-1 bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#059669] py-1.5 rounded-xl text-xs font-bold"
                       >
                         +{amt / 1000}rb
                       </button>
@@ -1306,53 +1291,53 @@ export default function App() {
           <div className="space-y-4">
             <form
               onSubmit={handleSaveProfile}
-              className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-4"
+              className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-4"
             >
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-[#2A1647]">
                 Pengaturan Profil & Batas Budget
               </h2>
               <div>
-                <label className="block text-xs font-bold text-[#D8B4FE] mb-1">
+                <label className="block text-xs font-bold text-[#6E5D8A] mb-1">
                   Nama Panggilan
                 </label>
                 <input
                   type="text"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#24073F] border border-white/15 text-sm text-white"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#D8B4FE] mb-1">
+                <label className="block text-xs font-bold text-[#6E5D8A] mb-1">
                   Batas Budget Mingguan (Rp)
                 </label>
                 <input
                   type="number"
                   value={editBudget}
                   onChange={(e) => setEditBudget(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#24073F] border border-white/15 text-sm text-white"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-2.5 rounded-2xl text-sm font-bold transition"
+                className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-2.5 rounded-2xl text-sm font-bold shadow-xs transition"
               >
                 {savedNotice ? "✓ Tersimpan!" : "Simpan Pengaturan"}
               </button>
             </form>
 
-            <div className="bg-white/8 backdrop-blur-md rounded-3xl p-5 border border-white/15 space-y-3">
-              <h3 className="text-sm font-bold text-white">Cadangkan & Reset Data</h3>
+            <div className="bg-white rounded-3xl p-5 border border-[#EFE8FA] shadow-xs space-y-3">
+              <h3 className="text-sm font-bold text-[#2A1647]">Cadangkan & Reset Data</h3>
               <div className="flex gap-2.5">
                 <button
                   onClick={handleExport}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#2DE2E6]/20 text-[#67E8F9] py-2.5 rounded-2xl text-xs font-bold"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#ECFEFF] text-[#0891B2] border border-[#A5F3FC] py-2.5 rounded-2xl text-xs font-bold"
                 >
                   <Download className="w-4 h-4" /> Export Backup
                 </button>
                 <button
                   onClick={handleReset}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#FF2E93]/20 text-[#FF85C0] py-2.5 rounded-2xl text-xs font-bold"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-[#FFF1F2] text-[#E11D48] border border-[#FECDD3] py-2.5 rounded-2xl text-xs font-bold"
                 >
                   <RotateCcw className="w-4 h-4" /> Reset Semua
                 </button>
@@ -1364,13 +1349,13 @@ export default function App() {
 
       {/* Modal Catat Transaksi */}
       {showTxModal && (
-        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
           <form
             onSubmit={handleAddTransaction}
-            className="w-full max-w-md bg-[#24073F] border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-md bg-white border border-[#EFE8FA] rounded-3xl p-5 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#FFD166]">
+              <h3 className="text-base font-bold text-[#2A1647]">
                 Catat{" "}
                 {txType === "expense"
                   ? "Pengeluaran"
@@ -1381,7 +1366,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowTxModal(false)}
-                className="p-1.5 text-white/60 hover:bg-white/10 rounded-xl"
+                className="p-1.5 text-[#6E5D8A] hover:bg-[#FAF7FF] rounded-xl"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1404,7 +1389,7 @@ export default function App() {
                   className={`py-2 rounded-xl text-xs font-bold transition ${
                     txType === t.id
                       ? "bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white"
-                      : "bg-white/8 text-white/70"
+                      : "bg-[#FAF7FF] text-[#6E5D8A]"
                   }`}
                 >
                   {t.label}
@@ -1417,7 +1402,7 @@ export default function App() {
               placeholder="Nominal (contoh: 25000)"
               value={txAmount}
               onChange={(e) => setTxAmount(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl bg-[#160429] border border-white/15 text-base font-bold text-[#FFD166] placeholder-white/35"
+              className="w-full px-4 py-3 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-base font-bold text-[#2A1647]"
               required
               autoFocus
             />
@@ -1426,7 +1411,7 @@ export default function App() {
               <select
                 value={txCategory}
                 onChange={(e) => setTxCategory(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#160429] border border-white/15 text-sm text-white"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
               >
                 {(txType === "income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES).map((cat) => (
                   <option key={cat} value={cat}>
@@ -1437,13 +1422,13 @@ export default function App() {
             )}
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-[#D8B4FE]">
+              <label className="block text-xs font-bold text-[#6E5D8A]">
                 {txType === "transfer" ? "Dari Rekening" : "Pilih Rekening"}
               </label>
               <select
                 value={txAccount}
                 onChange={(e) => setTxAccount(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#160429] border border-white/15 text-sm text-white"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
               >
                 {data.accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -1455,13 +1440,13 @@ export default function App() {
 
             {txType === "transfer" && (
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-[#D8B4FE]">
+                <label className="block text-xs font-bold text-[#6E5D8A]">
                   Ke Rekening
                 </label>
                 <select
                   value={txToAccount}
                   onChange={(e) => setTxToAccount(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#160429] border border-white/15 text-sm text-white"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
                 >
                   {data.accounts.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -1477,12 +1462,12 @@ export default function App() {
               placeholder="Catatan singkat (opsional)"
               value={txNote}
               onChange={(e) => setTxNote(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#160429] border border-white/15 text-sm text-white placeholder-white/35"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7FF] border border-[#E9D5FF] text-sm text-[#2A1647]"
             />
 
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-3 rounded-2xl text-sm font-bold shadow-lg transition"
+              className="w-full bg-gradient-to-r from-[#FF2E93] to-[#FF8A00] text-white py-3 rounded-2xl text-sm font-bold shadow-md transition"
             >
               Simpan Transaksi
             </button>
@@ -1490,8 +1475,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Navigasi Bawah */}
-      <nav className="fixed bottom-0 inset-x-0 bg-[#1B0531]/95 backdrop-blur-md border-t border-white/10 px-2 py-2 z-30">
+      {/* Navigasi Bawah Clean */}
+      <nav className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-[#EFE8FA] px-2 py-2 z-30">
         <div className="max-w-xl mx-auto grid grid-cols-5 gap-1">
           {[
             { id: "home", label: "Home", icon: Home },
@@ -1508,8 +1493,8 @@ export default function App() {
                 onClick={() => setTab(item.id)}
                 className={`flex flex-col items-center py-1.5 rounded-2xl transition ${
                   active
-                    ? "bg-[#FF2E93]/20 text-[#FFD166] font-bold"
-                    : "text-[#C4B5FD]/70"
+                    ? "bg-[#FFF0F7] text-[#FF2E93] font-bold"
+                    : "text-[#8E7FA8]"
                 }`}
               >
                 <Icon className="w-5 h-5" />
