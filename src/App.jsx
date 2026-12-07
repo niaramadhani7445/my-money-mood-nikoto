@@ -34,6 +34,8 @@ import {
   ChevronRight,
   ChevronLeft,
   BookOpen,
+  Menu,
+  RefreshCw,
 } from "lucide-react";
 
 const STORAGE_KEY = "my_money_mood_public_v2";
@@ -77,14 +79,14 @@ const COUNTRIES = [
 ];
 
 const CURRENCIES = {
-  THB: { code: "THB", symbol: "฿", name: "Baht Thailand", flag: "🇹🇭", defaultRate: 460 },
-  USD: { code: "USD", symbol: "$", name: "US Dollar", flag: "🇺🇸", defaultRate: 15800 },
+  THB: { code: "THB", symbol: "฿", name: "Baht Thailand", flag: "🇹🇭", defaultRate: 465 },
+  USD: { code: "USD", symbol: "$", name: "US Dollar", flag: "🇺🇸", defaultRate: 15900 },
   JPY: { code: "JPY", symbol: "¥", name: "Yen Jepang", flag: "🇯🇵", defaultRate: 105 },
-  SGD: { code: "SGD", symbol: "S$", name: "Dollar Singapura", flag: "🇸🇬", defaultRate: 11800 },
+  SGD: { code: "SGD", symbol: "S$", name: "Dollar Singapura", flag: "🇸🇬", defaultRate: 11900 },
   MYR: { code: "MYR", symbol: "RM", name: "Ringgit Malaysia", flag: "🇲🇾", defaultRate: 3600 },
-  KRW: { code: "KRW", symbol: "₩", name: "Won Korea", flag: "🇰🇷", defaultRate: 11.5 },
-  EUR: { code: "EUR", symbol: "€", name: "Euro", flag: "🇪🇺", defaultRate: 17000 },
-  GBP: { code: "GBP", symbol: "£", name: "Poundsterling", flag: "🇬🇧", defaultRate: 20000 },
+  KRW: { code: "KRW", symbol: "₩", name: "Won Korea", flag: "🇰🇷", defaultRate: 11.4 },
+  EUR: { code: "EUR", symbol: "€", name: "Euro", flag: "🇪🇺", defaultRate: 17100 },
+  GBP: { code: "GBP", symbol: "£", name: "Poundsterling", flag: "🇬🇧", defaultRate: 20200 },
   AUD: { code: "AUD", symbol: "A$", name: "Dollar Australia", flag: "🇦🇺", defaultRate: 10300 },
 };
 
@@ -138,10 +140,10 @@ const T = {
     txHistory: "Riwayat Transaksi",
     all: "Semua",
     withPhoto: "Ada Foto",
-    travelActive: "Mode Luar Negeri Aktif",
+    travelActive: "Mode Luar Negeri",
     travelOff: "Mode Luar Negeri",
     saveProfile: "SIMPAN PROFIL",
-    saved: "✓ PROFIL TERSIMPAN!",
+    saved: "✓ TERSIMPAN!",
     saveTx: "SIMPAN TRANSAKSI",
   },
   en: {
@@ -185,10 +187,10 @@ const T = {
     txHistory: "Transaction History",
     all: "All",
     withPhoto: "With Photo",
-    travelActive: "Travel Mode ON",
+    travelActive: "Travel Mode",
     travelOff: "Travel Mode",
     saveProfile: "SAVE PROFILE",
-    saved: "✓ PROFILE SAVED!",
+    saved: "✓ SAVED!",
     saveTx: "SAVE TRANSACTION",
   },
   ja: {
@@ -215,7 +217,7 @@ const T = {
     setLimit: "設定",
     recentTx: "最近の取引",
     seeRecap: "レポート →",
-    noTx: "まだ記録がありません。上の「記録」から追加しましょう！",
+    noTx: "まだ記録がありません。",
     navHome: "ホーム",
     navRecap: "集計",
     navAccounts: "口座",
@@ -232,7 +234,7 @@ const T = {
     txHistory: "取引履歴",
     all: "すべて",
     withPhoto: "写真あり",
-    travelActive: "海外モード ON",
+    travelActive: "海外モード",
     travelOff: "海外モード",
     saveProfile: "保存する",
     saved: "✓ 保存しました！",
@@ -262,7 +264,7 @@ const T = {
     setLimit: "설정",
     recentTx: "최근 내역",
     seeRecap: "요약 보기 →",
-    noTx: "아직 내역이 없어요. 위 + 기록 버튼을 눌러보세요!",
+    noTx: "아직 내역이 없어요.",
     navHome: "홈",
     navRecap: "요약",
     navAccounts: "지갑",
@@ -279,10 +281,10 @@ const T = {
     txHistory: "거래 내역",
     all: "전체",
     withPhoto: "사진 있음",
-    travelActive: "해외 모드 ON",
+    travelActive: "해외 모드",
     travelOff: "해외 모드",
-    saveProfile: "프로필 저장",
-    saved: "✓ 저장되었습니다!",
+    saveProfile: "저장하기",
+    saved: "✓ 저장됨!",
     saveTx: "내역 저장",
   },
   th: {
@@ -309,7 +311,7 @@ const T = {
     setLimit: "ตั้งงบ",
     recentTx: "รายการล่าสุด",
     seeRecap: "ดูสรุป →",
-    noTx: "ยังไม่มีรายการ แตะ + จดบันทึก ด้านบนเพื่อเริ่มเลย!",
+    noTx: "ยังไม่มีรายการ",
     navHome: "หน้าแรก",
     navRecap: "สรุป",
     navAccounts: "กระเป๋า",
@@ -326,9 +328,9 @@ const T = {
     txHistory: "ประวัติรายการ",
     all: "ทั้งหมด",
     withPhoto: "มีรูปภาพ",
-    travelActive: "โหมดต่างประเทศ ON",
+    travelActive: "โหมดต่างประเทศ",
     travelOff: "โหมดต่างประเทศ",
-    saveProfile: "บันทึกโปรไฟล์",
+    saveProfile: "บันทึก",
     saved: "✓ บันทึกแล้ว!",
     saveTx: "บันทึกรายการ",
   },
@@ -697,7 +699,6 @@ function NikotoMascot({ face = "calm", isBouncing = false, onTap, size = 104, pa
   );
 }
 
-/* Komponen Tampilan Uang: Otomatis menampilkan setara Rupiah di bawahnya saat Mode Luar Negeri aktif */
 function MoneyVal({ amount, prefix = "", isTravel, formatMoney, className = "", subClassName = "" }) {
   return (
     <span className={`inline-flex flex-col leading-tight ${className}`}>
@@ -753,20 +754,20 @@ function OnboardingModal({ profile, onFinish, onQuickSave }) {
       ],
     },
     {
-      badge: "STEP 4 / 5 • TARGET, RECAP & TRAVEL",
-      title: "Fitur Lengkap Buat Kamu",
-      desc: "Pantau grafik target tabungan dengan tenggat waktu, lihat rapor keuangan (Mingguan/Bulanan/Tahunan), dan aktifkan Mode Luar Negeri!",
+      badge: "STEP 4 / 5 • MENU GARIS TIGA (☰)",
+      title: "Pengaturan Rapi & Kurs Live",
+      desc: "Buka ikon garis tiga (☰) di pojok kiri atas untuk aktifkan Mode Luar Negeri (kurs terbaru otomatis!), ganti Bahasa, atau Export data.",
       palette: "mint",
       face: "laugh",
       tips: [
-        "✈️ Klik tombol IDR di pojok atas untuk ganti ke Baht, Dollar, Yen, dll. (tetap ada info Rupiah di bawahnya!)",
-        "🌍 Atur Bahasa, Negara, Wallpaper & Zodiak di tab Profil.",
+        "✈️ Mode Luar Negeri otomatis menampilkan setara Rupiah (≈ Rp) di bawah setiap angka!",
+        "🌍 Atur Profil, Wallpaper, Negara & Zodiak di tab Profil.",
       ],
     },
     {
       badge: "STEP 5 / 5 • SIAP MULAI!",
       title: "Yuk Mulai Atur Keuanganmu!",
-      desc: "Semua datamu tersimpan aman langsung di HP-mu sendiri. Langkah pertama: coba masukkan saldo awalmu di tab Rekening atau langsung catat pengeluaran pertamamu!",
+      desc: "Semua datamu tersimpan aman langsung di HP-mu sendiri. Langkah pertama: masukkan saldo awalmu di tab Rekening atau langsung catat pengeluaran pertamamu!",
       palette: "gold",
       face: "starry",
       isLast: true,
@@ -799,11 +800,9 @@ function OnboardingModal({ profile, onFinish, onQuickSave }) {
               Lewati
             </button>
           </div>
-
           <div className="flex justify-center py-1">
             <NikotoMascot face={current.face} palette={current.palette} size={104} onTap={() => playPopSound(1)} />
           </div>
-
           <div className="flex justify-center gap-1.5 mt-3">
             {slides.map((_, i) => (
               <div key={i} className={`h-2 rounded-full transition-all ${i === step ? "w-7 bg-[#FFE066]" : "w-2 bg-white/35"}`} />
@@ -948,6 +947,14 @@ export default function App() {
     }
   });
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+
+  // Live Exchange Rates State
+  const [liveRates, setLiveRates] = useState({});
+  const [ratesUpdatedAt, setRatesUpdatedAt] = useState("");
+  const [isFetchingRates, setIsFetchingRates] = useState(false);
+
   const [tab, setTab] = useState("home");
   const [recapPeriod, setRecapPeriod] = useState("month");
   const [recapPhotoOnly, setRecapPhotoOnly] = useState(false);
@@ -991,7 +998,6 @@ export default function App() {
   const [editJob, setEditJob] = useState(data.profile.job || "Mahasiswa");
   const [editJobDetail, setEditJobDetail] = useState(data.profile.jobDetail || "");
   const [editCountry, setEditCountry] = useState(data.profile.country || "Indonesia");
-  const [editLang, setEditLang] = useState(data.profile.language || "id");
   const [savedNotice, setSavedNotice] = useState(false);
 
   const lang = data.profile.language || "id";
@@ -1000,13 +1006,47 @@ export default function App() {
   const isTravel = !!data.profile.travelMode;
   const currCode = data.profile.travelCurrency || "THB";
   const currObj = CURRENCIES[currCode] || CURRENCIES.THB;
-  const activeRate = Number(data.profile.customRates?.[currCode]) || currObj.defaultRate;
+
+  /* Ambil Kurs Terbaru Otomatis (Real-time API gratis tanpa API key) */
+  const fetchLiveRates = async () => {
+    setIsFetchingRates(true);
+    try {
+      const res = await fetch("https://open.er-api.com/v6/latest/IDR");
+      const json = await res.json();
+      if (json && json.rates) {
+        const mapped = {};
+        Object.keys(CURRENCIES).forEach((code) => {
+          if (json.rates[code] && json.rates[code] > 0) {
+            const val = 1 / json.rates[code];
+            mapped[code] = val >= 100 ? Math.round(val) : Number(val.toFixed(2));
+          }
+        });
+        setLiveRates(mapped);
+        setRatesUpdatedAt(
+          new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+        );
+      }
+    } catch (e) {
+      // Fallback ke kurs default jika sedang offline
+    } finally {
+      setIsFetchingRates(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLiveRates();
+  }, []);
+
+  const activeRate =
+    Number(data.profile.customRates?.[currCode]) ||
+    liveRates[currCode] ||
+    currObj.defaultRate;
 
   const formatMoney = (idrAmount) => {
     const n = Number(idrAmount) || 0;
     if (!isTravel) return formatIDR(n);
     const converted = n / activeRate;
-    const decimals = currCode === "JPY" || currCode === "KRW" ? 0 : 1;
+    const decimals = currCode === "JPY" || currCode === "KRW" ? 0 : 2;
     const formatted = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 0,
       maximumFractionDigits: decimals,
@@ -1014,7 +1054,6 @@ export default function App() {
     return `${currObj.symbol}${formatted}`;
   };
 
-  /* Untuk teks kalimat / dropdown: langsung menyertakan (≈ Rp...) saat Mode Luar Negeri aktif */
   const formatMoneyWithRp = (idrAmount) => {
     if (!isTravel) return formatIDR(idrAmount);
     return `${formatMoney(idrAmount)} (≈ ${formatIDR(idrAmount)})`;
@@ -1268,13 +1307,10 @@ export default function App() {
     }));
   };
 
-  const setCustomRate = (code, val) => {
+  const setLanguage = (code) => {
     setData((prev) => ({
       ...prev,
-      profile: {
-        ...prev.profile,
-        customRates: { ...(prev.profile.customRates || {}), [code]: Number(val) || CURRENCIES[code].defaultRate },
-      },
+      profile: { ...prev.profile, language: code },
     }));
   };
 
@@ -1470,11 +1506,13 @@ export default function App() {
         job: editJob,
         jobDetail: editJobDetail.trim(),
         country: editCountry,
-        language: editLang,
       },
     }));
     setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 2000);
+    setTimeout(() => {
+      setSavedNotice(false);
+      setIsEditingProfile(false);
+    }, 1000);
   };
 
   const handleExport = () => {
@@ -1496,7 +1534,7 @@ export default function App() {
       setEditJob("Mahasiswa");
       setEditJobDetail("");
       setEditCountry("Indonesia");
-      setEditLang("id");
+      setMenuOpen(false);
     }
   };
 
@@ -1516,40 +1554,170 @@ export default function App() {
         />
       )}
 
-      {/* Top Bar */}
+      {/* ==================== SIDEBAR MENU GARIS TIGA (☰) ==================== */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex"
+          onClick={() => setMenuOpen(false)}
+        >
+          <aside
+            onClick={(e) => e.stopPropagation()}
+            className="w-80 max-w-[85vw] bg-[#141218] text-white h-full border-r-3 border-[#FFE066] p-5 flex flex-col justify-between overflow-y-auto"
+          >
+            <div className="space-y-5">
+              {/* Header Sidebar */}
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-extrabold text-[#FFE066] uppercase tracking-wider">
+                  Menu & Pengaturan
+                </span>
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  className="p-1.5 bg-white/10 hover:bg-white/20 rounded-xl"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Mode Luar Negeri + Kurs Live */}
+              <div className="bg-white/8 rounded-2xl p-4 border border-white/15 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-[#FFE066] flex items-center gap-1.5">
+                    <Plane className="w-4 h-4" /> {t.travelOff}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={toggleTravelMode}
+                    className={`px-3 py-1 rounded-full text-[11px] font-extrabold border border-black ${
+                      isTravel ? "bg-[#FF2E93] text-white" : "bg-white text-[#141218]"
+                    }`}
+                  >
+                    {isTravel ? "ON" : "OFF"}
+                  </button>
+                </div>
+
+                <select
+                  value={currCode}
+                  onChange={(e) => setTravelCurrency(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#1F1B29] border border-white/20 text-xs font-bold text-white"
+                >
+                  {Object.values(CURRENCIES).map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.flag} {c.code} - {c.name}
+                    </option>
+                  ))}
+                </select>
+
+                <div className="flex items-center justify-between text-[11px] text-white/80 bg-black/30 px-3 py-2 rounded-xl">
+                  <div>
+                    <div className="font-bold text-white">
+                      1 {currCode} ≈ {formatIDR(activeRate)}
+                    </div>
+                    <div className="text-[10px] text-[#FFE066]">
+                      {ratesUpdatedAt ? `Kurs Live (${ratesUpdatedAt})` : "Kurs Default"}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={fetchLiveRates}
+                    disabled={isFetchingRates}
+                    className="p-1.5 bg-[#7C3AED] hover:bg-[#6D28D9] rounded-lg text-white"
+                    title="Perbarui Kurs Terbaru"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isFetchingRates ? "animate-spin" : ""}`} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Pilihan Bahasa */}
+              <div className="bg-white/8 rounded-2xl p-4 border border-white/15 space-y-2">
+                <label className="text-xs font-extrabold text-[#FF85C0] flex items-center gap-1.5">
+                  <Globe className="w-4 h-4" /> Bahasa Aplikasi
+                </label>
+                <select
+                  value={lang}
+                  onChange={(e) => setLanguage(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#1F1B29] border border-white/20 text-xs font-bold text-white"
+                >
+                  {LANGUAGES.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Aksi Cepat */}
+              <div className="space-y-2">
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setShowOnboarding(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#FFE066] text-[#141218] text-xs font-extrabold"
+                >
+                  <BookOpen className="w-4 h-4" /> Lihat Panduan / Opening
+                </button>
+                <button
+                  onClick={handleExport}
+                  className="w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold"
+                >
+                  <Download className="w-4 h-4 text-[#FFE066]" /> Export Backup Data
+                </button>
+                <button
+                  onClick={handleReset}
+                  className="w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#FF2E93]/20 hover:bg-[#FF2E93]/30 text-[#FF85C0] text-xs font-bold"
+                >
+                  <RotateCcw className="w-4 h-4" /> Reset Semua Data
+                </button>
+              </div>
+            </div>
+
+            <p className="text-[10px] text-white/40 text-center pt-4">
+              MY MONEY MOOD • Nikoto Edition ✨
+            </p>
+          </aside>
+        </div>
+      )}
+
+      {/* ==================== TOP BAR RINGKAS (☰ + PROFIL + CATAT) ==================== */}
       <header className="sticky top-0 z-20 px-4 pt-3 pb-2">
-        <div className="max-w-xl mx-auto bg-[#FF2E93] text-white rounded-full px-3.5 py-2 border-2 border-[#141218] shadow-[0_5px_0_#141218] flex items-center justify-between gap-2">
-          <button onClick={() => setTab("profile")} className="flex items-center gap-2 min-w-0">
-            {data.profile.avatar ? (
-              <img
-                src={data.profile.avatar}
-                alt="Avatar"
-                className="w-7 h-7 rounded-full object-cover border-2 border-[#141218] shrink-0"
-              />
-            ) : (
-              <span className="w-7 h-7 rounded-full bg-[#141218] text-[#FFE066] flex items-center justify-center text-xs font-extrabold shrink-0">
-                {data.profile.name.charAt(0).toUpperCase()}
+        <div className="max-w-xl mx-auto bg-[#FF2E93] text-white rounded-full px-3 py-2 border-2 border-[#141218] shadow-[0_5px_0_#141218] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            {/* Tombol Garis Tiga di Pojok Kiri */}
+            <button
+              onClick={() => setMenuOpen(true)}
+              aria-label="Buka Menu"
+              className="p-1.5 bg-[#141218] text-[#FFE066] rounded-full hover:bg-black/80 transition active:scale-95 shrink-0"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+
+            <button onClick={() => setTab("profile")} className="flex items-center gap-1.5 min-w-0">
+              {data.profile.avatar ? (
+                <img
+                  src={data.profile.avatar}
+                  alt="Avatar"
+                  className="w-7 h-7 rounded-full object-cover border-2 border-[#141218] shrink-0"
+                />
+              ) : null}
+              <span className="text-xs font-extrabold truncate text-white">
+                {countryFlag} {data.profile.name}
               </span>
-            )}
-            <span className="bg-[#141218] text-[#FFE066] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold truncate">
-              {countryFlag} {data.profile.name}
-            </span>
-          </button>
+            </button>
+          </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              onClick={toggleTravelMode}
-              title="Mode Luar Negeri"
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold border-2 border-[#141218] transition ${
-                isTravel ? "bg-[#141218] text-[#FFE066]" : "bg-white text-[#141218]"
-              }`}
-            >
-              <Plane className="w-3.5 h-3.5" />
-              {isTravel ? `${currObj.flag} ${currCode}` : "IDR"}
-            </button>
+            {isTravel && (
+              <button
+                onClick={() => setMenuOpen(true)}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#141218] text-[#FFE066] border border-[#FFE066]"
+              >
+                <Plane className="w-3 h-3" /> {currCode}
+              </button>
+            )}
             <button
               onClick={() => openModal("expense")}
-              className="flex items-center gap-1 bg-[#FFE066] hover:bg-[#FFD13B] text-[#141218] px-3 py-1 rounded-full text-xs font-extrabold border-2 border-[#141218] shadow-[0_3px_0_#141218] transition active:translate-y-0.5"
+              className="flex items-center gap-1 bg-[#FFE066] hover:bg-[#FFD13B] text-[#141218] px-3.5 py-1 rounded-full text-xs font-extrabold border-2 border-[#141218] shadow-[0_3px_0_#141218] transition active:translate-y-0.5"
             >
               <Plus className="w-3.5 h-3.5" /> {t.record}
             </button>
@@ -1564,33 +1732,27 @@ export default function App() {
           </h1>
         </div>
 
-        {/* Banner Mode Luar Negeri */}
+        {/* Banner Kurs Live (hanya muncul saat Mode Luar Negeri ON) */}
         {isTravel && (
-          <div className="bg-[#141218] text-white rounded-2xl p-3 border-2 border-[#FFE066] flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-2 text-xs font-bold">
-              <Plane className="w-4 h-4 text-[#FFE066]" />
+          <div className="bg-[#141218] text-white rounded-2xl px-3.5 py-2.5 border-2 border-[#FFE066] flex items-center justify-between gap-2">
+            <div className="text-xs font-bold flex items-center gap-2">
+              <Plane className="w-4 h-4 text-[#FFE066] shrink-0" />
               <span>
-                {t.travelActive}: <b className="text-[#FFE066]">1 {currCode} ≈ {formatIDR(activeRate)}</b>
+                1 {currCode} ≈ <b className="text-[#FFE066]">{formatIDR(activeRate)}</b>
               </span>
             </div>
-            <select
-              value={currCode}
-              onChange={(e) => setTravelCurrency(e.target.value)}
-              className="bg-[#7C3AED] text-white text-xs font-extrabold px-2.5 py-1 rounded-xl border border-white/20"
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="text-[11px] font-extrabold bg-[#7C3AED] px-2.5 py-1 rounded-xl"
             >
-              {Object.values(CURRENCIES).map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.flag} {c.code} ({c.symbol})
-                </option>
-              ))}
-            </select>
+              Ganti / Matikan
+            </button>
           </div>
         )}
 
         {/* ==================== TAB HOME ==================== */}
         {tab === "home" && (
           <>
-            {/* HERO SALDO BESAR */}
             <div className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider bg-[#FFE066] text-[#141218] px-3 py-1 rounded-full border-2 border-[#141218]">
@@ -1618,12 +1780,7 @@ export default function App() {
                     <TrendingUp className="w-3.5 h-3.5" /> {t.incomeMonth}
                   </p>
                   <div className="text-base sm:text-lg font-extrabold text-[#141218] mt-0.5">
-                    <MoneyVal
-                      amount={stats.monthIncome}
-                      isTravel={isTravel}
-                      formatMoney={formatMoney}
-                      subClassName="text-[#7C3AED]"
-                    />
+                    <MoneyVal amount={stats.monthIncome} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-[#7C3AED]" />
                   </div>
                 </div>
                 <div className="bg-[#FFF0F7] rounded-2xl p-3 border-2 border-[#141218]">
@@ -1631,18 +1788,12 @@ export default function App() {
                     <TrendingDown className="w-3.5 h-3.5" /> {t.expenseMonth}
                   </p>
                   <div className="text-base sm:text-lg font-extrabold text-[#FF2E93] mt-0.5">
-                    <MoneyVal
-                      amount={stats.monthExpense}
-                      isTravel={isTravel}
-                      formatMoney={formatMoney}
-                      subClassName="text-[#141218]"
-                    />
+                    <MoneyVal amount={stats.monthExpense} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-[#141218]" />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Tombol Cepat */}
             <div className="grid grid-cols-3 gap-2.5">
               <button onClick={() => openModal("expense")} className="flex items-center justify-center gap-1.5 bg-[#FF2E93] hover:bg-[#E61E80] text-white py-3 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-[#141218] shadow-[0_5px_0_#141218] transition active:translate-y-0.5">
                 <Minus className="w-4 h-4" /> {t.out}
@@ -1655,7 +1806,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Kartu Maskot + Level */}
             <div className="rounded-3xl p-5 text-white border-3 border-[#141218] shadow-[0_8px_0_#141218] transition-all duration-300 space-y-3" style={{ backgroundColor: finLevel.cardBg }}>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-white/15" style={{ color: finLevel.color }}>
@@ -1674,7 +1824,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Panduan Jajan & Solusi Hari Ini */}
             <div className="bg-[#FFE066] text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -1690,30 +1839,17 @@ export default function App() {
                 <div>
                   <p className="text-[11px] font-extrabold uppercase text-[#7C3AED]">{t.safeToday}</p>
                   <div className={`text-2xl sm:text-3xl font-extrabold mt-0.5 ${stats.isOverToday ? "text-[#FF2E93]" : "text-[#141218]"}`}>
-                    <MoneyVal
-                      amount={stats.todayRemaining}
-                      isTravel={isTravel}
-                      formatMoney={formatMoney}
-                      subClassName="text-[#7C3AED] text-xs"
-                    />
+                    <MoneyVal amount={stats.todayRemaining} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-[#7C3AED] text-xs" />
                   </div>
                 </div>
                 <div className="text-right text-xs font-bold text-[#52525B] space-y-1">
                   <div>
                     {t.allowance}: {formatMoney(stats.dailyAllowance)}
-                    {isTravel && (
-                      <span className="block text-[10px] opacity-75">
-                        ≈ {formatIDR(stats.dailyAllowance)}
-                      </span>
-                    )}
+                    {isTravel && <span className="block text-[10px] opacity-75">≈ {formatIDR(stats.dailyAllowance)}</span>}
                   </div>
                   <div className="text-[#FF2E93]">
                     {t.used}: {formatMoney(stats.todayExpense)}
-                    {isTravel && (
-                      <span className="block text-[10px] opacity-75">
-                        ≈ {formatIDR(stats.todayExpense)}
-                      </span>
-                    )}
+                    {isTravel && <span className="block text-[10px] opacity-75">≈ {formatIDR(stats.todayExpense)}</span>}
                   </div>
                 </div>
               </div>
@@ -1724,33 +1860,15 @@ export default function App() {
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
                       <span className="text-white/65 block text-[10px]">{t.food}</span>
-                      <MoneyVal
-                        amount={Math.floor(stats.dailyAllowance * 0.6)}
-                        isTravel={isTravel}
-                        formatMoney={formatMoney}
-                        className="font-bold"
-                        subClassName="text-[#FFE066]/80"
-                      />
+                      <MoneyVal amount={Math.floor(stats.dailyAllowance * 0.6)} isTravel={isTravel} formatMoney={formatMoney} className="font-bold" subClassName="text-[#FFE066]/80" />
                     </div>
                     <div>
                       <span className="text-white/65 block text-[10px]">{t.transport}</span>
-                      <MoneyVal
-                        amount={Math.floor(stats.dailyAllowance * 0.25)}
-                        isTravel={isTravel}
-                        formatMoney={formatMoney}
-                        className="font-bold"
-                        subClassName="text-[#FFE066]/80"
-                      />
+                      <MoneyVal amount={Math.floor(stats.dailyAllowance * 0.25)} isTravel={isTravel} formatMoney={formatMoney} className="font-bold" subClassName="text-[#FFE066]/80" />
                     </div>
                     <div>
                       <span className="text-white/65 block text-[10px]">{t.snack}</span>
-                      <MoneyVal
-                        amount={Math.floor(stats.dailyAllowance * 0.15)}
-                        isTravel={isTravel}
-                        formatMoney={formatMoney}
-                        className="font-bold"
-                        subClassName="text-[#FFE066]/80"
-                      />
+                      <MoneyVal amount={Math.floor(stats.dailyAllowance * 0.15)} isTravel={isTravel} formatMoney={formatMoney} className="font-bold" subClassName="text-[#FFE066]/80" />
                     </div>
                   </div>
                 </div>
@@ -1767,7 +1885,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Batas Mingguan & Transaksi Terbaru */}
             <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 shadow-xl space-y-4">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -1784,7 +1901,13 @@ export default function App() {
                       </p>
                     )}
                   </div>
-                  <button onClick={() => setTab("profile")} className="text-xs font-extrabold bg-[#FF2E93] text-white px-3 py-1.5 rounded-xl">
+                  <button
+                    onClick={() => {
+                      setTab("profile");
+                      setIsEditingProfile(true);
+                    }}
+                    className="text-xs font-extrabold bg-[#FF2E93] text-white px-3 py-1.5 rounded-xl"
+                  >
                     {t.setLimit}
                   </button>
                 </div>
@@ -1831,14 +1954,7 @@ export default function App() {
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             <div className={`text-sm font-extrabold text-right ${tx.type === "income" ? "text-[#FFE066]" : tx.type === "expense" ? "text-[#FF5EBA]" : "text-[#C084FC]"}`}>
-                              <MoneyVal
-                                amount={tx.amount}
-                                prefix={signPrefix}
-                                isTravel={isTravel}
-                                formatMoney={formatMoney}
-                                className="items-end"
-                                subClassName="text-white/70"
-                              />
+                              <MoneyVal amount={tx.amount} prefix={signPrefix} isTravel={isTravel} formatMoney={formatMoney} className="items-end" subClassName="text-white/70" />
                             </div>
                             <button onClick={() => handleDeleteTx(tx)} className="text-white/40 hover:text-[#FF2E93] p-1">
                               <Trash2 className="w-4 h-4" />
@@ -1909,13 +2025,7 @@ export default function App() {
               <div className="bg-[#141218] text-white rounded-2xl p-3.5 border-2 border-white/15">
                 <p className="text-[10px] font-extrabold text-[#FFE066] uppercase">{t.net}</p>
                 <div className={`text-sm font-extrabold mt-1 break-words ${recapData.net >= 0 ? "text-[#FFE066]" : "text-[#FF5EBA]"}`}>
-                  <MoneyVal
-                    amount={recapData.net}
-                    prefix={recapData.net >= 0 ? "+" : ""}
-                    isTravel={isTravel}
-                    formatMoney={formatMoney}
-                    subClassName="text-white/75"
-                  />
+                  <MoneyVal amount={recapData.net} prefix={recapData.net >= 0 ? "+" : ""} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-white/75" />
                 </div>
               </div>
             </div>
@@ -1932,9 +2042,7 @@ export default function App() {
                         <span>{idx === 0 ? "🔥 " : ""}{cat.name}</span>
                         <div className="text-right text-[#FFE066]">
                           <div>{formatMoney(cat.amount)} ({cat.pct}%)</div>
-                          {isTravel && (
-                            <div className="text-[10px] text-white/70">≈ {formatIDR(cat.amount)}</div>
-                          )}
+                          {isTravel && <div className="text-[10px] text-white/70">≈ {formatIDR(cat.amount)}</div>}
                         </div>
                       </div>
                       <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
@@ -1977,14 +2085,7 @@ export default function App() {
                             </p>
                           </div>
                           <div className={`text-sm font-extrabold text-right ${tx.type === "income" ? "text-[#FFE066]" : tx.type === "expense" ? "text-[#FF5EBA]" : "text-[#C084FC]"}`}>
-                            <MoneyVal
-                              amount={tx.amount}
-                              prefix={signPrefix}
-                              isTravel={isTravel}
-                              formatMoney={formatMoney}
-                              className="items-end"
-                              subClassName="text-white/70"
-                            />
+                            <MoneyVal amount={tx.amount} prefix={signPrefix} isTravel={isTravel} formatMoney={formatMoney} className="items-end" subClassName="text-white/70" />
                           </div>
                         </div>
                         {tx.photo && (
@@ -2030,12 +2131,7 @@ export default function App() {
                         <div>
                           <p className="text-sm font-bold text-white">{acc.name}</p>
                           <div className="text-xl font-extrabold text-[#FFE066] mt-0.5">
-                            <MoneyVal
-                              amount={acc.balance}
-                              isTravel={isTravel}
-                              formatMoney={formatMoney}
-                              subClassName="text-white/75 text-xs"
-                            />
+                            <MoneyVal amount={acc.balance} isTravel={isTravel} formatMoney={formatMoney} subClassName="text-white/75 text-xs" />
                           </div>
                         </div>
                         <div className="flex items-center gap-1">
@@ -2181,12 +2277,14 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== TAB PROFIL ==================== */}
+        {/* ==================== TAB PROFIL (CLEAN & RAPI) ==================== */}
         {tab === "profile" && (
           <div className="space-y-4">
+            {/* Kartu Profil Utama */}
             <div className="bg-white text-[#141218] rounded-3xl overflow-hidden border-3 border-[#141218] shadow-[0_8px_0_#141218]">
+              {/* Wallpaper Sampul */}
               <div
-                className="relative h-36 w-full flex items-end justify-end p-3"
+                className="relative h-40 w-full flex items-start justify-end p-3"
                 style={{
                   background: data.profile.banner
                     ? `url(${data.profile.banner}) center/cover no-repeat`
@@ -2194,164 +2292,158 @@ export default function App() {
                 }}
               >
                 <div className="flex gap-1.5">
-                  <button type="button" onClick={() => bannerCameraRef.current?.click()} className="bg-[#141218]/80 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1">
-                    <Camera className="w-3.5 h-3.5 text-[#FFE066]" /> Foto
+                  <button
+                    type="button"
+                    onClick={() => bannerCameraRef.current?.click()}
+                    className="bg-[#141218]/75 text-white p-2 rounded-xl backdrop-blur-xs"
+                    title="Foto Wallpaper"
+                  >
+                    <Camera className="w-4 h-4 text-[#FFE066]" />
                   </button>
-                  <button type="button" onClick={() => bannerGalleryRef.current?.click()} className="bg-[#141218]/80 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1">
-                    <ImageIcon className="w-3.5 h-3.5 text-[#FF5EBA]" /> Wallpaper
+                  <button
+                    type="button"
+                    onClick={() => bannerGalleryRef.current?.click()}
+                    className="bg-[#141218]/75 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 backdrop-blur-xs"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-[#FF5EBA]" /> Sampul
                   </button>
                 </div>
                 <input ref={bannerCameraRef} type="file" accept="image/*" capture="environment" onChange={(e) => handlePickProfileImage(e, "banner")} className="hidden" />
                 <input ref={bannerGalleryRef} type="file" accept="image/*" onChange={(e) => handlePickProfileImage(e, "banner")} className="hidden" />
               </div>
 
-              <div className="px-5 pb-5">
-                <div className="flex items-end justify-between -mt-12 mb-3">
+              {/* Avatar Tengah + Info Ringkas */}
+              <div className="px-5 pb-6 text-center">
+                <div className="relative inline-block -mt-14 mb-3">
                   {data.profile.avatar ? (
-                    <img src={data.profile.avatar} alt="Foto Profil" onClick={() => setPreviewPhoto(data.profile.avatar)} className="w-24 h-24 rounded-3xl object-cover border-4 border-white shadow-md bg-[#FAF5FF] cursor-pointer" />
+                    <img
+                      src={data.profile.avatar}
+                      alt="Foto Profil"
+                      onClick={() => setPreviewPhoto(data.profile.avatar)}
+                      className="w-28 h-28 rounded-3xl object-cover border-4 border-white shadow-lg bg-[#FAF5FF] cursor-pointer"
+                    />
                   ) : (
-                    <div className="w-24 h-24 rounded-3xl bg-[#141218] border-4 border-white shadow-md flex items-center justify-center">
-                      <NikotoMascot face={subMascotFace} onTap={handleSubMascotTap} size={72} palette="gold" />
+                    <div className="w-28 h-28 rounded-3xl bg-[#141218] border-4 border-white shadow-lg flex items-center justify-center">
+                      <NikotoMascot face={subMascotFace} onTap={handleSubMascotTap} size={82} palette="gold" />
                     </div>
                   )}
-                  <div className="flex gap-1.5 pb-1">
-                    <button type="button" onClick={() => avatarCameraRef.current?.click()} className="bg-[#FFE066] text-[#141218] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border-2 border-[#141218] flex items-center gap-1">
-                      <Camera className="w-3.5 h-3.5" /> Kamera
+                  <div className="absolute -bottom-2 -right-2 flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => avatarCameraRef.current?.click()}
+                      className="p-1.5 bg-[#FFE066] text-[#141218] rounded-xl border-2 border-[#141218] shadow-xs"
+                      title="Kamera"
+                    >
+                      <Camera className="w-3.5 h-3.5" />
                     </button>
-                    <button type="button" onClick={() => avatarGalleryRef.current?.click()} className="bg-[#FAF5FF] text-[#141218] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border-2 border-[#141218] flex items-center gap-1">
-                      <ImageIcon className="w-3.5 h-3.5 text-[#7C3AED]" /> Galeri
+                    <button
+                      type="button"
+                      onClick={() => avatarGalleryRef.current?.click()}
+                      className="p-1.5 bg-white text-[#7C3AED] rounded-xl border-2 border-[#141218] shadow-xs"
+                      title="Galeri"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
                   <input ref={avatarCameraRef} type="file" accept="image/*" capture="user" onChange={(e) => handlePickProfileImage(e, "avatar")} className="hidden" />
                   <input ref={avatarGalleryRef} type="file" accept="image/*" onChange={(e) => handlePickProfileImage(e, "avatar")} className="hidden" />
                 </div>
 
-                <h2 className="text-xl font-extrabold text-[#141218]">{data.profile.name}</h2>
-                <div className="flex flex-wrap gap-1.5 mt-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#141218] text-[#FFE066] px-2.5 py-0.5 rounded-full">
+                <h2 className="text-2xl font-extrabold text-[#141218]">{data.profile.name}</h2>
+                <p className="text-xs font-bold text-[#7C3AED] mt-0.5">
+                  {data.profile.job}
+                  {data.profile.jobDetail ? ` • ${data.profile.jobDetail}` : ""}
+                </p>
+
+                {/* Badges Rapi */}
+                <div className="flex flex-wrap justify-center gap-1.5 mt-3">
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#141218] text-[#FFE066] px-3 py-1 rounded-full">
                     <MapPin className="w-3 h-3" /> {countryFlag} {data.profile.country}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FAF5FF] text-[#7C3AED] border-2 border-[#141218] px-2.5 py-0.5 rounded-full">
-                    <Briefcase className="w-3 h-3" /> {data.profile.job}
-                    {data.profile.jobDetail ? ` • ${data.profile.jobDetail}` : ""}
                   </span>
                   {zodiacInfo && (
                     <>
-                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FFE066] text-[#141218] border-2 border-[#141218] px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FFE066] text-[#141218] border-2 border-[#141218] px-3 py-1 rounded-full">
                         {zodiacInfo.emoji} {zodiacInfo.sign}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FFF0F7] text-[#FF2E93] border-2 border-[#141218] px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#FFF0F7] text-[#FF2E93] border-2 border-[#141218] px-3 py-1 rounded-full">
                         <Calendar className="w-3 h-3" /> {zodiacInfo.age} Tahun
                       </span>
                     </>
                   )}
                 </div>
-              </div>
-            </div>
 
-            <div className="bg-[#FFE066] text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Plane className="w-5 h-5 text-[#141218]" />
-                  <h3 className="text-sm font-extrabold uppercase">{t.travelOff}</h3>
-                </div>
-                <button type="button" onClick={toggleTravelMode} className={`px-3.5 py-1 rounded-full text-xs font-extrabold border-2 border-[#141218] ${isTravel ? "bg-[#FF2E93] text-white" : "bg-white text-[#141218]"}`}>
-                  {isTravel ? "ON" : "OFF"}
-                </button>
-              </div>
-              <p className="text-xs font-semibold text-[#141218]/80">
-                Aktifkan saat di luar negeri agar saldo & pencatatan berubah ke mata uang tujuan, sambil tetap menampilkan info setara Rupiah (Rp) di bawahnya.
-              </p>
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-[11px] font-extrabold mb-1">Mata Uang Tujuan</label>
-                  <select value={currCode} onChange={(e) => setTravelCurrency(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#141218] text-xs font-bold">
-                    {Object.values(CURRENCIES).map((c) => (
-                      <option key={c.code} value={c.code}>{c.flag} {c.code} - {c.name}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[11px] font-extrabold mb-1">Kurs (1 {currCode} = Rp)</label>
-                  <input type="number" value={activeRate} onChange={(e) => setCustomRate(currCode, e.target.value)} className="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#141218] text-xs font-bold" />
+                {/* Ringkasan Budget Mingguan + Tombol Edit */}
+                <div className="mt-5 pt-4 border-t-2 border-[#FAF5FF] flex items-center justify-between gap-2 text-left">
+                  <div>
+                    <p className="text-[10px] font-extrabold text-[#7C3AED] uppercase">Batas Mingguan</p>
+                    <p className="text-base font-extrabold text-[#141218]">
+                      {formatMoneyWithRp(data.profile.weeklyBudget)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingProfile(!isEditingProfile)}
+                    className="flex items-center gap-1.5 bg-[#FF2E93] text-white px-4 py-2 rounded-2xl text-xs font-extrabold border-2 border-[#141218] shadow-[0_3px_0_#141218]"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                    {isEditingProfile ? "Tutup" : "Edit Profil"}
+                  </button>
                 </div>
               </div>
             </div>
 
-            <form onSubmit={handleSaveProfile} className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3.5">
-              <h3 className="text-sm font-extrabold uppercase">Edit Profil, Negara & Bahasa</h3>
-              <div>
-                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">Nama Panggilan</label>
-                <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Form Edit Profil (Hanya muncul saat tombol Edit Profil diklik) */}
+            {isEditingProfile && (
+              <form
+                onSubmit={handleSaveProfile}
+                className="bg-white text-[#141218] rounded-3xl p-5 border-3 border-[#141218] shadow-[0_8px_0_#141218] space-y-3.5"
+              >
+                <h3 className="text-sm font-extrabold uppercase text-[#7C3AED]">Edit Data Diri & Budget</h3>
                 <div>
-                  <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">Negara</label>
-                  <select value={editCountry} onChange={(e) => setEditCountry(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
-                    {COUNTRIES.map((c) => (
-                      <option key={c.name} value={c.name}>{c.flag} {c.name}</option>
-                    ))}
-                  </select>
+                  <label className="block text-xs font-extrabold mb-1">Nama Panggilan</label>
+                  <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-extrabold mb-1">Negara</label>
+                    <select value={editCountry} onChange={(e) => setEditCountry(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
+                      {COUNTRIES.map((c) => (
+                        <option key={c.name} value={c.name}>{c.flag} {c.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-extrabold mb-1">Tanggal Lahir (Zodiak & Umur)</label>
+                    <input type="date" value={editBirthDate} onChange={(e) => setEditBirthDate(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-extrabold mb-1">Status / Pekerjaan</label>
+                    <select value={editJob} onChange={(e) => setEditJob(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
+                      {JOB_OPTIONS.map((j) => (
+                        <option key={j} value={j}>{j}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-extrabold mb-1">Detail (Jurusan / Bidang)</label>
+                    <input type="text" placeholder="Contoh: DKV, Ilustrator" value={editJobDetail} onChange={(e) => setEditJobDetail(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="block text-xs font-extrabold text-[#7C3AED] mb-1 flex items-center gap-1">
-                    <Globe className="w-3.5 h-3.5" /> Bahasa Aplikasi
-                  </label>
-                  <select value={editLang} onChange={(e) => setEditLang(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
-                    {LANGUAGES.map((l) => (
-                      <option key={l.code} value={l.code}>{l.label}</option>
-                    ))}
-                  </select>
+                  <label className="block text-xs font-extrabold mb-1">Batas Budget Mingguan (Rp)</label>
+                  <input type="number" value={editBudget} onChange={(e) => setEditBudget(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">
-                  Tanggal, Bulan & Tahun Lahir (Umur & Zodiak otomatis)
-                </label>
-                <input type="date" value={editBirthDate} onChange={(e) => setEditBirthDate(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">Status / Pekerjaan</label>
-                  <select value={editJob} onChange={(e) => setEditJob(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold">
-                    {JOB_OPTIONS.map((j) => (
-                      <option key={j} value={j}>{j}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">Detail (Jurusan / Bidang)</label>
-                  <input type="text" placeholder="Contoh: DKV, Ilustrator" value={editJobDetail} onChange={(e) => setEditJobDetail(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-extrabold text-[#7C3AED] mb-1">Batas Budget Mingguan (Rp)</label>
-                <input type="number" value={editBudget} onChange={(e) => setEditBudget(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF5FF] border-2 border-[#141218] text-sm font-bold" />
-              </div>
-
-              <button type="submit" className="w-full bg-[#FF2E93] text-white py-3 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]">
-                {savedNotice ? t.saved : t.saveProfile}
-              </button>
-            </form>
-
-            <div className="bg-[#141218] text-white rounded-3xl p-5 border-2 border-white/15 space-y-3">
-              <h3 className="text-sm font-extrabold text-[#FFE066] uppercase">Panduan & Data</h3>
-              <button type="button" onClick={() => setShowOnboarding(true)} className="w-full flex items-center justify-center gap-2 bg-[#FFE066] text-[#141218] py-2.5 rounded-2xl text-xs font-extrabold">
-                <BookOpen className="w-4 h-4" /> LIHAT PANDUAN / OPENING LAGI
-              </button>
-              <div className="flex gap-2.5">
-                <button onClick={handleExport} className="flex-1 flex items-center justify-center gap-1.5 bg-[#7C3AED] text-white py-2.5 rounded-2xl text-xs font-extrabold">
-                  <Download className="w-4 h-4" /> EXPORT
+                <button type="submit" className="w-full bg-[#FFE066] text-[#141218] py-3 rounded-2xl text-sm font-extrabold border-2 border-[#141218] shadow-[0_4px_0_#141218]">
+                  {savedNotice ? t.saved : t.saveProfile}
                 </button>
-                <button onClick={handleReset} className="flex-1 flex items-center justify-center gap-1.5 bg-[#FF2E93] text-white py-2.5 rounded-2xl text-xs font-extrabold">
-                  <RotateCcw className="w-4 h-4" /> RESET
-                </button>
-              </div>
-            </div>
+              </form>
+            )}
           </div>
         )}
       </main>
